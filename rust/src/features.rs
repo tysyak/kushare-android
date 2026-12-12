@@ -136,6 +136,8 @@ pub struct LocalCache {
     ringer: Option<pb::RingerMode>,
     call: Option<pb::CallState>,
     lan: Option<pb::LanAddress>,
+    /// Tarjetas de los plugins del teléfono (p. ej. el IQOS).
+    plugins: Option<pb::PluginCards>,
 }
 
 impl LocalCache {
@@ -149,6 +151,7 @@ impl LocalCache {
             self.ringer.map(F::RingerMode),
             self.call.clone().map(F::CallState),
             self.lan.clone().map(F::LanAddress),
+            self.plugins.clone().map(F::PluginCards),
         ]
         .into_iter()
         .flatten()
@@ -185,6 +188,7 @@ pub fn publish(manager: &LinkManager, cache: &SharedCache, kind: F) {
             F::RingerMode(v) => replace(&mut c.ringer, v),
             F::CallState(v) => replace(&mut c.call, v),
             F::LanAddress(v) => replace(&mut c.lan, v),
+            F::PluginCards(v) => replace(&mut c.plugins, v),
             _ => true,
         };
         if !changed {
@@ -386,6 +390,8 @@ pub fn dispatch(callback: &dyn LinkCallback, device_id: String, feature: pb::Fea
         F::WifiNetwork(w) => callback.on_wifi_network(device_id, w.ssid, w.password),
         F::UsbTether(t) => callback.on_usb_tether(device_id, t.port, t.token),
         F::UsbTetherStop(_) => callback.on_usb_tether_stop(device_id),
+        F::PluginCards(c) => callback.on_plugin_cards(device_id, c.json),
+        F::PluginAction(a) => callback.on_plugin_action(device_id, a.plugin, a.card, a.action),
         F::SmsThreadsRequest(r) => {
             callback.on_sms_threads_request(device_id, r.request_id, r.offset, r.limit.min(100))
         }

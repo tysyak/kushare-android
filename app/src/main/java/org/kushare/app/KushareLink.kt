@@ -85,6 +85,7 @@ object KushareLink {
             )
         service = svc
         PhoneFeatures.start(appContext)
+        IqosPlugin.republish()
         refreshPeers()
         Log.i(TAG, "enlace listo, device_id=${svc.deviceId()}")
         return svc
@@ -329,6 +330,12 @@ object KushareLink {
             UsbTether.start(appContext, port.toInt(), token)
 
         override fun onUsbTetherStop(deviceId: String) = UsbTether.stop(appContext)
+
+        override fun onPluginCards(deviceId: String, json: String) = PhoneFeatures.onPeerPlugins(deviceId, json)
+
+        override fun onPluginAction(deviceId: String, plugin: String, card: String, action: String) {
+            if (plugin == "iqos") IqosPlugin.onAction(action)
+        }
 
         override fun onMicStart(deviceId: String, rate: UInt, adpcm: Boolean) =
             Mic.requestStart(appContext, MicRequest(deviceId, rate.toInt(), adpcm))

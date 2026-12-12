@@ -475,6 +475,7 @@ private fun PeerControls(deviceId: String, extras: PeerExtras) {
         }
         extras.outputs.firstOrNull { it.active && it.volume != null }?.let { PcVolume(deviceId, it) }
     }
+    PcPluginCards(deviceId, extras.plugins)
 }
 
 /** Intervalo mínimo entre órdenes de volumen mientras se arrastra (ms). */

@@ -6,6 +6,13 @@ Todos los cambios notables de kushare-android. Formato basado en
 
 ## [Sin publicar]
 
+## [0.9.0] - 2026-12-11
+
+### Añadido
+- **Plugins** (menú lateral → *Plugins*): funciones opcionales, apagadas por defecto, que también se ven en el PC (kushare 0.9.0).
+- **Plugin IQOS ILUMA**: con el IQOS vinculado por Bluetooth con el teléfono, la app lee la batería del cargador y del holder, el voltaje, los usos registrados, los días de uso, el firmware y el modelo; se conecta sola cuando está cerca y encendido (sin escanear). Desde *Plugins* se cambian el brillo, FlexBattery (modo eco), el autoarranque y el modo pausa, y *Buscar mi IQOS* hace vibrar el holder. Con el IQOS conectado sale una tarjeta en *Inicio*. Probado con un ILUMA i PRIME; FlexPuff solo se muestra (ese modelo no acepta cambiarlo) y las vibraciones de uso no se tocan. Los comandos vienen de ingeniería inversa comunitaria (crate `iqos`).
+- **Plugins del PC** en *Dispositivos → Del PC*, con sus botones.
+
 ## [0.8.6] - 2026-11-25
 
 ### Cambiado

@@ -69,6 +69,7 @@ fun HomeScreen(
     onReceive: () -> Unit,
     onDevices: () -> Unit,
     onMenu: () -> Unit,
+    onPlugins: () -> Unit,
 ) {
     val context = LocalContext.current
     val enabled by KushareSwitch.enabled.collectAsState()
@@ -214,6 +215,8 @@ fun HomeScreen(
                     }
                 }
             }
+            // Plugins con algo que enseñar (p. ej. el IQOS conectado).
+            item { IqosHomeCard(onOpen = onPlugins) }
         }
     }
 }

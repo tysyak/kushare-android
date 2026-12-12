@@ -57,6 +57,8 @@ data class PeerExtras(
     val players: List<MobilePlayer> = emptyList(),
     val outputsSelectable: Boolean = false,
     val outputs: List<MobileAudioOutput> = emptyList(),
+    /** Tarjetas de los plugins del PC. */
+    val plugins: List<PcPlugin> = emptyList(),
 )
 
 /**
@@ -675,9 +677,13 @@ object PhoneFeatures {
             it + (deviceId to (it[deviceId] ?: PeerExtras()).copy(outputsSelectable = selectable, outputs = outputs))
         }
 
+    /** El PC [deviceId] mandó las tarjetas de sus plugins (JSON). */
+    fun onPeerPlugins(deviceId: String, json: String) =
+        peerExtras.update { it + (deviceId to (it[deviceId] ?: PeerExtras()).copy(plugins = PcPlugins.parse(json))) }
+
     /** El peer se desconectó: sus reproductores y salidas ya no se controlan. */
     fun onPeerDisconnected(deviceId: String) =
         peerExtras.update { m ->
-            m[deviceId]?.let { m + (deviceId to it.copy(players = emptyList(), outputs = emptyList())) } ?: m
+            m[deviceId]?.let { m + (deviceId to it.copy(players = emptyList(), outputs = emptyList(), plugins = emptyList())) } ?: m
         }
 }

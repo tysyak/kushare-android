@@ -248,6 +248,7 @@ class KushareService : Service() {
             )
         }
         onRadiosChanged()
+        IqosPlugin.start(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -261,6 +262,7 @@ class KushareService : Service() {
         runCatching { unregisterReceiver(hotspotEvents) }
         runCatching { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(networkCallback) }
         stopLink()
+        IqosPlugin.stop()
         serviceScope.cancel()
         KushareSwitch.paused.value = false
         KushareSwitch.refreshTile(this)

@@ -220,6 +220,12 @@ pub trait LinkCallback: Send + Sync {
     fn on_usb_tether(&self, device_id: String, port: u32, token: Vec<u8>);
     /// El PC dejó de compartir internet por USB: cerrar la VPN.
     fn on_usb_tether_stop(&self, device_id: String);
+    /// Tarjetas de los plugins del PC (JSON de `kushare_plugin::PluginInfo`,
+    /// lista). Los botones se pulsan con [`LinkService::send_plugin_action`].
+    fn on_plugin_cards(&self, device_id: String, json: String);
+    /// El PC pulsó el botón `action` de la tarjeta `card` de un plugin de
+    /// este teléfono.
+    fn on_plugin_action(&self, device_id: String, plugin: String, card: String, action: String);
 }
 
 const TCP_DIAL_TIMEOUT: Duration = Duration::from_secs(4);
@@ -1108,6 +1114,37 @@ impl LinkService {
 
     /// Resultado de `on_send_sms`, `on_dial` u `on_photo_delete`.
     /// `status`: "done" | "confirm".
+    /// Tarjetas de los plugins de este teléfono (JSON de
+    /// `kushare_plugin::PluginInfo`, lista; vacía si no hay ninguno): se
+    /// mandan a los PC si cambiaron y a cada uno al conectar.
+    pub fn publish_plugin_cards(&self, json: String) {
+        features::publish(
+            &self.manager,
+            &self.cache,
+            F::PluginCards(pb::PluginCards { json }),
+        );
+    }
+
+    /// Pulsa el botón `action` de la tarjeta `card` del plugin `plugin` del PC.
+    pub fn send_plugin_action(
+        &self,
+        device_id: String,
+        plugin: String,
+        card: String,
+        action: String,
+    ) {
+        self.manager.send_feature(
+            &device_id,
+            pb::Feature {
+                kind: Some(F::PluginAction(pb::PluginAction {
+                    plugin,
+                    card,
+                    action,
+                })),
+            },
+        );
+    }
+
     pub fn send_command_result(
         &self,
         device_id: String,

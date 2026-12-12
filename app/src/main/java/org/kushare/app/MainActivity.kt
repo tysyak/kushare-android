@@ -32,6 +32,7 @@ import org.kushare.app.ui.ClipboardScreen
 import org.kushare.app.ui.DrawerContent
 import org.kushare.app.ui.DrawerTarget
 import org.kushare.app.ui.PermissionsScreen
+import org.kushare.app.ui.PluginsScreen
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -79,6 +80,9 @@ private sealed class Screen(val depth: Int) {
 
     /** Ajustes. */
     data object Settings : Screen(1)
+
+    /** Plugins opcionales (p. ej. el IQOS). */
+    data object Plugins : Screen(1)
 
     /** Permisos opcionales (se abre desde Ajustes). */
     data object Permissions : Screen(2)
@@ -317,6 +321,7 @@ private fun KushareApp(activity: ComponentActivity, openDevices: MutableState<Bo
                         screen = Screen.Devices
                     }
                     DrawerTarget.Clipboard -> screen = Screen.Clipboard
+                    DrawerTarget.Plugins -> screen = Screen.Plugins
                     DrawerTarget.Permissions -> screen = Screen.Permissions
                     DrawerTarget.Settings -> screen = Screen.Settings
                     DrawerTarget.Updates -> {
@@ -359,10 +364,12 @@ private fun KushareApp(activity: ComponentActivity, openDevices: MutableState<Bo
                         screen = Screen.Devices
                     },
                     onMenu = { scope.launch { drawerState.open() } },
+                    onPlugins = { screen = Screen.Plugins },
                 )
             is Screen.Devices -> DevicesScreen(onBack = ::goHome)
             is Screen.Settings -> SettingsScreen(onBack = ::goHome, onPermissions = { screen = Screen.Permissions })
             is Screen.Permissions -> PermissionsScreen(onBack = ::goHome)
+            is Screen.Plugins -> PluginsScreen(onBack = ::goHome)
             is Screen.Clipboard -> ClipboardScreen(onBack = ::goHome)
             is Screen.Receive ->
                 ReceiveScreen(

@@ -798,6 +798,12 @@ internal interface UniffiCallbackInterfaceLinkCallbackMethod38 : com.sun.jna.Cal
 internal interface UniffiCallbackInterfaceLinkCallbackMethod39 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceLinkCallbackMethod40 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`json`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod41 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`plugin`: RustBuffer.ByValue,`card`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
 @Structure.FieldOrder("uniffiFree", "uniffiClone", "onIncomingRequest", "onCompleted", "onFailed")
 internal open class UniffiVTableCallbackInterfaceReceiveCallback(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
@@ -867,7 +873,7 @@ internal open class UniffiVTableCallbackInterfaceByteStreamIo(
     }
 
 }
-@Structure.FieldOrder("uniffiFree", "uniffiClone", "onPairingRequested", "onPairingFinished", "onPeersChanged", "onNotificationPosted", "onNotificationRemoved", "onDismissLocal", "onActionRequested", "onReplyRequested", "onPeerBattery", "onPeerPlayers", "onPeerAudioOutputs", "onMediaCommand", "onSetAudioOutput", "onSetRinger", "onCallCommand", "onPhotoListRequest", "onPhotoRequest", "onClipboard", "onSmsThreadsRequest", "onSmsMessagesRequest", "onSendSms", "onCallLogRequest", "onContactsRequest", "onContactPhotosRequest", "onDial", "onActiveNotificationsRequest", "onWallpaperRequest", "onPhotoDelete", "onFindPhone", "onCamerasRequest", "onWebcamStart", "onWebcamStop", "onWebcamAck", "onQrScan", "onMicStart", "onMicStop", "onDtmf", "onWifiNetwork", "onUsbTether", "onUsbTetherStop")
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "onPairingRequested", "onPairingFinished", "onPeersChanged", "onNotificationPosted", "onNotificationRemoved", "onDismissLocal", "onActionRequested", "onReplyRequested", "onPeerBattery", "onPeerPlayers", "onPeerAudioOutputs", "onMediaCommand", "onSetAudioOutput", "onSetRinger", "onCallCommand", "onPhotoListRequest", "onPhotoRequest", "onClipboard", "onSmsThreadsRequest", "onSmsMessagesRequest", "onSendSms", "onCallLogRequest", "onContactsRequest", "onContactPhotosRequest", "onDial", "onActiveNotificationsRequest", "onWallpaperRequest", "onPhotoDelete", "onFindPhone", "onCamerasRequest", "onWebcamStart", "onWebcamStop", "onWebcamAck", "onQrScan", "onMicStart", "onMicStop", "onDtmf", "onWifiNetwork", "onUsbTether", "onUsbTetherStop", "onPluginCards", "onPluginAction")
 internal open class UniffiVTableCallbackInterfaceLinkCallback(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
     @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
@@ -911,6 +917,8 @@ internal open class UniffiVTableCallbackInterfaceLinkCallback(
     @JvmField internal var `onWifiNetwork`: UniffiCallbackInterfaceLinkCallbackMethod37? = null,
     @JvmField internal var `onUsbTether`: UniffiCallbackInterfaceLinkCallbackMethod38? = null,
     @JvmField internal var `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod39? = null,
+    @JvmField internal var `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod40? = null,
+    @JvmField internal var `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod41? = null,
 ) : Structure() {
     class UniffiByValue(
         `uniffiFree`: UniffiCallbackInterfaceFree? = null,
@@ -955,7 +963,9 @@ internal open class UniffiVTableCallbackInterfaceLinkCallback(
         `onWifiNetwork`: UniffiCallbackInterfaceLinkCallbackMethod37? = null,
         `onUsbTether`: UniffiCallbackInterfaceLinkCallbackMethod38? = null,
         `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod39? = null,
-    ): UniffiVTableCallbackInterfaceLinkCallback(`uniffiFree`,`uniffiClone`,`onPairingRequested`,`onPairingFinished`,`onPeersChanged`,`onNotificationPosted`,`onNotificationRemoved`,`onDismissLocal`,`onActionRequested`,`onReplyRequested`,`onPeerBattery`,`onPeerPlayers`,`onPeerAudioOutputs`,`onMediaCommand`,`onSetAudioOutput`,`onSetRinger`,`onCallCommand`,`onPhotoListRequest`,`onPhotoRequest`,`onClipboard`,`onSmsThreadsRequest`,`onSmsMessagesRequest`,`onSendSms`,`onCallLogRequest`,`onContactsRequest`,`onContactPhotosRequest`,`onDial`,`onActiveNotificationsRequest`,`onWallpaperRequest`,`onPhotoDelete`,`onFindPhone`,`onCamerasRequest`,`onWebcamStart`,`onWebcamStop`,`onWebcamAck`,`onQrScan`,`onMicStart`,`onMicStop`,`onDtmf`,`onWifiNetwork`,`onUsbTether`,`onUsbTetherStop`,), Structure.ByValue
+        `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod40? = null,
+        `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod41? = null,
+    ): UniffiVTableCallbackInterfaceLinkCallback(`uniffiFree`,`uniffiClone`,`onPairingRequested`,`onPairingFinished`,`onPeersChanged`,`onNotificationPosted`,`onNotificationRemoved`,`onDismissLocal`,`onActionRequested`,`onReplyRequested`,`onPeerBattery`,`onPeerPlayers`,`onPeerAudioOutputs`,`onMediaCommand`,`onSetAudioOutput`,`onSetRinger`,`onCallCommand`,`onPhotoListRequest`,`onPhotoRequest`,`onClipboard`,`onSmsThreadsRequest`,`onSmsMessagesRequest`,`onSendSms`,`onCallLogRequest`,`onContactsRequest`,`onContactPhotosRequest`,`onDial`,`onActiveNotificationsRequest`,`onWallpaperRequest`,`onPhotoDelete`,`onFindPhone`,`onCamerasRequest`,`onWebcamStart`,`onWebcamStop`,`onWebcamAck`,`onQrScan`,`onMicStart`,`onMicStop`,`onDtmf`,`onWifiNetwork`,`onUsbTether`,`onUsbTetherStop`,`onPluginCards`,`onPluginAction`,), Structure.ByValue
 
    internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceLinkCallback) {
         `uniffiFree` = other.`uniffiFree`
@@ -1000,6 +1010,8 @@ internal open class UniffiVTableCallbackInterfaceLinkCallback(
         `onWifiNetwork` = other.`onWifiNetwork`
         `onUsbTether` = other.`onUsbTether`
         `onUsbTetherStop` = other.`onUsbTetherStop`
+        `onPluginCards` = other.`onPluginCards`
+        `onPluginAction` = other.`onPluginAction`
     }
 
 }
@@ -1082,6 +1094,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_publish_players(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_publish_plugin_cards(
+    ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_publish_ringer(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_remove_local_notification(
@@ -1117,6 +1131,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_photo_data(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_photo_list(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_send_plugin_action(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_qr_result(
     ): Int
@@ -1240,6 +1256,10 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_usb_tether_stop(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_cards(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_action(
+    ): Int
     external fun ffi_kushare_mobile_uniffi_contract_version(
     ): Int
 
@@ -1318,6 +1338,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_publish_players(`ptr`: Long,`players`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    external fun uniffi_kushare_mobile_fn_method_linkservice_publish_plugin_cards(`ptr`: Long,`json`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_publish_ringer(`ptr`: Long,`mode`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_remove_local_notification(`ptr`: Long,`key`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -1354,6 +1376,8 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_photo_list(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`total`: Int,`photos`: RustBuffer.ByValue,
     ): Long
+    external fun uniffi_kushare_mobile_fn_method_linkservice_send_plugin_action(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`plugin`: RustBuffer.ByValue,`card`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_qr_result(`ptr`: Long,`text`: RustBuffer.ByValue,`format`: RustBuffer.ByValue,`dateMs`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_set_audio_output(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`outputId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -1601,6 +1625,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_publish_players() and 0xFFFF) != 31979) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_publish_plugin_cards() and 0xFFFF) != 48021) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_publish_ringer() and 0xFFFF) != 26391) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1634,7 +1661,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_cameras() and 0xFFFF) != 41897) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_command_result() and 0xFFFF) != 9251) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_command_result() and 0xFFFF) != 50060) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_contact_photos() and 0xFFFF) != 62312) {
@@ -1653,6 +1680,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_photo_list() and 0xFFFF) != 1724) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_plugin_action() and 0xFFFF) != 29451) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_qr_result() and 0xFFFF) != 48503) {
@@ -1836,6 +1866,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_usb_tether_stop() and 0xFFFF) != 40028) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_cards() and 0xFFFF) != 60190) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_action() and 0xFFFF) != 56363) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
 }
@@ -2465,6 +2501,15 @@ public interface LinkServiceInterface {
     fun `publishPlayers`(`players`: List<MobilePlayer>)
     
     /**
+     * Resultado de `on_send_sms`, `on_dial` u `on_photo_delete`.
+     * `status`: "done" | "confirm".
+     * Tarjetas de los plugins de este teléfono (JSON de
+     * `kushare_plugin::PluginInfo`, lista; vacía si no hay ninguno): se
+     * mandan a los PC si cambiaron y a cada uno al conectar.
+     */
+    fun `publishPluginCards`(`json`: kotlin.String)
+    
+    /**
      * `mode`: normal|vibrate|silent.
      */
     fun `publishRinger`(`mode`: kotlin.String)
@@ -2505,10 +2550,6 @@ public interface LinkServiceInterface {
     
     suspend fun `sendCameras`(`deviceId`: kotlin.String, `requestId`: kotlin.ULong, `cameras`: List<MobileCamera>, `error`: kotlin.String)
     
-    /**
-     * Resultado de `on_send_sms`, `on_dial` u `on_photo_delete`.
-     * `status`: "done" | "confirm".
-     */
     fun `sendCommandResult`(`deviceId`: kotlin.String, `requestId`: kotlin.ULong, `ok`: kotlin.Boolean, `error`: kotlin.String, `status`: kotlin.String)
     
     suspend fun `sendContactPhotos`(`deviceId`: kotlin.String, `requestId`: kotlin.ULong, `photos`: List<MobileContactPhoto>, `error`: kotlin.String)
@@ -2538,6 +2579,11 @@ public interface LinkServiceInterface {
      * Respuesta a [`LinkCallback::on_photo_list_request`].
      */
     suspend fun `sendPhotoList`(`deviceId`: kotlin.String, `requestId`: kotlin.ULong, `total`: kotlin.UInt, `photos`: List<MobilePhoto>)
+    
+    /**
+     * Pulsa el botón `action` de la tarjeta `card` del plugin `plugin` del PC.
+     */
+    fun `sendPluginAction`(`deviceId`: kotlin.String, `plugin`: kotlin.String, `card`: kotlin.String, `action`: kotlin.String)
     
     /**
      * Código leído con el escáner: a todos los PC conectados.
@@ -3081,6 +3127,26 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
 
     
     /**
+     * Resultado de `on_send_sms`, `on_dial` u `on_photo_delete`.
+     * `status`: "done" | "confirm".
+     * Tarjetas de los plugins de este teléfono (JSON de
+     * `kushare_plugin::PluginInfo`, lista; vacía si no hay ninguno): se
+     * mandan a los PC si cambiaron y a cada uno al conectar.
+     */override fun `publishPluginCards`(`json`: kotlin.String)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_publish_plugin_cards(
+        it,
+        
+        FfiConverterString.lower(`json`),_status)
+}
+    }
+    
+    
+
+    
+    /**
      * `mode`: normal|vibrate|silent.
      */override fun `publishRinger`(`mode`: kotlin.String)
         = 
@@ -3294,11 +3360,7 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
     )
     }
 
-    
-    /**
-     * Resultado de `on_send_sms`, `on_dial` u `on_photo_delete`.
-     * `status`: "done" | "confirm".
-     */override fun `sendCommandResult`(`deviceId`: kotlin.String, `requestId`: kotlin.ULong, `ok`: kotlin.Boolean, `error`: kotlin.String, `status`: kotlin.String)
+    override fun `sendCommandResult`(`deviceId`: kotlin.String, `requestId`: kotlin.ULong, `ok`: kotlin.Boolean, `error`: kotlin.String, `status`: kotlin.String)
         = 
     callWithHandle {
     uniffiRustCall() { _status ->
@@ -3471,6 +3533,25 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
         MobileException.ErrorHandler,
     )
     }
+
+    
+    /**
+     * Pulsa el botón `action` de la tarjeta `card` del plugin `plugin` del PC.
+     */override fun `sendPluginAction`(`deviceId`: kotlin.String, `plugin`: kotlin.String, `card`: kotlin.String, `action`: kotlin.String)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_send_plugin_action(
+        it,
+        
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterString.lower(`plugin`),
+        FfiConverterString.lower(`card`),
+        FfiConverterString.lower(`action`),_status)
+}
+    }
+    
+    
 
     
     /**
@@ -5380,6 +5461,18 @@ public interface LinkCallback {
      */
     fun `onUsbTetherStop`(`deviceId`: kotlin.String)
     
+    /**
+     * Tarjetas de los plugins del PC (JSON de `kushare_plugin::PluginInfo`,
+     * lista). Los botones se pulsan con [`LinkService::send_plugin_action`].
+     */
+    fun `onPluginCards`(`deviceId`: kotlin.String, `json`: kotlin.String)
+    
+    /**
+     * El PC pulsó el botón `action` de la tarjeta `card` de un plugin de
+     * este teléfono.
+     */
+    fun `onPluginAction`(`deviceId`: kotlin.String, `plugin`: kotlin.String, `card`: kotlin.String, `action`: kotlin.String)
+    
     companion object
 }
 
@@ -5935,6 +6028,34 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
+    internal object `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod40 {
+        override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`json`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onPluginCards`(
+                    FfiConverterString.lift(`deviceId`),
+                    FfiConverterString.lift(`json`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod41 {
+        override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`plugin`: RustBuffer.ByValue,`card`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onPluginAction`(
+                    FfiConverterString.lift(`deviceId`),
+                    FfiConverterString.lift(`plugin`),
+                    FfiConverterString.lift(`card`),
+                    FfiConverterString.lift(`action`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
 
     internal object uniffiFree: UniffiCallbackInterfaceFree {
         override fun callback(handle: Long) {
@@ -5991,6 +6112,8 @@ internal object uniffiCallbackInterfaceLinkCallback {
         `onWifiNetwork`,
         `onUsbTether`,
         `onUsbTetherStop`,
+        `onPluginCards`,
+        `onPluginAction`,
     )
 
     // Registers the foreign callback with the Rust side.
