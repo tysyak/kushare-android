@@ -45,10 +45,42 @@
     <string name="plugin_iqos_holder">Holder</string>
     <string name="plugin_iqos_holder_out">out of the charger</string>
     <string name="plugin_iqos_uses">Recorded uses</string>
-    <string name="plugin_iqos_days">Days of use</string>
+    <string name="plugin_iqos_days">Unidentified counter</string>
     <string name="plugin_iqos_firmware">Firmware</string>
     <string name="plugin_iqos_model">Model</string>
     <string name="plugin_iqos_refresh">Refresh</string>
+    <string name="plugin_iqos_refreshing">refreshing…</string>
+    <string name="plugin_iqos_refreshed">updated at %1$s</string>
+    <string name="plugin_iqos_refresh_failed">the IQOS did not answer</string>
+    <string name="plugin_iqos_holder_hint">Uses and settings are read from the holder: they update by themselves when you put it back in the charger.</string>
+    <string name="plugin_iqos_holder_charging">charging…</string>
+    <string name="plugin_iqos_holder_ready">ready</string>
+    <string name="channel_iqos">IQOS</string>
+    <string name="plugin_iqos_ready_title">Holder ready</string>
+    <string name="plugin_iqos_ready_text">It has finished charging.</string>
+    <string name="iqos_history_title">Sticks smoked</string>
+    <string name="iqos_period_half_hour">30 min</string>
+    <string name="iqos_period_hour">Hour</string>
+    <string name="iqos_period_day">Day</string>
+    <string name="iqos_period_week">Week</string>
+    <string name="iqos_period_month">Month</string>
+    <string name="iqos_period_year">Year</string>
+    <string name="iqos_week_of">Week of %1$s</string>
+    <string name="iqos_today">Sticks today</string>
+    <string name="iqos_history_empty">Nothing yet: each stick is recorded when the holder goes back into the charger.</string>
+    <plurals name="iqos_sticks">
+        <item quantity="one">%1$d stick</item>
+        <item quantity="other">%1$d sticks</item>
+    </plurals>
+    <plurals name="iqos_total">
+        <item quantity="one">%1$d stick in the chart</item>
+        <item quantity="other">%1$d sticks in the chart</item>
+    </plurals>
+    <plurals name="iqos_unplaced">
+        <item quantity="one">%2$d in total; %1$d without an exact time (long time between readings) is not in the bars</item>
+        <item quantity="other">%2$d in total; %1$d without an exact time (long time between readings) are not in the bars</item>
+    </plurals>
+    <string name="plugin_iqos_voltage">Voltage</string>
     <string name="plugin_iqos_find">Find my IQOS</string>
     <string name="plugin_iqos_find_stop">Stop vibrating</string>
     <string name="plugin_iqos_settings">Settings</string>

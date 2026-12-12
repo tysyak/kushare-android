@@ -99,9 +99,13 @@ class KushareNotificationListener : NotificationListenerService() {
         }
     }
 
+    /** Las de kushare no se reenvían (harían bucle), salvo el aviso del IQOS. */
+    private fun isOwn(sbn: StatusBarNotification) =
+        sbn.packageName == packageName && sbn.notification.channelId != IqosPlugin.CHANNEL
+
     private fun shouldForward(sbn: StatusBarNotification): Boolean {
         val n = sbn.notification
-        if (sbn.packageName == packageName || sbn.packageName in NOTIFICATION_BRIDGES) return false
+        if (isOwn(sbn) || sbn.packageName in NOTIFICATION_BRIDGES) return false
         if (sbn.isOngoing) return false
         if (n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return false
         val extras = n.extras
@@ -216,7 +220,7 @@ class KushareNotificationListener : NotificationListenerService() {
         runCatching { activeNotifications }.getOrNull().orEmpty()
             .filter { sbn ->
                 val n = sbn.notification
-                sbn.packageName != packageName &&
+                !isOwn(sbn) &&
                     sbn.packageName !in NOTIFICATION_BRIDGES &&
                     n.flags and Notification.FLAG_GROUP_SUMMARY == 0 &&
                     (!n.extras.getCharSequence(Notification.EXTRA_TITLE).isNullOrBlank() ||

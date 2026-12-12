@@ -12,8 +12,8 @@ android {
         applicationId = "org.kushare.app"
         minSdk = 29
         targetSdk = 36
-        versionCode = 18
-        versionName = "0.9.0"
+        versionCode = 19
+        versionName = "0.9.1"
     }
 
     // Firma de release: la clave y sus contraseñas viven FUERA del repo, en
@@ -105,6 +105,7 @@ dokka {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")

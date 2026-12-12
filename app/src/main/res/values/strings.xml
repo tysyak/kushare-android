@@ -51,10 +51,45 @@
     <string name="plugin_iqos_holder">Holder</string>
     <string name="plugin_iqos_holder_out">fuera del cargador</string>
     <string name="plugin_iqos_uses">Usos registrados</string>
-    <string name="plugin_iqos_days">Días de uso</string>
+    <string name="plugin_iqos_days">Contador sin identificar</string>
     <string name="plugin_iqos_firmware">Firmware</string>
     <string name="plugin_iqos_model">Modelo</string>
     <string name="plugin_iqos_refresh">Actualizar</string>
+    <string name="plugin_iqos_refreshing">actualizando…</string>
+    <string name="plugin_iqos_refreshed">actualizado a las %1$s</string>
+    <string name="plugin_iqos_refresh_failed">el IQOS no contestó</string>
+    <string name="plugin_iqos_holder_hint">Los usos y los ajustes se leen del holder: se actualizan solos al meterlo en el cargador.</string>
+    <string name="plugin_iqos_holder_charging">cargando…</string>
+    <string name="plugin_iqos_holder_ready">listo</string>
+    <string name="channel_iqos">IQOS</string>
+    <string name="plugin_iqos_ready_title">Holder listo</string>
+    <string name="plugin_iqos_ready_text">Ya terminó de cargar.</string>
+    <string name="iqos_history_title">Sticks fumados</string>
+    <string name="iqos_period_half_hour">30 min</string>
+    <string name="iqos_period_hour">Hora</string>
+    <string name="iqos_period_day">Día</string>
+    <string name="iqos_period_week">Semana</string>
+    <string name="iqos_period_month">Mes</string>
+    <string name="iqos_period_year">Año</string>
+    <string name="iqos_week_of">Semana del %1$s</string>
+    <string name="iqos_today">Sticks hoy</string>
+    <string name="iqos_history_empty">Aún no hay nada: se apunta cada stick cuando el holder vuelve al cargador.</string>
+    <plurals name="iqos_sticks">
+        <item quantity="one">%1$d stick</item>
+        <item quantity="many">%1$d sticks</item>
+        <item quantity="other">%1$d sticks</item>
+    </plurals>
+    <plurals name="iqos_total">
+        <item quantity="one">%1$d stick en la gráfica</item>
+        <item quantity="many">%1$d sticks en la gráfica</item>
+        <item quantity="other">%1$d sticks en la gráfica</item>
+    </plurals>
+    <plurals name="iqos_unplaced">
+        <item quantity="one">%2$d en total; %1$d sin hora exacta (mucho tiempo entre lecturas) no sale en las barras</item>
+        <item quantity="many">%2$d en total; %1$d sin hora exacta (mucho tiempo entre lecturas) no salen en las barras</item>
+        <item quantity="other">%2$d en total; %1$d sin hora exacta (mucho tiempo entre lecturas) no salen en las barras</item>
+    </plurals>
+    <string name="plugin_iqos_voltage">Voltaje</string>
     <string name="plugin_iqos_find">Buscar mi IQOS</string>
     <string name="plugin_iqos_find_stop">Dejar de vibrar</string>
     <string name="plugin_iqos_settings">Ajustes</string>

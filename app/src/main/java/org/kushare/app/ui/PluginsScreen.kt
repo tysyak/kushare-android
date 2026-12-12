@@ -43,6 +43,7 @@ fun PluginsScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item { IqosPluginCard() }
+            item { IqosHistoryCard() }
         }
     }
 }

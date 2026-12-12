@@ -6,6 +6,20 @@ Todos los cambios notables de kushare-android. Formato basado en
 
 ## [Sin publicar]
 
+## [0.9.1] - 2026-12-11
+
+### Añadido
+- **IQOS**: historial de sticks por media hora, hora, día, semana, mes y año (*Plugins*), guardado solo en el teléfono; la tarjeta del PC enseña los de hoy. El IQOS solo da el total, así que se apunta cada subida al volver el holder; los que no tienen hora clara se cuentan aparte.
+- **IQOS**: aviso «Holder listo» cuando termina de cargar, en el teléfono y en el PC (canal *IQOS*, que se puede silenciar en los ajustes de Android).
+
+### Cambiado
+- **IQOS**: estado con anillos de batería, usos y voltaje en grande, y la hora de la última lectura. *Actualizar* enseña que está leyendo y avisa si el IQOS no contesta.
+- **IQOS**: «Días de uso» pasa a «Contador sin identificar»: no son días y aún no se sabe qué cuenta (ya no sale en el PC).
+
+### Corregido
+- **IQOS**: el holder ya no sale al «0 %» mientras carga: pone «cargando…» (el IQOS solo da 0 o 100).
+- **IQOS**: con el holder fuera del cargador, *Actualizar* tardaba unos 20 s esperando respuestas que no llegan. Ahora se saltan, y al volver el holder se leen solos los usos y los ajustes.
+
 ## [0.9.0] - 2026-12-11
 
 ### Añadido

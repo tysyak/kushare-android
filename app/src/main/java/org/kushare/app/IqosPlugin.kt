@@ -2,6 +2,10 @@ package org.kushare.app
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothGatt
 import android.bluetooth.BluetoothGattCallback
@@ -28,8 +32,8 @@ import java.util.UUID
  * Usa el GATT de Android con `autoConnect`: el sistema se conecta solo cuando
  * el IQOS está cerca y encendido, sin escanear. Al conectar lee la batería
  * (y se suscribe a sus cambios), los usos y el firmware; los usos se vuelven a
- * leer cada [TELEMETRY_EVERY_MS]. Solo consultas de lectura: nada que cambie
- * ajustes del IQOS. Protocolo: ver `kushare/plugins` (ingeniería inversa del
+ * leer cada [TELEMETRY_EVERY_MS] y al volver el holder al cargador. Solo
+ * escribe en el IQOS cuando lo pide el usuario (ajustes y buscar). Protocolo: ver `kushare/plugins` (ingeniería inversa del
  * crate `iqos` e iQOS.js, comprobado con un ILUMA i PRIME).
  */
 @SuppressLint("MissingPermission")
@@ -41,6 +45,8 @@ object IqosPlugin {
     private const val TELEMETRY_EVERY_MS = 30 * 60_000L
     private const val RECHECK_MS = 60_000L
     private const val SCP_TIMEOUT_MS = 3_000L
+    /** Lecturas y suscripciones: Android avisa siempre, salvo que se cuelgue. */
+    private const val GATT_TIMEOUT_MS = 8_000L
 
     private val BATTERY = UUID.fromString("f8a54120-b041-11e4-9be7-0002a5d5c51b")
     private val SCP = UUID.fromString("e16c6e20-b041-11e4-a4c3-0002a5d5c51b")
@@ -49,6 +55,12 @@ object IqosPlugin {
     private val FIRMWARE_CHARGER = byteArrayOf(0x00, 0xC0.toByte(), 0x00, 0x00, 0x00, 0x00, 0x00)
     private val FIRMWARE_HOLDER = byteArrayOf(0x00, 0xC9.toByte(), 0x00, 0x00, 0x00, 0x00, 0x00)
     private val TELEMETRY = byteArrayOf(0x00, 0xC9.toByte(), 0x10, 0x02, 0x01, 0x01, 0x75, 0xD6.toByte())
+    /** Canal del aviso «holder listo»: el único propio que se reenvía al PC. */
+    const val CHANNEL = "iqos"
+    private const val NOTIFICATION_ID = 7306
+    private const val MIN_CHARGE_MS = 60_000L
+    private const val READY_TIMEOUT_MS = 60 * 60_000L
+    private const val HOLDER_BACK_MS = 3_000L
     /** Cuánto vibra «Buscar mi IQOS» si nadie lo para. */
     private const val FIND_MS = 30_000L
 
@@ -66,12 +78,30 @@ object IqosPlugin {
         val firmware: String? = null,
         val model: String = "",
         val readAt: Long? = null,
+        /** Hora de reloj de la última lectura, para enseñarla. */
+        val readClock: Long? = null,
+        /** Releyendo todo (al conectar, cada media hora o con «Actualizar»). */
+        val refreshing: Boolean = false,
+        /** La última relectura terminó sin que el IQOS diera la batería. */
+        val refreshFailed: Boolean = false,
         val error: String = "",
         /** «Buscar mi IQOS» vibrando. */
         val finding: Boolean = false,
         /** Ajustes (null = aún no leído o el modelo no lo tiene). */
         val settings: IqosProtocol.Settings = IqosProtocol.Settings(),
-    )
+    ) {
+        /**
+         * Se sabe que el holder no está en el cargador: sin él no hay usos,
+         * firmware del holder ni ajustes (esas consultas quedan sin respuesta).
+         */
+        val holderOut get() = charger != null && holder == null
+
+        /**
+         * El ILUMA i PRIME no da porcentajes intermedios del holder: 0
+         * mientras carga y 100 al terminar (visto: 0 → 100 a los 5 min 42 s).
+         */
+        val holderCharging get() = holder == 0
+    }
 
     val status = MutableStateFlow(Status())
 
@@ -87,11 +117,15 @@ object IqosPlugin {
     }
 
     private val ops = ArrayDeque<Op>()
+    private var refreshStarted = 0L
+    /** Desde cuándo se ve cargar el holder. */
+    private var chargingSince: Long? = null
     private var busy = false
-    private val scpTimeout = Runnable { done() }
+    private val opTimeout = Runnable { done() }
     private val telemetry = Runnable { refresh() }
     private val findTimeout: Runnable = Runnable { find(false) }
     private val recheck = Runnable { connect() }
+    private val holderBack = Runnable { refresh() }
 
     fun isEnabled(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ENABLED, false)
@@ -106,6 +140,7 @@ object IqosPlugin {
         ctx = context.applicationContext
         if (!isEnabled(ctx)) return
         handler.post {
+            IqosHistory.load(ctx)
             status.value = status.value.copy(enabled = true)
             connect()
         }
@@ -144,7 +179,7 @@ object IqosPlugin {
 
     /** Cambia un ajuste (comandos de [IqosProtocol]) y lo vuelve a leer para confirmar. */
     fun change(setting: IqosProtocol.Setting, on: Boolean): Boolean = handler.post {
-        if (!status.value.connected) return@post
+        if (!status.value.connected || status.value.holderOut) return@post
         setting.write(on).forEach { ops.add(Op.Ask(it)) }
         ops.add(Op.Ask(setting.read))
         next()
@@ -198,7 +233,8 @@ object IqosPlugin {
     private fun close() {
         handler.removeCallbacks(recheck)
         handler.removeCallbacks(telemetry)
-        handler.removeCallbacks(scpTimeout)
+        handler.removeCallbacks(holderBack)
+        handler.removeCallbacks(opTimeout)
         ops.clear()
         busy = false
         runCatching { gatt?.close() }
@@ -217,6 +253,10 @@ object IqosPlugin {
     }
 
     private fun enqueue(full: Boolean) {
+        if (status.value.refreshing) return
+        refreshStarted = SystemClock.elapsedRealtime()
+        status.value = status.value.copy(refreshing = true, refreshFailed = false)
+        publish()
         if (full && status.value.model.isEmpty()) ops.add(Op.Read(MODEL))
         ops.add(Op.Read(BATTERY))
         if (full) {
@@ -237,15 +277,26 @@ object IqosPlugin {
     private fun characteristic(uuid: UUID): BluetoothGattCharacteristic? =
         gatt?.services?.firstNotNullOfOrNull { it.getCharacteristic(uuid) }
 
+    /** Solo `00 C0 …` lo contesta el cargador; lo demás es del holder. */
+    private fun needsHolder(cmd: ByteArray) = cmd[1] != 0xC0.toByte()
+
     private fun next() {
         if (busy) return
         val g = gatt ?: return
         val op = ops.removeFirstOrNull() ?: run {
-            status.value = status.value.copy(readAt = SystemClock.elapsedRealtime())
+            val s = status.value
+            if (s.refreshing) {
+                status.value = s.copy(refreshing = false, refreshFailed = (s.readAt ?: 0L) < refreshStarted)
+            }
             publish()
             return
         }
+        if (op is Op.Ask && needsHolder(op.cmd) && status.value.holderOut) {
+            next()
+            return
+        }
         busy = true
+        handler.postDelayed(opTimeout, if (op is Op.Ask) SCP_TIMEOUT_MS else GATT_TIMEOUT_MS)
         val started =
             when (op) {
                 is Op.Read -> characteristic(op.uuid)?.let { g.readCharacteristic(it) } ?: false
@@ -265,7 +316,6 @@ object IqosPlugin {
                 is Op.Ask -> characteristic(SCP)?.let { c ->
                     // Con respuesta: el IQOS no contesta a las escrituras sin ella.
                     val type = BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
-                    handler.postDelayed(scpTimeout, SCP_TIMEOUT_MS)
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         g.writeCharacteristic(c, op.cmd, type) == BluetoothGatt.GATT_SUCCESS
                     } else {
@@ -282,7 +332,7 @@ object IqosPlugin {
 
     /** Terminó la operación en curso (o falló): pasar a la siguiente. */
     private fun done() {
-        handler.removeCallbacks(scpTimeout)
+        handler.removeCallbacks(opTimeout)
         busy = false
         next()
     }
@@ -296,10 +346,11 @@ object IqosPlugin {
                 } else {
                     ops.clear()
                     busy = false
+                    chargingSince = null
                     handler.removeCallbacks(telemetry)
-                    handler.removeCallbacks(scpTimeout)
+                    handler.removeCallbacks(opTimeout)
                     handler.removeCallbacks(findTimeout)
-                    this@IqosPlugin.status.value = this@IqosPlugin.status.value.copy(connected = false, finding = false)
+                    this@IqosPlugin.status.value = this@IqosPlugin.status.value.copy(connected = false, finding = false, refreshing = false)
                     // autoConnect sigue esperando a que vuelva.
                 }
                 publish()
@@ -341,8 +392,15 @@ object IqosPlugin {
             }
 
             override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic, value: ByteArray) {
+                val wasOut = this@IqosPlugin.status.value.holderOut
                 onValue(c.uuid, value)
                 if (c.uuid == SCP && busy) done() else publish()
+                // El holder acaba de volver: leer usos y ajustes, con un
+                // margen para que el cargador hable con él.
+                if (wasOut && this@IqosPlugin.status.value.holder != null) {
+                    handler.removeCallbacks(holderBack)
+                    handler.postDelayed(holderBack, HOLDER_BACK_MS)
+                }
             }
 
             @Deprecated("Android 12 y anteriores")
@@ -356,9 +414,17 @@ object IqosPlugin {
         val s = status.value
         status.value =
             when (uuid) {
-                MODEL -> s.copy(model = String(v).trim())
+                MODEL -> s.copy(model = String(v).trim { it <= ' ' })
                 BATTERY -> IqosProtocol.battery(v)?.let { b ->
-                    s.copy(charger = b.charger, chargerMv = b.chargerMv, holder = b.holder)
+                    onHolder(b.holder)
+                    s.copy(
+                        charger = b.charger,
+                        chargerMv = b.chargerMv,
+                        holder = b.holder,
+                        readAt = SystemClock.elapsedRealtime(),
+                        readClock = System.currentTimeMillis(),
+                        refreshFailed = false,
+                    )
                 } ?: s
                 SCP -> {
                     IqosProtocol.firmware(v)?.let { fw ->
@@ -369,12 +435,57 @@ object IqosPlugin {
                         }
                         null
                     } ?: IqosProtocol.telemetry(v)?.let { (uses, days) ->
+                        if (uses != null) IqosHistory.onTotal(ctx, gatt?.device?.address, uses, System.currentTimeMillis())
                         s.copy(uses = uses ?: s.uses, days = days ?: s.days)
                     } ?: IqosProtocol.setting(v, s.settings)?.let { s.copy(settings = it) } ?: s
                 }
                 else -> s
             }
     }
+
+    // --- Aviso «holder listo» ---------------------------------------------------
+
+    /**
+     * Al enchufar el cable, el holder marca 0 unos segundos y vuelve a 100:
+     * solo cuenta como carga si duró al menos [MIN_CHARGE_MS].
+     */
+    private fun onHolder(holder: Int?) {
+        val now = SystemClock.elapsedRealtime()
+        val since = chargingSince
+        when (holder) {
+            0 -> if (since == null) chargingSince = now
+            else -> {
+                chargingSince = null
+                if (holder == null) cancelReady()
+                else if (holder == 100 && since != null && now - since >= MIN_CHARGE_MS) notifyReady()
+            }
+        }
+    }
+
+    /** Terminó de cargar el holder: avisar aquí y en los PC. */
+    private fun notifyReady() {
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL, ctx.getString(R.string.channel_iqos), NotificationManager.IMPORTANCE_DEFAULT),
+        )
+        val open = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)?.let {
+            PendingIntent.getActivity(ctx, 6, it, PendingIntent.FLAG_IMMUTABLE)
+        }
+        val n =
+            Notification.Builder(ctx, CHANNEL)
+                .setSmallIcon(R.drawable.ic_tile)
+                .setContentTitle(ctx.getString(R.string.plugin_iqos_ready_title))
+                .setContentText(ctx.getString(R.string.plugin_iqos_ready_text))
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .setTimeoutAfter(READY_TIMEOUT_MS)
+                .build()
+        // Sin permiso de notificaciones no sale nada: no es un error.
+        runCatching { nm.notify(NOTIFICATION_ID, n) }
+    }
+
+    /** El holder salió del cargador: el aviso ya no hace falta. */
+    private fun cancelReady() = ctx.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
 
     // --- Tarjeta para los PC ----------------------------------------------------
 
@@ -395,13 +506,24 @@ object IqosPlugin {
         KushareLink.service?.publishPluginCards(json)
     }
 
+    /** «actualizando…», «actualizado a las 22:05:12» o que no contestó. */
+    fun freshness(context: Context, s: Status): String =
+        when {
+            s.refreshing || s.readClock == null -> context.getString(R.string.plugin_iqos_refreshing)
+            s.refreshFailed -> context.getString(R.string.plugin_iqos_refresh_failed)
+            else -> context.getString(
+                R.string.plugin_iqos_refreshed,
+                java.text.DateFormat.getTimeInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(s.readClock)),
+            )
+        }
+
     private fun card(): JSONObject {
         val s = status.value
         val subtitle =
             when {
                 s.error.isNotEmpty() -> s.error
                 s.device == null -> ctx.getString(R.string.plugin_iqos_not_paired)
-                s.connected -> ctx.getString(R.string.plugin_iqos_connected)
+                s.connected -> "${ctx.getString(R.string.plugin_iqos_connected)} · ${freshness(ctx, s)}"
                 s.readAt != null -> ctx.getString(
                     R.string.plugin_iqos_away_since,
                     ((SystemClock.elapsedRealtime() - s.readAt) / 60_000).toInt(),
@@ -414,11 +536,15 @@ object IqosPlugin {
             widgets.put(JSONObject().put("type", "gauge").put("label", label).put("percent", percent).put("text", text))
         s.charger?.let { c ->
             gauge(ctx.getString(R.string.plugin_iqos_charger), c, s.chargerMv?.let { "%.2f V".format(java.util.Locale("es"), it / 1000f) } ?: "")
-            if (s.holder != null) gauge(ctx.getString(R.string.plugin_iqos_holder), s.holder, "")
+            if (s.holderCharging) value(ctx.getString(R.string.plugin_iqos_holder), ctx.getString(R.string.plugin_iqos_holder_charging))
+            else if (s.holder != null) gauge(ctx.getString(R.string.plugin_iqos_holder), s.holder, if (s.holder == 100) ctx.getString(R.string.plugin_iqos_holder_ready) else "")
             else value(ctx.getString(R.string.plugin_iqos_holder), ctx.getString(R.string.plugin_iqos_holder_out))
         }
         s.uses?.let { value(ctx.getString(R.string.plugin_iqos_uses), it.toString()) }
-        s.days?.let { value(ctx.getString(R.string.plugin_iqos_days), it.toString()) }
+        if (s.uses != null) {
+            val today = IqosSticks.today(IqosHistory.events.value, System.currentTimeMillis(), java.time.ZoneId.systemDefault())
+            value(ctx.getString(R.string.iqos_today), today.toString())
+        }
         s.firmware?.let { value(ctx.getString(R.string.plugin_iqos_firmware), it) }
         if (s.model.isNotEmpty()) value(ctx.getString(R.string.plugin_iqos_model), s.model)
         val st = s.settings
@@ -432,8 +558,8 @@ object IqosPlugin {
         status(R.string.plugin_iqos_pause, st.pause)
         fun button(id: String, label: Int) =
             widgets.put(JSONObject().put("type", "button").put("id", id).put("label", ctx.getString(label)))
-        if (s.device != null) button("refresh", R.string.plugin_iqos_refresh)
         if (s.connected) {
+            button("refresh", R.string.plugin_iqos_refresh)
             if (s.finding) button("find_stop", R.string.plugin_iqos_find_stop) else button("find", R.string.plugin_iqos_find)
         }
         return JSONObject()
