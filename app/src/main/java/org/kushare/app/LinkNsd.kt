@@ -33,6 +33,7 @@ class LinkNsd(context: Context) {
                 setPort(port)
                 setAttribute("id", deviceId)
                 setAttribute("n", deviceName)
+                setAttribute("k", "android")
             }
         val listener =
             object : NsdManager.RegistrationListener {

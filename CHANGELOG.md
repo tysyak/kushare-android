@@ -6,6 +6,9 @@ Todos los cambios notables de kushare-android. Formato basado en
 
 ## [Sin publicar]
 
+### Cambiado
+- El anuncio mDNS del enlace dice que es un teléfono (TXT `k=android`), para que el PC lo distinga de otros PCs en su diagnóstico de red.
+
 ## [0.9.1] - 2026-12-11
 
 ### Añadido

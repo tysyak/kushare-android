@@ -445,7 +445,14 @@ pub fn dispatch(callback: &dyn LinkCallback, device_id: String, feature: pb::Fea
         | F::LanStatus(_)
         // El volumen del teléfono no se controla desde el PC.
         | F::SetAudioVolume(_)
-        | F::UsbTetherState(_) => {}
+        | F::UsbTetherState(_)
+        // Archivos por el enlace: solo entre PCs (el teléfono usa Quick Share).
+        | F::FileChunk(_)
+        | F::FileCancel(_)
+        | F::FileDone(_)
+        | F::StreamOpen(_)
+        | F::StreamData(_)
+        | F::StreamClose(_) => {}
     }
 }
 
