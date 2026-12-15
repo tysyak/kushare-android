@@ -226,6 +226,56 @@ pub trait LinkCallback: Send + Sync {
     /// El PC pulsó el botón `action` de la tarjeta `card` de un plugin de
     /// este teléfono.
     fn on_plugin_action(&self, device_id: String, plugin: String, card: String, action: String);
+
+    // --- Control remoto y pantallas (0.10) ---
+    /// El PC pulsa una tecla o escribe en el teléfono. `key`: «lock-screen»
+    /// (bloquear), «back», «home-screen», «recents», «enter», «backspace»…
+    fn on_key_input(&self, device_id: String, key: String, text: String, modifiers: Vec<String>);
+    /// El PC toca la pantalla del teléfono (coordenadas 0..1). `action`:
+    /// down|move|up|tap|long-press|scroll (`dx`/`dy` en fracción de pantalla).
+    fn on_touch_input(&self, device_id: String, action: String, x: f32, y: f32, dx: f32, dy: f32);
+    /// Empieza un vídeo de pantalla. `mode` «phone»: el PC quiere ver esta
+    /// pantalla (mandarla con [`LinkService::send_screen_video`]).
+    #[allow(clippy::too_many_arguments)]
+    fn on_screen_video_start(
+        &self,
+        device_id: String,
+        mode: String,
+        width: u32,
+        height: u32,
+        dpi: u32,
+        max_size: u32,
+        bitrate: u32,
+        fps: u32,
+        output: String,
+    );
+    fn on_screen_video_stop(&self, device_id: String, mode: String);
+    /// Un trozo H.264 (Annex-B) del vídeo del PC («second»). Confirmarlo con
+    /// [`LinkService::send_screen_video_ack`] al mostrarlo.
+    #[allow(clippy::too_many_arguments)]
+    fn on_screen_video(
+        &self,
+        device_id: String,
+        mode: String,
+        seq: u32,
+        data: Vec<u8>,
+        keyframe: bool,
+        width: u32,
+        height: u32,
+    );
+    /// El PC ya mostró el trozo `seq` del vídeo del teléfono.
+    fn on_screen_video_ack(&self, device_id: String, mode: String, seq: u32, want_keyframe: bool);
+    #[allow(clippy::too_many_arguments)]
+    fn on_screen_video_state(
+        &self,
+        device_id: String,
+        mode: String,
+        active: bool,
+        error: String,
+        width: u32,
+        height: u32,
+        backend: String,
+    );
 }
 
 const TCP_DIAL_TIMEOUT: Duration = Duration::from_secs(4);
@@ -1170,6 +1220,178 @@ impl LinkService {
 
     // --- Funciones extra: control del peer (el PC) ------------------------
 
+    /// Touchpad: ratón relativo (píxeles), botones que se pulsan/sueltan
+    /// (1 izq., 2 der., 4 central) y rueda en «clics» (positivo = bajar /
+    /// derecha).
+    #[allow(clippy::too_many_arguments)]
+    pub fn send_pointer(
+        &self,
+        device_id: String,
+        dx: f32,
+        dy: f32,
+        press: u32,
+        release: u32,
+        scroll_x: f32,
+        scroll_y: f32,
+    ) {
+        self.send_kind(
+            &device_id,
+            F::PointerInput(pb::PointerInput {
+                dx,
+                dy,
+                press,
+                release,
+                scroll_x,
+                scroll_y,
+                ..Default::default()
+            }),
+        );
+    }
+
+    /// Segunda pantalla: ratón en una posición 0..1 del vídeo.
+    #[allow(clippy::too_many_arguments)]
+    pub fn send_pointer_absolute(
+        &self,
+        device_id: String,
+        x: f32,
+        y: f32,
+        press: u32,
+        release: u32,
+        scroll_x: f32,
+        scroll_y: f32,
+    ) {
+        self.send_kind(
+            &device_id,
+            F::PointerInput(pb::PointerInput {
+                absolute: true,
+                x,
+                y,
+                press,
+                release,
+                scroll_x,
+                scroll_y,
+                ..Default::default()
+            }),
+        );
+    }
+
+    /// Texto y/o tecla especial hacia el PC («lock-screen» bloquea su sesión).
+    pub fn send_key(&self, device_id: String, key: String, text: String, modifiers: Vec<String>) {
+        self.send_kind(
+            &device_id,
+            F::KeyInput(pb::KeyInput {
+                text,
+                key,
+                modifiers,
+            }),
+        );
+    }
+
+    /// Pide un vídeo de pantalla («second»: ser segunda pantalla del PC, con
+    /// el tamaño y densidad de esta; `output` no vacío = reflejar esa).
+    #[allow(clippy::too_many_arguments)]
+    pub fn start_screen_video(
+        &self,
+        device_id: String,
+        mode: String,
+        width: u32,
+        height: u32,
+        dpi: u32,
+        max_size: u32,
+        bitrate: u32,
+        fps: u32,
+        output: String,
+    ) {
+        self.send_kind(
+            &device_id,
+            F::ScreenVideoStart(pb::ScreenVideoStart {
+                mode,
+                width,
+                height,
+                dpi,
+                max_size,
+                bitrate,
+                fps,
+                output,
+            }),
+        );
+    }
+
+    pub fn stop_screen_video(&self, device_id: String, mode: String) {
+        self.send_kind(&device_id, F::ScreenVideoStop(pb::ScreenVideoStop { mode }));
+    }
+
+    /// Un trozo del vídeo de esta pantalla («phone»). Solo por Wi-Fi: sin
+    /// enlace de datos no se manda y devuelve `false`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn send_screen_video(
+        &self,
+        device_id: String,
+        mode: String,
+        seq: u32,
+        data: Vec<u8>,
+        keyframe: bool,
+        width: u32,
+        height: u32,
+    ) -> bool {
+        if !self.manager.has_bulk(&device_id) {
+            return false;
+        }
+        self.send_kind(
+            &device_id,
+            F::ScreenVideo(pb::ScreenVideo {
+                mode,
+                seq,
+                data,
+                keyframe,
+                width,
+                height,
+            }),
+        );
+        true
+    }
+
+    pub fn send_screen_video_ack(
+        &self,
+        device_id: String,
+        mode: String,
+        seq: u32,
+        want_keyframe: bool,
+    ) {
+        self.send_kind(
+            &device_id,
+            F::ScreenVideoAck(pb::ScreenVideoAck {
+                mode,
+                seq,
+                want_keyframe,
+            }),
+        );
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn report_screen_video_state(
+        &self,
+        device_id: String,
+        mode: String,
+        active: bool,
+        error: String,
+        width: u32,
+        height: u32,
+        backend: String,
+    ) {
+        self.send_kind(
+            &device_id,
+            F::ScreenVideoState(pb::ScreenVideoState {
+                mode,
+                active,
+                error,
+                width,
+                height,
+                backend,
+            }),
+        );
+    }
+
     /// `player_id` vacío = todos. `action`: play-pause|play|pause|next|previous|stop.
     pub fn send_media_command(&self, device_id: String, player_id: String, action: String) {
         let cmd = pb::MediaCommand {
@@ -1217,6 +1439,17 @@ impl LinkService {
     }
 
     pub fn local_apps(&self) -> Vec<MobileApp> {
+        self.local_apps_inner()
+    }
+}
+
+impl LinkService {
+    fn send_kind(&self, device_id: &str, kind: F) {
+        self.manager
+            .send_feature(device_id, pb::Feature { kind: Some(kind) });
+    }
+
+    fn local_apps_inner(&self) -> Vec<MobileApp> {
         self.manager
             .local_apps()
             .into_iter()

@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ContentPaste
+import androidx.compose.material.icons.rounded.Mouse
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Feedback
 import androidx.compose.material.icons.rounded.Laptop
@@ -51,7 +52,7 @@ import org.kushare.app.R
 import org.kushare.app.UpdateChecker
 
 /** Destinos del menú lateral. */
-enum class DrawerTarget { Devices, Clipboard, ScanQr, Plugins, Permissions, Settings, Updates, Feedback }
+enum class DrawerTarget { Devices, Touchpad, Clipboard, ScanQr, Plugins, Permissions, Settings, Updates, Feedback }
 
 /**
  * Menú lateral al estilo de Enlace Móvil: este teléfono arriba, los PC
@@ -152,6 +153,7 @@ fun DrawerContent(onSelect: (DrawerTarget) -> Unit) {
                 Text(stringResource(R.string.drawer_add_pc), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             }
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+            DrawerItem(Icons.Rounded.Mouse, stringResource(R.string.drawer_touchpad)) { onSelect(DrawerTarget.Touchpad) }
             DrawerItem(Icons.Rounded.ContentPaste, stringResource(R.string.settings_clipboard)) { onSelect(DrawerTarget.Clipboard) }
             DrawerItem(Icons.Rounded.QrCodeScanner, stringResource(R.string.qr_title)) { onSelect(DrawerTarget.ScanQr) }
             DrawerItem(Icons.Rounded.Extension, stringResource(R.string.settings_plugins)) { onSelect(DrawerTarget.Plugins) }

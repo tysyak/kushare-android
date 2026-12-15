@@ -804,6 +804,27 @@ internal interface UniffiCallbackInterfaceLinkCallbackMethod40 : com.sun.jna.Cal
 internal interface UniffiCallbackInterfaceLinkCallbackMethod41 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`plugin`: RustBuffer.ByValue,`card`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceLinkCallbackMethod42 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`modifiers`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod43 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`x`: Float,`y`: Float,`dx`: Float,`dy`: Float,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod44 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`width`: Int,`height`: Int,`dpi`: Int,`maxSize`: Int,`bitrate`: Int,`fps`: Int,`output`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod45 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod46 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`data`: RustBuffer.ByValue,`keyframe`: Byte,`width`: Int,`height`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod47 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`wantKeyframe`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod48 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`active`: Byte,`error`: RustBuffer.ByValue,`width`: Int,`height`: Int,`backend`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
 @Structure.FieldOrder("uniffiFree", "uniffiClone", "onIncomingRequest", "onCompleted", "onFailed")
 internal open class UniffiVTableCallbackInterfaceReceiveCallback(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
@@ -873,7 +894,7 @@ internal open class UniffiVTableCallbackInterfaceByteStreamIo(
     }
 
 }
-@Structure.FieldOrder("uniffiFree", "uniffiClone", "onPairingRequested", "onPairingFinished", "onPeersChanged", "onNotificationPosted", "onNotificationRemoved", "onDismissLocal", "onActionRequested", "onReplyRequested", "onPeerBattery", "onPeerPlayers", "onPeerAudioOutputs", "onMediaCommand", "onSetAudioOutput", "onSetRinger", "onCallCommand", "onPhotoListRequest", "onPhotoRequest", "onClipboard", "onSmsThreadsRequest", "onSmsMessagesRequest", "onSendSms", "onCallLogRequest", "onContactsRequest", "onContactPhotosRequest", "onDial", "onActiveNotificationsRequest", "onWallpaperRequest", "onPhotoDelete", "onFindPhone", "onCamerasRequest", "onWebcamStart", "onWebcamStop", "onWebcamAck", "onQrScan", "onMicStart", "onMicStop", "onDtmf", "onWifiNetwork", "onUsbTether", "onUsbTetherStop", "onPluginCards", "onPluginAction")
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "onPairingRequested", "onPairingFinished", "onPeersChanged", "onNotificationPosted", "onNotificationRemoved", "onDismissLocal", "onActionRequested", "onReplyRequested", "onPeerBattery", "onPeerPlayers", "onPeerAudioOutputs", "onMediaCommand", "onSetAudioOutput", "onSetRinger", "onCallCommand", "onPhotoListRequest", "onPhotoRequest", "onClipboard", "onSmsThreadsRequest", "onSmsMessagesRequest", "onSendSms", "onCallLogRequest", "onContactsRequest", "onContactPhotosRequest", "onDial", "onActiveNotificationsRequest", "onWallpaperRequest", "onPhotoDelete", "onFindPhone", "onCamerasRequest", "onWebcamStart", "onWebcamStop", "onWebcamAck", "onQrScan", "onMicStart", "onMicStop", "onDtmf", "onWifiNetwork", "onUsbTether", "onUsbTetherStop", "onPluginCards", "onPluginAction", "onKeyInput", "onTouchInput", "onScreenVideoStart", "onScreenVideoStop", "onScreenVideo", "onScreenVideoAck", "onScreenVideoState")
 internal open class UniffiVTableCallbackInterfaceLinkCallback(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
     @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
@@ -919,6 +940,13 @@ internal open class UniffiVTableCallbackInterfaceLinkCallback(
     @JvmField internal var `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod39? = null,
     @JvmField internal var `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod40? = null,
     @JvmField internal var `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod41? = null,
+    @JvmField internal var `onKeyInput`: UniffiCallbackInterfaceLinkCallbackMethod42? = null,
+    @JvmField internal var `onTouchInput`: UniffiCallbackInterfaceLinkCallbackMethod43? = null,
+    @JvmField internal var `onScreenVideoStart`: UniffiCallbackInterfaceLinkCallbackMethod44? = null,
+    @JvmField internal var `onScreenVideoStop`: UniffiCallbackInterfaceLinkCallbackMethod45? = null,
+    @JvmField internal var `onScreenVideo`: UniffiCallbackInterfaceLinkCallbackMethod46? = null,
+    @JvmField internal var `onScreenVideoAck`: UniffiCallbackInterfaceLinkCallbackMethod47? = null,
+    @JvmField internal var `onScreenVideoState`: UniffiCallbackInterfaceLinkCallbackMethod48? = null,
 ) : Structure() {
     class UniffiByValue(
         `uniffiFree`: UniffiCallbackInterfaceFree? = null,
@@ -965,7 +993,14 @@ internal open class UniffiVTableCallbackInterfaceLinkCallback(
         `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod39? = null,
         `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod40? = null,
         `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod41? = null,
-    ): UniffiVTableCallbackInterfaceLinkCallback(`uniffiFree`,`uniffiClone`,`onPairingRequested`,`onPairingFinished`,`onPeersChanged`,`onNotificationPosted`,`onNotificationRemoved`,`onDismissLocal`,`onActionRequested`,`onReplyRequested`,`onPeerBattery`,`onPeerPlayers`,`onPeerAudioOutputs`,`onMediaCommand`,`onSetAudioOutput`,`onSetRinger`,`onCallCommand`,`onPhotoListRequest`,`onPhotoRequest`,`onClipboard`,`onSmsThreadsRequest`,`onSmsMessagesRequest`,`onSendSms`,`onCallLogRequest`,`onContactsRequest`,`onContactPhotosRequest`,`onDial`,`onActiveNotificationsRequest`,`onWallpaperRequest`,`onPhotoDelete`,`onFindPhone`,`onCamerasRequest`,`onWebcamStart`,`onWebcamStop`,`onWebcamAck`,`onQrScan`,`onMicStart`,`onMicStop`,`onDtmf`,`onWifiNetwork`,`onUsbTether`,`onUsbTetherStop`,`onPluginCards`,`onPluginAction`,), Structure.ByValue
+        `onKeyInput`: UniffiCallbackInterfaceLinkCallbackMethod42? = null,
+        `onTouchInput`: UniffiCallbackInterfaceLinkCallbackMethod43? = null,
+        `onScreenVideoStart`: UniffiCallbackInterfaceLinkCallbackMethod44? = null,
+        `onScreenVideoStop`: UniffiCallbackInterfaceLinkCallbackMethod45? = null,
+        `onScreenVideo`: UniffiCallbackInterfaceLinkCallbackMethod46? = null,
+        `onScreenVideoAck`: UniffiCallbackInterfaceLinkCallbackMethod47? = null,
+        `onScreenVideoState`: UniffiCallbackInterfaceLinkCallbackMethod48? = null,
+    ): UniffiVTableCallbackInterfaceLinkCallback(`uniffiFree`,`uniffiClone`,`onPairingRequested`,`onPairingFinished`,`onPeersChanged`,`onNotificationPosted`,`onNotificationRemoved`,`onDismissLocal`,`onActionRequested`,`onReplyRequested`,`onPeerBattery`,`onPeerPlayers`,`onPeerAudioOutputs`,`onMediaCommand`,`onSetAudioOutput`,`onSetRinger`,`onCallCommand`,`onPhotoListRequest`,`onPhotoRequest`,`onClipboard`,`onSmsThreadsRequest`,`onSmsMessagesRequest`,`onSendSms`,`onCallLogRequest`,`onContactsRequest`,`onContactPhotosRequest`,`onDial`,`onActiveNotificationsRequest`,`onWallpaperRequest`,`onPhotoDelete`,`onFindPhone`,`onCamerasRequest`,`onWebcamStart`,`onWebcamStop`,`onWebcamAck`,`onQrScan`,`onMicStart`,`onMicStop`,`onDtmf`,`onWifiNetwork`,`onUsbTether`,`onUsbTetherStop`,`onPluginCards`,`onPluginAction`,`onKeyInput`,`onTouchInput`,`onScreenVideoStart`,`onScreenVideoStop`,`onScreenVideo`,`onScreenVideoAck`,`onScreenVideoState`,), Structure.ByValue
 
    internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceLinkCallback) {
         `uniffiFree` = other.`uniffiFree`
@@ -1012,6 +1047,13 @@ internal open class UniffiVTableCallbackInterfaceLinkCallback(
         `onUsbTetherStop` = other.`onUsbTetherStop`
         `onPluginCards` = other.`onPluginCards`
         `onPluginAction` = other.`onPluginAction`
+        `onKeyInput` = other.`onKeyInput`
+        `onTouchInput` = other.`onTouchInput`
+        `onScreenVideoStart` = other.`onScreenVideoStart`
+        `onScreenVideoStop` = other.`onScreenVideoStop`
+        `onScreenVideo` = other.`onScreenVideo`
+        `onScreenVideoAck` = other.`onScreenVideoAck`
+        `onScreenVideoState` = other.`onScreenVideoState`
     }
 
 }
@@ -1106,6 +1148,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_report_mic_state(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_report_screen_video_state(
+    ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_report_usb_tether(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_report_webcam_state(
@@ -1124,6 +1168,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_contacts(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_send_key(
+    ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_media_command(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_mic_audio(
@@ -1134,7 +1180,15 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_plugin_action(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_send_pointer(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_send_pointer_absolute(
+    ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_qr_result(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_send_screen_video(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_send_screen_video_ack(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_set_audio_output(
     ): Int
@@ -1154,7 +1208,11 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_shutdown(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_start_screen_video(
+    ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_start_tcp_listener(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_stop_screen_video(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_unpair(
     ): Int
@@ -1260,6 +1318,20 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_action(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_key_input(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_touch_input(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_start(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_stop(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_ack(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_state(
+    ): Int
     external fun ffi_kushare_mobile_uniffi_contract_version(
     ): Int
 
@@ -1350,6 +1422,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_report_mic_state(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`active`: Byte,`error`: RustBuffer.ByValue,`adpcm`: Byte,`rate`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    external fun uniffi_kushare_mobile_fn_method_linkservice_report_screen_video_state(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`active`: Byte,`error`: RustBuffer.ByValue,`width`: Int,`height`: Int,`backend`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_report_usb_tether(`ptr`: Long,`active`: Byte,`error`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_report_webcam_state(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`active`: Byte,`cameraId`: RustBuffer.ByValue,`error`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -1368,6 +1442,8 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_contacts(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`contacts`: RustBuffer.ByValue,`error`: RustBuffer.ByValue,
     ): Long
+    external fun uniffi_kushare_mobile_fn_method_linkservice_send_key(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`modifiers`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_media_command(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`playerId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_mic_audio(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`seq`: Int,`pcm`: RustBuffer.ByValue,`adpcm`: Byte,uniffi_out_err: UniffiRustCallStatus, 
@@ -1378,7 +1454,15 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_plugin_action(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`plugin`: RustBuffer.ByValue,`card`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    external fun uniffi_kushare_mobile_fn_method_linkservice_send_pointer(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`dx`: Float,`dy`: Float,`press`: Int,`release`: Int,`scrollX`: Float,`scrollY`: Float,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
+    external fun uniffi_kushare_mobile_fn_method_linkservice_send_pointer_absolute(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`x`: Float,`y`: Float,`press`: Int,`release`: Int,`scrollX`: Float,`scrollY`: Float,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_qr_result(`ptr`: Long,`text`: RustBuffer.ByValue,`format`: RustBuffer.ByValue,`dateMs`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
+    external fun uniffi_kushare_mobile_fn_method_linkservice_send_screen_video(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`data`: RustBuffer.ByValue,`keyframe`: Byte,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): Byte
+    external fun uniffi_kushare_mobile_fn_method_linkservice_send_screen_video_ack(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`wantKeyframe`: Byte,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_set_audio_output(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`outputId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
@@ -1398,8 +1482,12 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_shutdown(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    external fun uniffi_kushare_mobile_fn_method_linkservice_start_screen_video(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`width`: Int,`height`: Int,`dpi`: Int,`maxSize`: Int,`bitrate`: Int,`fps`: Int,`output`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_start_tcp_listener(`ptr`: Long,`port`: Short,
     ): Long
+    external fun uniffi_kushare_mobile_fn_method_linkservice_stop_screen_video(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_unpair(`ptr`: Long,`deviceId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_wake_reconnect(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -1643,6 +1731,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_report_mic_state() and 0xFFFF) != 59201) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_report_screen_video_state() and 0xFFFF) != 62303) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_report_usb_tether() and 0xFFFF) != 42611) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1670,6 +1761,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_contacts() and 0xFFFF) != 36997) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_key() and 0xFFFF) != 951) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_media_command() and 0xFFFF) != 41604) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1685,7 +1779,19 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_plugin_action() and 0xFFFF) != 29451) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_pointer() and 0xFFFF) != 50999) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_pointer_absolute() and 0xFFFF) != 55456) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_qr_result() and 0xFFFF) != 48503) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_screen_video() and 0xFFFF) != 43532) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_screen_video_ack() and 0xFFFF) != 30278) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_set_audio_output() and 0xFFFF) != 1181) {
@@ -1715,7 +1821,13 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_shutdown() and 0xFFFF) != 33778) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_start_screen_video() and 0xFFFF) != 15281) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_start_tcp_listener() and 0xFFFF) != 2926) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_stop_screen_video() and 0xFFFF) != 40045) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_unpair() and 0xFFFF) != 2855) {
@@ -1872,6 +1984,27 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_action() and 0xFFFF) != 56363) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_key_input() and 0xFFFF) != 51840) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_touch_input() and 0xFFFF) != 43110) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_start() and 0xFFFF) != 51841) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_stop() and 0xFFFF) != 65112) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video() and 0xFFFF) != 29514) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_ack() and 0xFFFF) != 20085) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_state() and 0xFFFF) != 39630) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
 }
@@ -2528,6 +2661,8 @@ public interface LinkServiceInterface {
      */
     fun `reportMicState`(`deviceId`: kotlin.String, `active`: kotlin.Boolean, `error`: kotlin.String, `adpcm`: kotlin.Boolean, `rate`: kotlin.UInt)
     
+    fun `reportScreenVideoState`(`deviceId`: kotlin.String, `mode`: kotlin.String, `active`: kotlin.Boolean, `error`: kotlin.String, `width`: kotlin.UInt, `height`: kotlin.UInt, `backend`: kotlin.String)
+    
     /**
      * Estado de la VPN de internet por USB (`error` vacío si va bien).
      */
@@ -2555,6 +2690,11 @@ public interface LinkServiceInterface {
     suspend fun `sendContactPhotos`(`deviceId`: kotlin.String, `requestId`: kotlin.ULong, `photos`: List<MobileContactPhoto>, `error`: kotlin.String)
     
     suspend fun `sendContacts`(`deviceId`: kotlin.String, `requestId`: kotlin.ULong, `contacts`: List<MobileContact>, `error`: kotlin.String)
+    
+    /**
+     * Texto y/o tecla especial hacia el PC («lock-screen» bloquea su sesión).
+     */
+    fun `sendKey`(`deviceId`: kotlin.String, `key`: kotlin.String, `text`: kotlin.String, `modifiers`: List<kotlin.String>)
     
     /**
      * `player_id` vacío = todos. `action`: play-pause|play|pause|next|previous|stop.
@@ -2586,9 +2726,29 @@ public interface LinkServiceInterface {
     fun `sendPluginAction`(`deviceId`: kotlin.String, `plugin`: kotlin.String, `card`: kotlin.String, `action`: kotlin.String)
     
     /**
+     * Touchpad: ratón relativo (píxeles), botones que se pulsan/sueltan
+     * (1 izq., 2 der., 4 central) y rueda en «clics» (positivo = bajar /
+     * derecha).
+     */
+    fun `sendPointer`(`deviceId`: kotlin.String, `dx`: kotlin.Float, `dy`: kotlin.Float, `press`: kotlin.UInt, `release`: kotlin.UInt, `scrollX`: kotlin.Float, `scrollY`: kotlin.Float)
+    
+    /**
+     * Segunda pantalla: ratón en una posición 0..1 del vídeo.
+     */
+    fun `sendPointerAbsolute`(`deviceId`: kotlin.String, `x`: kotlin.Float, `y`: kotlin.Float, `press`: kotlin.UInt, `release`: kotlin.UInt, `scrollX`: kotlin.Float, `scrollY`: kotlin.Float)
+    
+    /**
      * Código leído con el escáner: a todos los PC conectados.
      */
     fun `sendQrResult`(`text`: kotlin.String, `format`: kotlin.String, `dateMs`: kotlin.Long)
+    
+    /**
+     * Un trozo del vídeo de esta pantalla («phone»). Solo por Wi-Fi: sin
+     * enlace de datos no se manda y devuelve `false`.
+     */
+    fun `sendScreenVideo`(`deviceId`: kotlin.String, `mode`: kotlin.String, `seq`: kotlin.UInt, `data`: kotlin.ByteArray, `keyframe`: kotlin.Boolean, `width`: kotlin.UInt, `height`: kotlin.UInt): kotlin.Boolean
+    
+    fun `sendScreenVideoAck`(`deviceId`: kotlin.String, `mode`: kotlin.String, `seq`: kotlin.UInt, `wantKeyframe`: kotlin.Boolean)
     
     fun `sendSetAudioOutput`(`deviceId`: kotlin.String, `outputId`: kotlin.String)
     
@@ -2626,11 +2786,19 @@ public interface LinkServiceInterface {
     fun `shutdown`()
     
     /**
+     * Pide un vídeo de pantalla («second»: ser segunda pantalla del PC, con
+     * el tamaño y densidad de esta; `output` no vacío = reflejar esa).
+     */
+    fun `startScreenVideo`(`deviceId`: kotlin.String, `mode`: kotlin.String, `width`: kotlin.UInt, `height`: kotlin.UInt, `dpi`: kotlin.UInt, `maxSize`: kotlin.UInt, `bitrate`: kotlin.UInt, `fps`: kotlin.UInt, `output`: kotlin.String)
+    
+    /**
      * Escucha conexiones del enlace en `port` (si está ocupado, en uno
      * libre). Devuelve el puerto real, para anunciarlo por mDNS; también
      * se manda en el `Hello` para que el PC pueda reconectar sin escanear.
      */
     suspend fun `startTcpListener`(`port`: kotlin.UShort): kotlin.UShort
+    
+    fun `stopScreenVideo`(`deviceId`: kotlin.String, `mode`: kotlin.String)
     
     fun `unpair`(`deviceId`: kotlin.String)
     
@@ -3226,6 +3394,25 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
     
     
 
+    override fun `reportScreenVideoState`(`deviceId`: kotlin.String, `mode`: kotlin.String, `active`: kotlin.Boolean, `error`: kotlin.String, `width`: kotlin.UInt, `height`: kotlin.UInt, `backend`: kotlin.String)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_report_screen_video_state(
+        it,
+        
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterString.lower(`mode`),
+        FfiConverterBoolean.lower(`active`),
+        FfiConverterString.lower(`error`),
+        FfiConverterUInt.lower(`width`),
+        FfiConverterUInt.lower(`height`),
+        FfiConverterString.lower(`backend`),_status)
+}
+    }
+    
+    
+
     
     /**
      * Estado de la VPN de internet por USB (`error` vacío si va bien).
@@ -3431,6 +3618,25 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
 
     
     /**
+     * Texto y/o tecla especial hacia el PC («lock-screen» bloquea su sesión).
+     */override fun `sendKey`(`deviceId`: kotlin.String, `key`: kotlin.String, `text`: kotlin.String, `modifiers`: List<kotlin.String>)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_send_key(
+        it,
+        
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterString.lower(`key`),
+        FfiConverterString.lower(`text`),
+        FfiConverterSequenceString.lower(`modifiers`),_status)
+}
+    }
+    
+    
+
+    
+    /**
      * `player_id` vacío = todos. `action`: play-pause|play|pause|next|previous|stop.
      */override fun `sendMediaCommand`(`deviceId`: kotlin.String, `playerId`: kotlin.String, `action`: kotlin.String)
         = 
@@ -3555,6 +3761,52 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
 
     
     /**
+     * Touchpad: ratón relativo (píxeles), botones que se pulsan/sueltan
+     * (1 izq., 2 der., 4 central) y rueda en «clics» (positivo = bajar /
+     * derecha).
+     */override fun `sendPointer`(`deviceId`: kotlin.String, `dx`: kotlin.Float, `dy`: kotlin.Float, `press`: kotlin.UInt, `release`: kotlin.UInt, `scrollX`: kotlin.Float, `scrollY`: kotlin.Float)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_send_pointer(
+        it,
+        
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterFloat.lower(`dx`),
+        FfiConverterFloat.lower(`dy`),
+        FfiConverterUInt.lower(`press`),
+        FfiConverterUInt.lower(`release`),
+        FfiConverterFloat.lower(`scrollX`),
+        FfiConverterFloat.lower(`scrollY`),_status)
+}
+    }
+    
+    
+
+    
+    /**
+     * Segunda pantalla: ratón en una posición 0..1 del vídeo.
+     */override fun `sendPointerAbsolute`(`deviceId`: kotlin.String, `x`: kotlin.Float, `y`: kotlin.Float, `press`: kotlin.UInt, `release`: kotlin.UInt, `scrollX`: kotlin.Float, `scrollY`: kotlin.Float)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_send_pointer_absolute(
+        it,
+        
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterFloat.lower(`x`),
+        FfiConverterFloat.lower(`y`),
+        FfiConverterUInt.lower(`press`),
+        FfiConverterUInt.lower(`release`),
+        FfiConverterFloat.lower(`scrollX`),
+        FfiConverterFloat.lower(`scrollY`),_status)
+}
+    }
+    
+    
+
+    
+    /**
      * Código leído con el escáner: a todos los PC conectados.
      */override fun `sendQrResult`(`text`: kotlin.String, `format`: kotlin.String, `dateMs`: kotlin.Long)
         = 
@@ -3566,6 +3818,46 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
         FfiConverterString.lower(`text`),
         FfiConverterString.lower(`format`),
         FfiConverterLong.lower(`dateMs`),_status)
+}
+    }
+    
+    
+
+    
+    /**
+     * Un trozo del vídeo de esta pantalla («phone»). Solo por Wi-Fi: sin
+     * enlace de datos no se manda y devuelve `false`.
+     */override fun `sendScreenVideo`(`deviceId`: kotlin.String, `mode`: kotlin.String, `seq`: kotlin.UInt, `data`: kotlin.ByteArray, `keyframe`: kotlin.Boolean, `width`: kotlin.UInt, `height`: kotlin.UInt): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_send_screen_video(
+        it,
+        
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterString.lower(`mode`),
+        FfiConverterUInt.lower(`seq`),
+        FfiConverterByteArray.lower(`data`),
+        FfiConverterBoolean.lower(`keyframe`),
+        FfiConverterUInt.lower(`width`),
+        FfiConverterUInt.lower(`height`),_status)
+}
+    }
+    )
+    }
+    
+
+    override fun `sendScreenVideoAck`(`deviceId`: kotlin.String, `mode`: kotlin.String, `seq`: kotlin.UInt, `wantKeyframe`: kotlin.Boolean)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_send_screen_video_ack(
+        it,
+        
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterString.lower(`mode`),
+        FfiConverterUInt.lower(`seq`),
+        FfiConverterBoolean.lower(`wantKeyframe`),_status)
 }
     }
     
@@ -3764,6 +4056,31 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
 
     
     /**
+     * Pide un vídeo de pantalla («second»: ser segunda pantalla del PC, con
+     * el tamaño y densidad de esta; `output` no vacío = reflejar esa).
+     */override fun `startScreenVideo`(`deviceId`: kotlin.String, `mode`: kotlin.String, `width`: kotlin.UInt, `height`: kotlin.UInt, `dpi`: kotlin.UInt, `maxSize`: kotlin.UInt, `bitrate`: kotlin.UInt, `fps`: kotlin.UInt, `output`: kotlin.String)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_start_screen_video(
+        it,
+        
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterString.lower(`mode`),
+        FfiConverterUInt.lower(`width`),
+        FfiConverterUInt.lower(`height`),
+        FfiConverterUInt.lower(`dpi`),
+        FfiConverterUInt.lower(`maxSize`),
+        FfiConverterUInt.lower(`bitrate`),
+        FfiConverterUInt.lower(`fps`),
+        FfiConverterString.lower(`output`),_status)
+}
+    }
+    
+    
+
+    
+    /**
      * Escucha conexiones del enlace en `port` (si está ocupado, en uno
      * libre). Devuelve el puerto real, para anunciarlo por mDNS; también
      * se manda en el `Hello` para que el PC pueda reconectar sin escanear.
@@ -3788,6 +4105,20 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
         MobileException.ErrorHandler,
     )
     }
+
+    override fun `stopScreenVideo`(`deviceId`: kotlin.String, `mode`: kotlin.String)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_stop_screen_video(
+        it,
+        
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterString.lower(`mode`),_status)
+}
+    }
+    
+    
 
     
     @Throws(MobileException::class)override fun `unpair`(`deviceId`: kotlin.String)
@@ -5473,6 +5804,39 @@ public interface LinkCallback {
      */
     fun `onPluginAction`(`deviceId`: kotlin.String, `plugin`: kotlin.String, `card`: kotlin.String, `action`: kotlin.String)
     
+    /**
+     * El PC pulsa una tecla o escribe en el teléfono. `key`: «lock-screen»
+     * (bloquear), «back», «home-screen», «recents», «enter», «backspace»…
+     */
+    fun `onKeyInput`(`deviceId`: kotlin.String, `key`: kotlin.String, `text`: kotlin.String, `modifiers`: List<kotlin.String>)
+    
+    /**
+     * El PC toca la pantalla del teléfono (coordenadas 0..1). `action`:
+     * down|move|up|tap|long-press|scroll (`dx`/`dy` en fracción de pantalla).
+     */
+    fun `onTouchInput`(`deviceId`: kotlin.String, `action`: kotlin.String, `x`: kotlin.Float, `y`: kotlin.Float, `dx`: kotlin.Float, `dy`: kotlin.Float)
+    
+    /**
+     * Empieza un vídeo de pantalla. `mode` «phone»: el PC quiere ver esta
+     * pantalla (mandarla con [`LinkService::send_screen_video`]).
+     */
+    fun `onScreenVideoStart`(`deviceId`: kotlin.String, `mode`: kotlin.String, `width`: kotlin.UInt, `height`: kotlin.UInt, `dpi`: kotlin.UInt, `maxSize`: kotlin.UInt, `bitrate`: kotlin.UInt, `fps`: kotlin.UInt, `output`: kotlin.String)
+    
+    fun `onScreenVideoStop`(`deviceId`: kotlin.String, `mode`: kotlin.String)
+    
+    /**
+     * Un trozo H.264 (Annex-B) del vídeo del PC («second»). Confirmarlo con
+     * [`LinkService::send_screen_video_ack`] al mostrarlo.
+     */
+    fun `onScreenVideo`(`deviceId`: kotlin.String, `mode`: kotlin.String, `seq`: kotlin.UInt, `data`: kotlin.ByteArray, `keyframe`: kotlin.Boolean, `width`: kotlin.UInt, `height`: kotlin.UInt)
+    
+    /**
+     * El PC ya mostró el trozo `seq` del vídeo del teléfono.
+     */
+    fun `onScreenVideoAck`(`deviceId`: kotlin.String, `mode`: kotlin.String, `seq`: kotlin.UInt, `wantKeyframe`: kotlin.Boolean)
+    
+    fun `onScreenVideoState`(`deviceId`: kotlin.String, `mode`: kotlin.String, `active`: kotlin.Boolean, `error`: kotlin.String, `width`: kotlin.UInt, `height`: kotlin.UInt, `backend`: kotlin.String)
+    
     companion object
 }
 
@@ -6056,6 +6420,122 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
+    internal object `onKeyInput`: UniffiCallbackInterfaceLinkCallbackMethod42 {
+        override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`modifiers`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onKeyInput`(
+                    FfiConverterString.lift(`deviceId`),
+                    FfiConverterString.lift(`key`),
+                    FfiConverterString.lift(`text`),
+                    FfiConverterSequenceString.lift(`modifiers`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onTouchInput`: UniffiCallbackInterfaceLinkCallbackMethod43 {
+        override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`x`: Float,`y`: Float,`dx`: Float,`dy`: Float,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onTouchInput`(
+                    FfiConverterString.lift(`deviceId`),
+                    FfiConverterString.lift(`action`),
+                    FfiConverterFloat.lift(`x`),
+                    FfiConverterFloat.lift(`y`),
+                    FfiConverterFloat.lift(`dx`),
+                    FfiConverterFloat.lift(`dy`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onScreenVideoStart`: UniffiCallbackInterfaceLinkCallbackMethod44 {
+        override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`width`: Int,`height`: Int,`dpi`: Int,`maxSize`: Int,`bitrate`: Int,`fps`: Int,`output`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onScreenVideoStart`(
+                    FfiConverterString.lift(`deviceId`),
+                    FfiConverterString.lift(`mode`),
+                    FfiConverterUInt.lift(`width`),
+                    FfiConverterUInt.lift(`height`),
+                    FfiConverterUInt.lift(`dpi`),
+                    FfiConverterUInt.lift(`maxSize`),
+                    FfiConverterUInt.lift(`bitrate`),
+                    FfiConverterUInt.lift(`fps`),
+                    FfiConverterString.lift(`output`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onScreenVideoStop`: UniffiCallbackInterfaceLinkCallbackMethod45 {
+        override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onScreenVideoStop`(
+                    FfiConverterString.lift(`deviceId`),
+                    FfiConverterString.lift(`mode`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onScreenVideo`: UniffiCallbackInterfaceLinkCallbackMethod46 {
+        override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`data`: RustBuffer.ByValue,`keyframe`: Byte,`width`: Int,`height`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onScreenVideo`(
+                    FfiConverterString.lift(`deviceId`),
+                    FfiConverterString.lift(`mode`),
+                    FfiConverterUInt.lift(`seq`),
+                    FfiConverterByteArray.lift(`data`),
+                    FfiConverterBoolean.lift(`keyframe`),
+                    FfiConverterUInt.lift(`width`),
+                    FfiConverterUInt.lift(`height`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onScreenVideoAck`: UniffiCallbackInterfaceLinkCallbackMethod47 {
+        override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`wantKeyframe`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onScreenVideoAck`(
+                    FfiConverterString.lift(`deviceId`),
+                    FfiConverterString.lift(`mode`),
+                    FfiConverterUInt.lift(`seq`),
+                    FfiConverterBoolean.lift(`wantKeyframe`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onScreenVideoState`: UniffiCallbackInterfaceLinkCallbackMethod48 {
+        override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`active`: Byte,`error`: RustBuffer.ByValue,`width`: Int,`height`: Int,`backend`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onScreenVideoState`(
+                    FfiConverterString.lift(`deviceId`),
+                    FfiConverterString.lift(`mode`),
+                    FfiConverterBoolean.lift(`active`),
+                    FfiConverterString.lift(`error`),
+                    FfiConverterUInt.lift(`width`),
+                    FfiConverterUInt.lift(`height`),
+                    FfiConverterString.lift(`backend`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
 
     internal object uniffiFree: UniffiCallbackInterfaceFree {
         override fun callback(handle: Long) {
@@ -6114,6 +6594,13 @@ internal object uniffiCallbackInterfaceLinkCallback {
         `onUsbTetherStop`,
         `onPluginCards`,
         `onPluginAction`,
+        `onKeyInput`,
+        `onTouchInput`,
+        `onScreenVideoStart`,
+        `onScreenVideoStop`,
+        `onScreenVideo`,
+        `onScreenVideoAck`,
+        `onScreenVideoState`,
     )
 
     // Registers the foreign callback with the Rust side.

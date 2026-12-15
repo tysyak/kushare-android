@@ -363,6 +363,42 @@ object KushareLink {
 
         override fun onPhotoDelete(deviceId: String, requestId: ULong, photoId: String) =
             PhoneData.onPhotoDelete(deviceId, requestId, photoId)
+
+        override fun onKeyInput(deviceId: String, key: String, text: String, modifiers: List<String>) =
+            RemoteControl.onKeyInput(appContext, key, text, modifiers)
+
+        override fun onTouchInput(deviceId: String, action: String, x: Float, y: Float, dx: Float, dy: Float) =
+            RemoteControl.onTouchInput(appContext, action, x, y, dx, dy)
+
+        override fun onScreenVideoStart(
+            deviceId: String, mode: String, width: UInt, height: UInt, dpi: UInt,
+            maxSize: UInt, bitrate: UInt, fps: UInt, output: String,
+        ) {
+            when (mode) {
+                PhoneScreen.MODE -> PhoneScreen.requestStart(appContext, PhoneScreenRequest(deviceId, maxSize.toInt(), bitrate.toInt(), fps.toInt()))
+                // El PC ofrece ser su segunda pantalla: se abre y ella pide el vídeo.
+                SecondScreen.MODE -> SecondScreen.open(appContext, deviceId, output)
+            }
+        }
+
+        override fun onScreenVideoStop(deviceId: String, mode: String) {
+            when (mode) {
+                PhoneScreen.MODE -> PhoneScreen.stop(appContext)
+                SecondScreen.MODE -> SecondScreen.onStop(deviceId)
+            }
+        }
+
+        override fun onScreenVideo(deviceId: String, mode: String, seq: UInt, data: ByteArray, keyframe: Boolean, width: UInt, height: UInt) {
+            if (mode == SecondScreen.MODE) SecondScreen.onFrame(deviceId, seq, data, keyframe, width, height)
+        }
+
+        override fun onScreenVideoAck(deviceId: String, mode: String, seq: UInt, wantKeyframe: Boolean) {
+            if (mode == PhoneScreen.MODE) PhoneScreen.onAck(wantKeyframe)
+        }
+
+        override fun onScreenVideoState(deviceId: String, mode: String, active: Boolean, error: String, width: UInt, height: UInt, backend: String) {
+            if (mode == SecondScreen.MODE) SecondScreen.onState(deviceId, active, error, backend)
+        }
     }
 
     /** Se vio un dispositivo kushare en la red durante una búsqueda. */

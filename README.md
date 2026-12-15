@@ -26,6 +26,9 @@ Del lado del PC (cliente [kushare](https://github.com/tysyak/kushare)): ver sus 
 - **Internet del PC por cable USB** (avanzado): con la depuración USB activada, el PC puede compartir su internet por el cable; la app abre una VPN (la primera vez pide permiso).
 - **Internet del PC**: si el PC comparte su internet con una red Wi-Fi propia (*Compartir internet* en kushare), te la manda y el teléfono pregunta si conectarse; también se puede escanear su QR con la cámara o con el escáner de la app.
 - **Plugins** (menú lateral, apagados por defecto) que también se ven en el PC. **IQOS ILUMA**: vinculado con el teléfono, muestra la batería del cargador y del holder, usos, firmware y modelo, con el historial de sticks por media hora, hora, día, semana, mes y año y un aviso cuando el holder termina de cargar (en *Plugins*, en *Inicio* mientras está conectado y en el PC); cambia brillo, modo eco, autoarranque y modo pausa; *Buscar mi IQOS*. Los plugins del PC salen en *Dispositivos → Del PC*.
+- **Touchpad y teclado del PC** (*Touchpad* en el menú lateral): ratón con gestos, botones, texto y teclas especiales; también por Bluetooth. Botón **Bloquear** el PC en su tarjeta.
+- **El PC ve y controla el teléfono** (como scrcpy): vídeo H.264 por Wi-Fi; tocar, escribir y navegar necesitan el servicio de accesibilidad de kushare.
+- **Segunda pantalla del PC**: el teléfono en horizontal muestra un monitor nuevo del PC (Hyprland, sway, GNOME, KDE) o refleja uno (niri); los toques son el ratón.
 - **Actualizaciones** desde *Ajustes*: busca el último release en GitHub, lo descarga y lo instala con el instalador del sistema (que exige la misma firma).
 - **Botón en los ajustes rápidos** (la cortina de Wi-Fi, Bluetooth…):
   - encendido mantiene el enlace; apagado detiene kushare del todo;
@@ -51,6 +54,8 @@ Ver el [FAQ de kushare](https://github.com/tysyak/kushare/blob/main/FAQ.md): fir
 | SMS (opcional) | Leer y mandar SMS desde el PC. |
 | Registro de llamadas, contactos y llamar (opcional) | Llamadas recientes, buscar contactos y llamar desde el PC. |
 | Acceso a todos los archivos (opcional) | Solo para que el PC muestre el fondo de pantalla (Android no lo deja leer de otra forma); sin él, el PC usa sus colores. |
+| Servicio de accesibilidad (opcional) | Que el PC toque, escriba, vaya atrás/inicio/recientes y bloquee el teléfono. Solo actúa con órdenes del PC vinculado; no lee nada. |
+| Grabar la pantalla (cada vez) | Mandar la pantalla al PC cuando la pide (servicio en primer plano *mediaProjection*). |
 | Instalar apps (al actualizar) | Instalar la versión nueva de kushare desde la propia app. |
 
 Los opcionales se conceden en *Ajustes → Funciones del teléfono*. Los reproductores se leen gracias al acceso a notificaciones (no hace falta otro permiso).

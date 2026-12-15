@@ -50,6 +50,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.kushare.app.ui.Appearance
 import org.kushare.app.ui.DevicesScreen
+import org.kushare.app.ui.TouchpadScreen
 import org.kushare.app.ui.HomeScreen
 import org.kushare.app.ui.KushareTheme
 import org.kushare.app.ui.ReceiveScreen
@@ -89,6 +90,9 @@ private sealed class Screen(val depth: Int) {
 
     /** Historial del portapapeles. */
     data object Clipboard : Screen(1)
+
+    /** El teléfono como touchpad y teclado de un PC. */
+    data class Touchpad(val deviceId: String? = null) : Screen(2)
 }
 
 /** Actividad principal: aloja toda la interfaz de Compose y recibe lo que se comparte con kushare. */
@@ -321,6 +325,7 @@ private fun KushareApp(activity: ComponentActivity, openDevices: MutableState<Bo
                         screen = Screen.Devices
                     }
                     DrawerTarget.Clipboard -> screen = Screen.Clipboard
+                    DrawerTarget.Touchpad -> screen = Screen.Touchpad()
                     DrawerTarget.Plugins -> screen = Screen.Plugins
                     DrawerTarget.Permissions -> screen = Screen.Permissions
                     DrawerTarget.Settings -> screen = Screen.Settings
@@ -366,7 +371,8 @@ private fun KushareApp(activity: ComponentActivity, openDevices: MutableState<Bo
                     onMenu = { scope.launch { drawerState.open() } },
                     onPlugins = { screen = Screen.Plugins },
                 )
-            is Screen.Devices -> DevicesScreen(onBack = ::goHome)
+            is Screen.Devices -> DevicesScreen(onBack = ::goHome, onTouchpad = { screen = Screen.Touchpad(it) })
+            is Screen.Touchpad -> TouchpadScreen(initialDevice = current.deviceId, onBack = ::goHome)
             is Screen.Settings -> SettingsScreen(onBack = ::goHome, onPermissions = { screen = Screen.Permissions })
             is Screen.Permissions -> PermissionsScreen(onBack = ::goHome)
             is Screen.Plugins -> PluginsScreen(onBack = ::goHome)

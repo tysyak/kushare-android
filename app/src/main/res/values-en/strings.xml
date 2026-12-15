@@ -329,4 +329,33 @@
     <string name="mic_stop">Stop the microphone</string>
     <string name="perm_mic">Microphone</string>
     <string name="perm_mic_detail">Optional: use the phone as the PC microphone.</string>
+    <string name="channel_remote_control">Control from the PC</string>
+    <string name="remote_enable_title">The PC wants to control the phone</string>
+    <string name="remote_enable_text">Turn on “kushare: control from the PC” in Accessibility so the PC can tap, type, navigate and lock the screen.</string>
+    <string name="remote_service_label">kushare: control from the PC</string>
+    <string name="remote_service_description">Lets your PCs paired with kushare tap the screen, use back/home/recents, type into the focused field and lock the phone. It only acts when the PC asks; it does not read or store what is on screen.</string>
+    <string name="remote_lock_pc">Lock the PC</string>
+    <string name="channel_phone_screen">Screen on the PC</string>
+    <string name="phone_screen_request_title">The PC wants to see your screen</string>
+    <string name="phone_screen_request_text">Tap to allow it.</string>
+    <string name="phone_screen_denied">screen sharing was declined on the phone</string>
+    <string name="phone_screen_active">The PC is viewing your screen</string>
+    <string name="phone_screen_needs_wifi">the screen only goes over Wi-Fi (the data link is needed)</string>
+    <string name="common_stop">Stop</string>
+    <string name="second_screen_title">Use as second screen</string>
+    <string name="second_screen_offer">The PC wants to use the phone as a second screen. Tap to open it.</string>
+    <string name="second_screen_waiting">Waiting for the PC image…</string>
+    <string name="second_screen_error">Could not start: %1$s</string>
+    <string name="touchpad_title">Touchpad and keyboard</string>
+    <string name="touchpad_no_pc">No PC is connected.</string>
+    <string name="touchpad_left">Left</string>
+    <string name="touchpad_right">Right</string>
+    <string name="touchpad_type_here">Type here for the PC</string>
+    <string name="touchpad_speed">Speed</string>
+    <string name="touchpad_hint">One finger moves · tap = click · two fingers scroll (tap = right click) · double-tap and hold = drag</string>
+    <string name="drawer_touchpad">Touchpad and keyboard</string>
+    <string name="devices_touchpad">Touchpad</string>
+    <string name="devices_lock">Lock</string>
+    <string name="perm_accessibility">Control from the PC</string>
+    <string name="perm_accessibility_detail">Optional: let the PC tap, navigate, type and lock the phone (accessibility service).</string>
 </resources>

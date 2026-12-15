@@ -294,6 +294,7 @@ internal fun PhoneFeaturesCard() {
     var overlay by remember { mutableStateOf(Settings.canDrawOverlays(context)) }
     var mic by remember { mutableStateOf(org.kushare.app.Mic.hasPermission(context)) }
     var unrestricted by remember { mutableStateOf(batteryUnrestricted(context)) }
+    var accessibility by remember { mutableStateOf(org.kushare.app.RemoteControl.isEnabled(context)) }
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer =
@@ -309,6 +310,7 @@ internal fun PhoneFeaturesCard() {
                     overlay = Settings.canDrawOverlays(context)
                     mic = org.kushare.app.Mic.hasPermission(context)
                     unrestricted = batteryUnrestricted(context)
+                    accessibility = org.kushare.app.RemoteControl.isEnabled(context)
                 }
             }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -418,6 +420,12 @@ internal fun PhoneFeaturesCard() {
             onGrant = {
                 context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}")))
             },
+        )
+        PermissionRow(
+            title = stringResource(R.string.perm_accessibility),
+            subtitle = stringResource(R.string.perm_accessibility_detail),
+            granted = accessibility,
+            onGrant = { org.kushare.app.RemoteControl.openSettings(context) },
         )
         PermissionRow(
             title = stringResource(R.string.features_battery),

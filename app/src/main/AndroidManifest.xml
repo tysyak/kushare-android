@@ -53,6 +53,8 @@
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <!-- Llamadas y SMS son opcionales: también se instala en tablets sin SIM. -->
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <!-- El PC ve la pantalla del teléfono (MediaProjection, permiso del sistema cada vez). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Vibrar al buscar el teléfono y al leer un QR (faltaba: no vibraba). -->
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -227,6 +229,45 @@
                 <action android:name="android.telecom.InCallService" />
             </intent-filter>
         </service>
+
+        <!-- Control remoto: el PC toca, navega, escribe y bloquea el teléfono
+             (solo si el usuario activa este servicio de accesibilidad). -->
+        <service
+            android:name=".KushareAccessibilityService"
+            android:exported="false"
+            android:label="@string/remote_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service" />
+        </service>
+
+        <!-- Pantalla del teléfono en el PC y el teléfono como segunda pantalla. -->
+        <service
+            android:name=".PhoneScreenService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+        <service
+            android:name=".PhoneScreenStopService"
+            android:exported="false" />
+        <activity
+            android:name=".PhoneScreenActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name=".SecondScreenActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 
         <!-- Webcam y escáner de QR (no exportados). -->
         <service

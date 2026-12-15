@@ -108,7 +108,7 @@ private data class AppFilterTarget(val peer: MobilePeer, val outgoing: Boolean)
 
 /** Pantalla Dispositivos: emparejados, búsqueda, emparejado por PIN y ajustes de cada PC. */
 @Composable
-fun DevicesScreen(onBack: () -> Unit) {
+fun DevicesScreen(onBack: () -> Unit, onTouchpad: (String) -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val peers by KushareLink.peers.collectAsState()
@@ -251,6 +251,7 @@ fun DevicesScreen(onBack: () -> Unit) {
                         KushareLink.refreshPeers()
                     },
                     onApps = { outgoing -> filterTarget = AppFilterTarget(peer, outgoing) },
+                    onTouchpad = { onTouchpad(peer.deviceId) },
                     onUnpair = {
                         runCatching { KushareLink.service?.unpair(peer.deviceId) }
                         KushareLink.refreshPeers()
@@ -535,8 +536,10 @@ private fun PeerCard(
     extras: PeerExtras?,
     onDirection: (outgoing: Boolean, enabled: Boolean) -> Unit,
     onApps: (outgoing: Boolean) -> Unit,
+    onTouchpad: () -> Unit,
     onUnpair: () -> Unit,
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val via =
         when {
             peer.transport?.startsWith("bluetooth") == true -> "Bluetooth"
@@ -582,6 +585,20 @@ private fun PeerCard(
             }
         }
         if (peer.connected && extras != null) PeerControls(peer.deviceId, extras)
+        if (peer.connected && peer.deviceKind == "desktop") {
+            // Control remoto: touchpad/teclado, segunda pantalla y bloquear el PC.
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+                FilledTonalButton(onClick = onTouchpad, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.devices_touchpad)) }
+                FilledTonalButton(onClick = { org.kushare.app.SecondScreen.open(context, peer.deviceId) }, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(R.string.second_screen_title))
+                }
+            }
+            OutlinedButton(
+                onClick = { KushareLink.service?.sendKey(peer.deviceId, "lock-screen", "", emptyList()) },
+                shapes = ButtonDefaults.shapes(),
+                modifier = Modifier.padding(top = 4.dp),
+            ) { Text(stringResource(R.string.devices_lock)) }
+        }
         Spacer(Modifier.size(8.dp))
         SwitchRow(stringResource(R.string.devices_send_notifications), peer.outgoingEnabled, { onDirection(true, it) })
         SwitchRow(stringResource(R.string.devices_receive_notifications), peer.incomingEnabled, { onDirection(false, it) })

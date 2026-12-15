@@ -6,6 +6,12 @@ Todos los cambios notables de kushare-android. Formato basado en
 
 ## [Sin publicar]
 
+### Añadido
+- **Touchpad y teclado del PC** (menú lateral *Touchpad*, o el botón de la tarjeta del PC): un dedo mueve, tocar = clic, dos dedos desplazan (tocar con dos = clic derecho, con tres = central), tocar dos veces y mantener arrastra; botones izquierdo/derecho, campo de texto que escribe en el PC y fila de teclas especiales (Esc, Tab, flechas, Ctrl+C/V…). Velocidad ajustable. Funciona también por Bluetooth.
+- **Bloquear**: el PC elegido desde la tarjeta del PC, y el teléfono desde el PC.
+- **El PC ve y controla el teléfono**: al pedirlo el PC, Android pregunta si se graba la pantalla y se manda en H.264 por Wi-Fi; los clics del PC se convierten en toques. Para tocar, escribir, ir atrás/inicio/recientes y bloquear hay que activar el **servicio de accesibilidad de kushare** (*Ajustes → Permisos*).
+- **Segunda pantalla del PC**: *Usar como segunda pantalla* en la tarjeta del PC abre la pantalla completa en horizontal con la imagen de un monitor nuevo del PC (o de uno reflejado); los toques son el ratón (mantener = clic derecho, dos dedos = desplazar). Solo por Wi-Fi. También se puede abrir desde el PC (con «Mostrar sobre otras apps», o tocando el aviso).
+
 ### Cambiado
 - El anuncio mDNS del enlace dice que es un teléfono (TXT `k=android`), para que el PC lo distinga de otros PCs en su diagnóstico de red.
 

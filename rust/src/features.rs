@@ -420,6 +420,21 @@ pub fn dispatch(callback: &dyn LinkCallback, device_id: String, feature: pb::Fea
             callback.on_wallpaper_request(device_id, r.request_id, r.max_size.clamp(256, 2048))
         }
         F::PhotoDelete(r) => callback.on_photo_delete(device_id, r.request_id, r.id),
+        F::KeyInput(k) => callback.on_key_input(device_id, k.key, k.text, k.modifiers),
+        F::TouchInput(t) => callback.on_touch_input(device_id, t.action, t.x, t.y, t.dx, t.dy),
+        F::ScreenVideoStart(v) => callback.on_screen_video_start(
+            device_id, v.mode, v.width, v.height, v.dpi, v.max_size, v.bitrate, v.fps, v.output,
+        ),
+        F::ScreenVideoStop(v) => callback.on_screen_video_stop(device_id, v.mode),
+        F::ScreenVideo(v) => callback.on_screen_video(
+            device_id, v.mode, v.seq, v.data, v.keyframe, v.width, v.height,
+        ),
+        F::ScreenVideoAck(a) => {
+            callback.on_screen_video_ack(device_id, a.mode, a.seq, a.want_keyframe)
+        }
+        F::ScreenVideoState(s) => callback.on_screen_video_state(
+            device_id, s.mode, s.active, s.error, s.width, s.height, s.backend,
+        ),
         // Solo los manda un teléfono (o son respuestas que el PC no pide al teléfono).
         F::RingerMode(_)
         | F::CallState(_)
@@ -452,7 +467,9 @@ pub fn dispatch(callback: &dyn LinkCallback, device_id: String, feature: pb::Fea
         | F::FileDone(_)
         | F::StreamOpen(_)
         | F::StreamData(_)
-        | F::StreamClose(_) => {}
+        | F::StreamClose(_)
+        // El ratón del PC no se mueve desde otro PC a través del teléfono.
+        | F::PointerInput(_) => {}
     }
 }
 

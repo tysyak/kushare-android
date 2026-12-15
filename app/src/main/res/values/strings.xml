@@ -338,4 +338,33 @@
     <string name="mic_stop">Parar el micrófono</string>
     <string name="perm_mic">Micrófono</string>
     <string name="perm_mic_detail">Opcional: usar el teléfono como micrófono del PC.</string>
+    <string name="channel_remote_control">Control desde el PC</string>
+    <string name="remote_enable_title">El PC quiere controlar el teléfono</string>
+    <string name="remote_enable_text">Activa «kushare: control desde el PC» en Accesibilidad para que el PC pueda tocar, escribir, navegar y bloquear la pantalla.</string>
+    <string name="remote_service_label">kushare: control desde el PC</string>
+    <string name="remote_service_description">Deja que tus PCs vinculados con kushare toquen la pantalla, usen atrás/inicio/recientes, escriban en el campo con el foco y bloqueen el teléfono. Solo actúa cuando el PC lo pide; no lee ni guarda lo que hay en pantalla.</string>
+    <string name="remote_lock_pc">Bloquear el PC</string>
+    <string name="channel_phone_screen">Pantalla en el PC</string>
+    <string name="phone_screen_request_title">El PC quiere ver tu pantalla</string>
+    <string name="phone_screen_request_text">Toca para permitirlo.</string>
+    <string name="phone_screen_denied">se rechazó compartir la pantalla en el teléfono</string>
+    <string name="phone_screen_active">El PC está viendo tu pantalla</string>
+    <string name="phone_screen_needs_wifi">la pantalla solo va por Wi-Fi (hace falta el enlace de datos)</string>
+    <string name="common_stop">Detener</string>
+    <string name="second_screen_title">Usar como segunda pantalla</string>
+    <string name="second_screen_offer">El PC quiere usar el teléfono como segunda pantalla. Toca para abrirla.</string>
+    <string name="second_screen_waiting">Esperando la imagen del PC…</string>
+    <string name="second_screen_error">No se pudo: %1$s</string>
+    <string name="touchpad_title">Touchpad y teclado</string>
+    <string name="touchpad_no_pc">No hay ningún PC conectado.</string>
+    <string name="touchpad_left">Izquierdo</string>
+    <string name="touchpad_right">Derecho</string>
+    <string name="touchpad_type_here">Escribe aquí para el PC</string>
+    <string name="touchpad_speed">Velocidad</string>
+    <string name="touchpad_hint">Un dedo mueve · tocar = clic · dos dedos desplazan (tocar = clic derecho) · tocar dos veces y mantener = arrastrar</string>
+    <string name="drawer_touchpad">Touchpad y teclado</string>
+    <string name="devices_touchpad">Touchpad</string>
+    <string name="devices_lock">Bloquear</string>
+    <string name="perm_accessibility">Control desde el PC</string>
+    <string name="perm_accessibility_detail">Opcional: que el PC toque, navegue, escriba y bloquee el teléfono (servicio de accesibilidad).</string>
 </resources>
