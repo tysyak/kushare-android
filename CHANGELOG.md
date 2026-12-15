@@ -4,7 +4,7 @@ Todos los cambios notables de kushare-android. Formato basado en
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado
 [SemVer](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [0.10.0] - 2026-12-15
 
 ### Añadido
 - **Touchpad y teclado del PC** (menú lateral *Touchpad*, o el botón de la tarjeta del PC): un dedo mueve, tocar = clic, dos dedos desplazan (tocar con dos = clic derecho, con tres = central), tocar dos veces y mantener arrastra; botones izquierdo/derecho, campo de texto que escribe en el PC y fila de teclas especiales (Esc, Tab, flechas, Ctrl+C/V…). Velocidad ajustable. Funciona también por Bluetooth.

@@ -12,8 +12,8 @@ android {
         applicationId = "org.kushare.app"
         minSdk = 29
         targetSdk = 36
-        versionCode = 19
-        versionName = "0.9.1"
+        versionCode = 20
+        versionName = "0.10.0"
     }
 
     // Firma de release: la clave y sus contraseñas viven FUERA del repo, en
