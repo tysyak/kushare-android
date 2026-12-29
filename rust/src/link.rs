@@ -91,8 +91,17 @@ pub struct MobilePeer {
 
 /// Eventos del enlace hacia Kotlin. Se llaman desde hilos del runtime de
 /// Rust (no el hilo principal de Android).
+/// Progreso de [`LinkService::send_files`].
+#[uniffi::export(callback_interface)]
+pub trait FileProgress: Send + Sync {
+    /// Archivo `index` (desde 1) de `count`: `sent` de `total` bytes.
+    fn on_progress(&self, index: u32, count: u32, sent: u64, total: u64);
+}
+
 #[uniffi::export(callback_interface)]
 pub trait LinkCallback: Send + Sync {
+    /// El PC subió un archivo con el explorador (para avisar a la galería).
+    fn on_file_received(&self, path: String);
     fn on_pairing_requested(
         &self,
         device_id: String,
@@ -336,6 +345,10 @@ pub struct LinkService {
     wifi_ready: WifiReady,
     /// Predictor IMA-ADPCM del micrófono (solo Bluetooth).
     mic_adpcm: std::sync::Mutex<kushare_core::audio::AdpcmState>,
+    /// Archivos enviados esperando su `FileDone`.
+    files: Arc<kushare_link::files::FileSender>,
+    /// Explorador de archivos del teléfono (apagado hasta `set_file_access`).
+    fs: Arc<kushare_link::fs::FsServer>,
 }
 
 type WifiReady = Arc<std::sync::Mutex<std::collections::HashSet<String>>>;
@@ -375,8 +388,31 @@ impl LinkService {
         let events_cache = cache.clone();
         let wifi_ready = WifiReady::default();
         let events_ready = wifi_ready.clone();
+        let files = Arc::new(kushare_link::files::FileSender::new());
+        let events_files = files.clone();
+        let fs = Arc::new(kushare_link::fs::FsServer::new(files.clone()));
+        let events_fs = fs.clone();
         let events_task = RUNTIME.spawn(async move {
             while let Some(event) = events.recv().await {
+                if let LinkEvent::Feature {
+                    device_id,
+                    feature: pb::Feature { kind: Some(kind) },
+                } = &event
+                {
+                    // Confirmaciones de archivos enviados desde aquí.
+                    if let F::FileDone(done) = kind {
+                        events_files.on_done(done);
+                        continue;
+                    }
+                    // Explorador de archivos (en orden: los trozos de una
+                    // subida no pueden adelantarse).
+                    if let Some(received) = events_fs.on_feature(&names, device_id, kind).await {
+                        if let Some(r) = received {
+                            callback.on_file_received(r.path.to_string_lossy().into_owned());
+                        }
+                        continue;
+                    }
+                }
                 dispatch(&*callback, &names, &events_cache, &events_ready, event);
             }
         });
@@ -387,6 +423,8 @@ impl LinkService {
             cache,
             wifi_ready,
             mic_adpcm: Default::default(),
+            files,
+            fs,
             tasks: std::sync::Mutex::new(vec![
                 events_task.abort_handle(),
                 reconnect_task.abort_handle(),
@@ -844,6 +882,83 @@ impl LinkService {
             muted,
         };
         features::publish(&self.manager, &self.cache, F::CallState(call));
+    }
+
+    /// Explorar los archivos del teléfono desde el PC: `root` es la carpeta
+    /// que se comparte (el almacenamiento interno); vacío = no compartir.
+    pub fn set_file_access(&self, root: String) -> Result<(), MobileError> {
+        let root = (!root.is_empty()).then(|| PathBuf::from(root));
+        self.fs.set_root(root.as_deref())?;
+        Ok(())
+    }
+
+    /// Manda archivos al PC por el enlace (cifrado y autenticado: el PC no
+    /// pregunta y los deja en su carpeta de Descargas). `paths` son copias
+    /// locales legibles; `names`, el nombre con que guardarlos (vacío = el
+    /// del archivo). Si hay Wi-Fi común, antes se pide al PC que abra el
+    /// enlace de datos (por Bluetooth una foto tarda ~1 min). Devuelve los
+    /// nombres con que se guardaron.
+    pub async fn send_files(
+        &self,
+        device_id: String,
+        paths: Vec<String>,
+        names: Vec<String>,
+        progress: Box<dyn FileProgress>,
+    ) -> Result<Vec<String>, MobileError> {
+        let manager = self.manager.clone();
+        let cache = self.cache.clone();
+        let files = self.files.clone();
+        RUNTIME
+            .spawn(async move {
+                if !manager.is_connected(&device_id) {
+                    anyhow::bail!("el PC no está conectado");
+                }
+                if !manager.has_bulk(&device_id) {
+                    // Volver a anunciar la dirección Wi-Fi hace que el PC
+                    // pruebe y abra el enlace de datos.
+                    let lan = cache.lock().expect("mutex envenenado").lan.clone();
+                    if let Some(lan) = lan.filter(|l| !l.addrs.is_empty()) {
+                        manager.send_feature(
+                            &device_id,
+                            pb::Feature {
+                                kind: Some(F::LanAddress(lan)),
+                            },
+                        );
+                        for _ in 0..30 {
+                            if manager.has_bulk(&device_id) {
+                                break;
+                            }
+                            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+                        }
+                    }
+                }
+                let count = paths.len() as u32;
+                let mut saved = Vec::new();
+                for (i, path) in paths.iter().enumerate() {
+                    let name = names.get(i).filter(|n| !n.is_empty()).map(String::as_str);
+                    let index = i as u32 + 1;
+                    let opts = kushare_link::files::SendOptions {
+                        name,
+                        index,
+                        count,
+                        ..Default::default()
+                    };
+                    let as_saved = files
+                        .send_path(
+                            &manager,
+                            &device_id,
+                            std::path::Path::new(path),
+                            &opts,
+                            |sent, total| progress.on_progress(index, count, sent, total),
+                        )
+                        .await?;
+                    saved.push(as_saved);
+                }
+                anyhow::Ok(saved)
+            })
+            .await
+            .map_err(|e| anyhow::anyhow!(e))?
+            .map_err(Into::into)
     }
 
     /// Modo híbrido: IPs de la Wi-Fi y puerto TCP del enlace, para que el PC

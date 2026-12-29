@@ -44,8 +44,82 @@ object RemoteControl {
         ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
-    fun onKeyInput(ctx: Context, key: String, text: String, modifiers: List<String>) {
+    private const val ACTIVE_ID = 7313
+
+    /** Tras «Cortar», lo que mande ese PC se ignora hasta esta hora (elapsedRealtime). */
+    private val blockedUntil = mutableMapOf<String, Long>()
+
+    /** Tiempo sin órdenes tras el que se quita el aviso de «controlando». */
+    private const val IDLE_MS = 15_000L
+
+    /** Bloqueo tras «Cortar». */
+    const val CUT_MS = 5 * 60_000L
+
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private var shownFor: String? = null
+    private val hide = Runnable { hideActive() }
+    private var appCtx: Context? = null
+
+    @Synchronized
+    private fun blocked(deviceId: String): Boolean {
+        val until = blockedUntil[deviceId] ?: return false
+        if (SystemClock.elapsedRealtime() < until) return true
+        blockedUntil.remove(deviceId)
+        return false
+    }
+
+    /** «Cortar»: deja de obedecer a ese PC un rato y para la captura de pantalla. */
+    @Synchronized
+    fun cut(ctx: Context, deviceId: String) {
+        blockedUntil[deviceId] = SystemClock.elapsedRealtime() + CUT_MS
+        PhoneScreen.stop(ctx)
+        main.removeCallbacks(hide)
+        hideActive()
+        android.widget.Toast.makeText(ctx.applicationContext, R.string.remote_cut_done, android.widget.Toast.LENGTH_LONG).show()
+    }
+
+    /** Aviso visible mientras el PC controla el teléfono (se quita solo sin actividad). */
+    private fun showActive(ctx: Context, deviceId: String) {
+        val app = ctx.applicationContext
+        appCtx = app
+        main.removeCallbacks(hide)
+        main.postDelayed(hide, IDLE_MS)
+        if (shownFor == deviceId) return
+        if (app.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        shownFor = deviceId
+        val name = KushareLink.peers.value.firstOrNull { it.deviceId == deviceId }?.deviceName ?: deviceId
+        val nm = app.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, app.getString(R.string.channel_remote_control), NotificationManager.IMPORTANCE_DEFAULT))
+        val cut = PendingIntent.getService(
+            app,
+            deviceId.hashCode(),
+            Intent(app, RemoteControlCutService::class.java).putExtra("device", deviceId),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        nm.notify(
+            ACTIVE_ID,
+            Notification
+                .Builder(app, CHANNEL)
+                .setSmallIcon(R.drawable.ic_tile)
+                .setContentTitle(app.getString(R.string.remote_active_title, name))
+                .setContentText(app.getString(R.string.remote_active_text))
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .addAction(Notification.Action.Builder(null, app.getString(R.string.remote_cut), cut).build())
+                .build(),
+        )
+    }
+
+    private fun hideActive() {
+        shownFor = null
+        appCtx?.getSystemService(NotificationManager::class.java)?.cancel(ACTIVE_ID)
+    }
+
+    fun onKeyInput(ctx: Context, deviceId: String, key: String, text: String, modifiers: List<String>) {
+        if (blocked(deviceId)) return
         val svc = KushareAccessibilityService.instance ?: return askToEnable(ctx)
+        // Bloquear la pantalla no necesita aviso: es inofensivo.
+        if (key != "lock-screen") main.post { showActive(ctx, deviceId) }
         when (key) {
             "lock-screen" -> svc.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
             "back" -> svc.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
@@ -61,8 +135,10 @@ object RemoteControl {
         if (text.isNotEmpty()) svc.editText { old, start, end -> Edit(old.replaceRange(start, end, text), start + text.length) }
     }
 
-    fun onTouchInput(ctx: Context, action: String, x: Float, y: Float, dx: Float, dy: Float) {
+    fun onTouchInput(ctx: Context, deviceId: String, action: String, x: Float, y: Float, dx: Float, dy: Float) {
+        if (blocked(deviceId)) return
         val svc = KushareAccessibilityService.instance ?: return askToEnable(ctx)
+        main.post { showActive(ctx, deviceId) }
         svc.touch(action, x, y, dx, dy)
     }
 
@@ -91,6 +167,17 @@ object RemoteControl {
                 .setAutoCancel(true)
                 .build(),
         )
+    }
+}
+
+/** Botón «Cortar» del aviso de control remoto. */
+class RemoteControlCutService : android.app.Service() {
+    override fun onBind(intent: Intent?): android.os.IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        intent?.getStringExtra("device")?.let { RemoteControl.cut(this, it) }
+        stopSelf()
+        return START_NOT_STICKY
     }
 }
 
@@ -127,8 +214,7 @@ class KushareAccessibilityService : AccessibilityService() {
     override fun onInterrupt() {}
 
     private fun screenSize(): Pair<Float, Float> {
-        val wm = getSystemService(WindowManager::class.java)
-        val b = wm.maximumWindowMetrics.bounds
+        val b = screenBounds()
         return b.width().toFloat() to b.height().toFloat()
     }
 

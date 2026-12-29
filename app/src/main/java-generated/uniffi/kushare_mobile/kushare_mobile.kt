@@ -678,151 +678,157 @@ internal interface UniffiCallbackInterfaceByteStreamIoMethod1 : com.sun.jna.Call
 internal interface UniffiCallbackInterfaceByteStreamIoMethod2 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceFileProgressMethod0 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`index`: Int,`count`: Int,`sent`: Long,`total`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
 internal interface UniffiCallbackInterfaceLinkCallbackMethod0 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,`pin`: RustBuffer.ByValue,`initiatedLocally`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`path`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod1 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,`accepted`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,`pin`: RustBuffer.ByValue,`initiatedLocally`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod2 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,`accepted`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod3 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`notification`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod4 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`notification`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod5 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod6 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`actionId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod7 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`actionId`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`actionId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod8 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`battery`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`actionId`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod9 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`players`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`battery`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod10 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`selectable`: Byte,`outputs`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`players`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod11 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`playerId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`selectable`: Byte,`outputs`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod12 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`outputId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`playerId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod13 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`outputId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod14 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod15 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`offset`: Int,`limit`: Int,`haveThumbnails`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod16 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`photoId`: RustBuffer.ByValue,`chunkSize`: Int,`background`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod17 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod18 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`offset`: Int,`limit`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod19 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`threadId`: RustBuffer.ByValue,`limit`: Int,`beforeMs`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod20 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`address`: RustBuffer.ByValue,`body`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod21 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`limit`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod22 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod23 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`keys`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod24 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`number`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod25 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`haveIcons`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod26 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`maxSize`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod27 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`photoId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod28 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`ring`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod29 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod30 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`cameraId`: RustBuffer.ByValue,`width`: Int,`height`: Int,`fps`: Int,`quality`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod31 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod32 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`seq`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod33 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod34 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`rate`: Int,`adpcm`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod35 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod36 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`digits`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod37 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`ssid`: RustBuffer.ByValue,`password`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod38 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`port`: Int,`token`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod39 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod40 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`json`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod41 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`plugin`: RustBuffer.ByValue,`card`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod42 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`modifiers`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod43 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`x`: Float,`y`: Float,`dx`: Float,`dy`: Float,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod44 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`width`: Int,`height`: Int,`dpi`: Int,`maxSize`: Int,`bitrate`: Int,`fps`: Int,`output`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
-}
-internal interface UniffiCallbackInterfaceLinkCallbackMethod45 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceLinkCallbackMethod15 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod16 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`offset`: Int,`limit`: Int,`haveThumbnails`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod17 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`photoId`: RustBuffer.ByValue,`chunkSize`: Int,`background`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod18 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod19 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`offset`: Int,`limit`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod20 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`threadId`: RustBuffer.ByValue,`limit`: Int,`beforeMs`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod21 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`address`: RustBuffer.ByValue,`body`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod22 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`limit`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod23 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod24 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`keys`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod25 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`number`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod26 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`haveIcons`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod27 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`maxSize`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod28 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`photoId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod29 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`ring`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod30 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod31 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`cameraId`: RustBuffer.ByValue,`width`: Int,`height`: Int,`fps`: Int,`quality`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod32 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod33 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`seq`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod34 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod35 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`rate`: Int,`adpcm`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod36 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod37 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`digits`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod38 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`ssid`: RustBuffer.ByValue,`password`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod39 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`port`: Int,`token`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod40 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod41 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`json`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod42 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`plugin`: RustBuffer.ByValue,`card`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod43 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`modifiers`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod44 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`x`: Float,`y`: Float,`dx`: Float,`dy`: Float,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod45 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`width`: Int,`height`: Int,`dpi`: Int,`maxSize`: Int,`bitrate`: Int,`fps`: Int,`output`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
 internal interface UniffiCallbackInterfaceLinkCallbackMethod46 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`data`: RustBuffer.ByValue,`keyframe`: Byte,`width`: Int,`height`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod47 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`wantKeyframe`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`data`: RustBuffer.ByValue,`keyframe`: Byte,`width`: Int,`height`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceLinkCallbackMethod48 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`wantKeyframe`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceLinkCallbackMethod49 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`active`: Byte,`error`: RustBuffer.ByValue,`width`: Int,`height`: Int,`backend`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 @Structure.FieldOrder("uniffiFree", "uniffiClone", "onIncomingRequest", "onCompleted", "onFailed")
@@ -894,117 +900,139 @@ internal open class UniffiVTableCallbackInterfaceByteStreamIo(
     }
 
 }
-@Structure.FieldOrder("uniffiFree", "uniffiClone", "onPairingRequested", "onPairingFinished", "onPeersChanged", "onNotificationPosted", "onNotificationRemoved", "onDismissLocal", "onActionRequested", "onReplyRequested", "onPeerBattery", "onPeerPlayers", "onPeerAudioOutputs", "onMediaCommand", "onSetAudioOutput", "onSetRinger", "onCallCommand", "onPhotoListRequest", "onPhotoRequest", "onClipboard", "onSmsThreadsRequest", "onSmsMessagesRequest", "onSendSms", "onCallLogRequest", "onContactsRequest", "onContactPhotosRequest", "onDial", "onActiveNotificationsRequest", "onWallpaperRequest", "onPhotoDelete", "onFindPhone", "onCamerasRequest", "onWebcamStart", "onWebcamStop", "onWebcamAck", "onQrScan", "onMicStart", "onMicStop", "onDtmf", "onWifiNetwork", "onUsbTether", "onUsbTetherStop", "onPluginCards", "onPluginAction", "onKeyInput", "onTouchInput", "onScreenVideoStart", "onScreenVideoStop", "onScreenVideo", "onScreenVideoAck", "onScreenVideoState")
-internal open class UniffiVTableCallbackInterfaceLinkCallback(
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "onProgress")
+internal open class UniffiVTableCallbackInterfaceFileProgress(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
     @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
-    @JvmField internal var `onPairingRequested`: UniffiCallbackInterfaceLinkCallbackMethod0? = null,
-    @JvmField internal var `onPairingFinished`: UniffiCallbackInterfaceLinkCallbackMethod1? = null,
-    @JvmField internal var `onPeersChanged`: UniffiCallbackInterfaceLinkCallbackMethod2? = null,
-    @JvmField internal var `onNotificationPosted`: UniffiCallbackInterfaceLinkCallbackMethod3? = null,
-    @JvmField internal var `onNotificationRemoved`: UniffiCallbackInterfaceLinkCallbackMethod4? = null,
-    @JvmField internal var `onDismissLocal`: UniffiCallbackInterfaceLinkCallbackMethod5? = null,
-    @JvmField internal var `onActionRequested`: UniffiCallbackInterfaceLinkCallbackMethod6? = null,
-    @JvmField internal var `onReplyRequested`: UniffiCallbackInterfaceLinkCallbackMethod7? = null,
-    @JvmField internal var `onPeerBattery`: UniffiCallbackInterfaceLinkCallbackMethod8? = null,
-    @JvmField internal var `onPeerPlayers`: UniffiCallbackInterfaceLinkCallbackMethod9? = null,
-    @JvmField internal var `onPeerAudioOutputs`: UniffiCallbackInterfaceLinkCallbackMethod10? = null,
-    @JvmField internal var `onMediaCommand`: UniffiCallbackInterfaceLinkCallbackMethod11? = null,
-    @JvmField internal var `onSetAudioOutput`: UniffiCallbackInterfaceLinkCallbackMethod12? = null,
-    @JvmField internal var `onSetRinger`: UniffiCallbackInterfaceLinkCallbackMethod13? = null,
-    @JvmField internal var `onCallCommand`: UniffiCallbackInterfaceLinkCallbackMethod14? = null,
-    @JvmField internal var `onPhotoListRequest`: UniffiCallbackInterfaceLinkCallbackMethod15? = null,
-    @JvmField internal var `onPhotoRequest`: UniffiCallbackInterfaceLinkCallbackMethod16? = null,
-    @JvmField internal var `onClipboard`: UniffiCallbackInterfaceLinkCallbackMethod17? = null,
-    @JvmField internal var `onSmsThreadsRequest`: UniffiCallbackInterfaceLinkCallbackMethod18? = null,
-    @JvmField internal var `onSmsMessagesRequest`: UniffiCallbackInterfaceLinkCallbackMethod19? = null,
-    @JvmField internal var `onSendSms`: UniffiCallbackInterfaceLinkCallbackMethod20? = null,
-    @JvmField internal var `onCallLogRequest`: UniffiCallbackInterfaceLinkCallbackMethod21? = null,
-    @JvmField internal var `onContactsRequest`: UniffiCallbackInterfaceLinkCallbackMethod22? = null,
-    @JvmField internal var `onContactPhotosRequest`: UniffiCallbackInterfaceLinkCallbackMethod23? = null,
-    @JvmField internal var `onDial`: UniffiCallbackInterfaceLinkCallbackMethod24? = null,
-    @JvmField internal var `onActiveNotificationsRequest`: UniffiCallbackInterfaceLinkCallbackMethod25? = null,
-    @JvmField internal var `onWallpaperRequest`: UniffiCallbackInterfaceLinkCallbackMethod26? = null,
-    @JvmField internal var `onPhotoDelete`: UniffiCallbackInterfaceLinkCallbackMethod27? = null,
-    @JvmField internal var `onFindPhone`: UniffiCallbackInterfaceLinkCallbackMethod28? = null,
-    @JvmField internal var `onCamerasRequest`: UniffiCallbackInterfaceLinkCallbackMethod29? = null,
-    @JvmField internal var `onWebcamStart`: UniffiCallbackInterfaceLinkCallbackMethod30? = null,
-    @JvmField internal var `onWebcamStop`: UniffiCallbackInterfaceLinkCallbackMethod31? = null,
-    @JvmField internal var `onWebcamAck`: UniffiCallbackInterfaceLinkCallbackMethod32? = null,
-    @JvmField internal var `onQrScan`: UniffiCallbackInterfaceLinkCallbackMethod33? = null,
-    @JvmField internal var `onMicStart`: UniffiCallbackInterfaceLinkCallbackMethod34? = null,
-    @JvmField internal var `onMicStop`: UniffiCallbackInterfaceLinkCallbackMethod35? = null,
-    @JvmField internal var `onDtmf`: UniffiCallbackInterfaceLinkCallbackMethod36? = null,
-    @JvmField internal var `onWifiNetwork`: UniffiCallbackInterfaceLinkCallbackMethod37? = null,
-    @JvmField internal var `onUsbTether`: UniffiCallbackInterfaceLinkCallbackMethod38? = null,
-    @JvmField internal var `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod39? = null,
-    @JvmField internal var `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod40? = null,
-    @JvmField internal var `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod41? = null,
-    @JvmField internal var `onKeyInput`: UniffiCallbackInterfaceLinkCallbackMethod42? = null,
-    @JvmField internal var `onTouchInput`: UniffiCallbackInterfaceLinkCallbackMethod43? = null,
-    @JvmField internal var `onScreenVideoStart`: UniffiCallbackInterfaceLinkCallbackMethod44? = null,
-    @JvmField internal var `onScreenVideoStop`: UniffiCallbackInterfaceLinkCallbackMethod45? = null,
-    @JvmField internal var `onScreenVideo`: UniffiCallbackInterfaceLinkCallbackMethod46? = null,
-    @JvmField internal var `onScreenVideoAck`: UniffiCallbackInterfaceLinkCallbackMethod47? = null,
-    @JvmField internal var `onScreenVideoState`: UniffiCallbackInterfaceLinkCallbackMethod48? = null,
+    @JvmField internal var `onProgress`: UniffiCallbackInterfaceFileProgressMethod0? = null,
 ) : Structure() {
     class UniffiByValue(
         `uniffiFree`: UniffiCallbackInterfaceFree? = null,
         `uniffiClone`: UniffiCallbackInterfaceClone? = null,
-        `onPairingRequested`: UniffiCallbackInterfaceLinkCallbackMethod0? = null,
-        `onPairingFinished`: UniffiCallbackInterfaceLinkCallbackMethod1? = null,
-        `onPeersChanged`: UniffiCallbackInterfaceLinkCallbackMethod2? = null,
-        `onNotificationPosted`: UniffiCallbackInterfaceLinkCallbackMethod3? = null,
-        `onNotificationRemoved`: UniffiCallbackInterfaceLinkCallbackMethod4? = null,
-        `onDismissLocal`: UniffiCallbackInterfaceLinkCallbackMethod5? = null,
-        `onActionRequested`: UniffiCallbackInterfaceLinkCallbackMethod6? = null,
-        `onReplyRequested`: UniffiCallbackInterfaceLinkCallbackMethod7? = null,
-        `onPeerBattery`: UniffiCallbackInterfaceLinkCallbackMethod8? = null,
-        `onPeerPlayers`: UniffiCallbackInterfaceLinkCallbackMethod9? = null,
-        `onPeerAudioOutputs`: UniffiCallbackInterfaceLinkCallbackMethod10? = null,
-        `onMediaCommand`: UniffiCallbackInterfaceLinkCallbackMethod11? = null,
-        `onSetAudioOutput`: UniffiCallbackInterfaceLinkCallbackMethod12? = null,
-        `onSetRinger`: UniffiCallbackInterfaceLinkCallbackMethod13? = null,
-        `onCallCommand`: UniffiCallbackInterfaceLinkCallbackMethod14? = null,
-        `onPhotoListRequest`: UniffiCallbackInterfaceLinkCallbackMethod15? = null,
-        `onPhotoRequest`: UniffiCallbackInterfaceLinkCallbackMethod16? = null,
-        `onClipboard`: UniffiCallbackInterfaceLinkCallbackMethod17? = null,
-        `onSmsThreadsRequest`: UniffiCallbackInterfaceLinkCallbackMethod18? = null,
-        `onSmsMessagesRequest`: UniffiCallbackInterfaceLinkCallbackMethod19? = null,
-        `onSendSms`: UniffiCallbackInterfaceLinkCallbackMethod20? = null,
-        `onCallLogRequest`: UniffiCallbackInterfaceLinkCallbackMethod21? = null,
-        `onContactsRequest`: UniffiCallbackInterfaceLinkCallbackMethod22? = null,
-        `onContactPhotosRequest`: UniffiCallbackInterfaceLinkCallbackMethod23? = null,
-        `onDial`: UniffiCallbackInterfaceLinkCallbackMethod24? = null,
-        `onActiveNotificationsRequest`: UniffiCallbackInterfaceLinkCallbackMethod25? = null,
-        `onWallpaperRequest`: UniffiCallbackInterfaceLinkCallbackMethod26? = null,
-        `onPhotoDelete`: UniffiCallbackInterfaceLinkCallbackMethod27? = null,
-        `onFindPhone`: UniffiCallbackInterfaceLinkCallbackMethod28? = null,
-        `onCamerasRequest`: UniffiCallbackInterfaceLinkCallbackMethod29? = null,
-        `onWebcamStart`: UniffiCallbackInterfaceLinkCallbackMethod30? = null,
-        `onWebcamStop`: UniffiCallbackInterfaceLinkCallbackMethod31? = null,
-        `onWebcamAck`: UniffiCallbackInterfaceLinkCallbackMethod32? = null,
-        `onQrScan`: UniffiCallbackInterfaceLinkCallbackMethod33? = null,
-        `onMicStart`: UniffiCallbackInterfaceLinkCallbackMethod34? = null,
-        `onMicStop`: UniffiCallbackInterfaceLinkCallbackMethod35? = null,
-        `onDtmf`: UniffiCallbackInterfaceLinkCallbackMethod36? = null,
-        `onWifiNetwork`: UniffiCallbackInterfaceLinkCallbackMethod37? = null,
-        `onUsbTether`: UniffiCallbackInterfaceLinkCallbackMethod38? = null,
-        `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod39? = null,
-        `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod40? = null,
-        `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod41? = null,
-        `onKeyInput`: UniffiCallbackInterfaceLinkCallbackMethod42? = null,
-        `onTouchInput`: UniffiCallbackInterfaceLinkCallbackMethod43? = null,
-        `onScreenVideoStart`: UniffiCallbackInterfaceLinkCallbackMethod44? = null,
-        `onScreenVideoStop`: UniffiCallbackInterfaceLinkCallbackMethod45? = null,
-        `onScreenVideo`: UniffiCallbackInterfaceLinkCallbackMethod46? = null,
-        `onScreenVideoAck`: UniffiCallbackInterfaceLinkCallbackMethod47? = null,
-        `onScreenVideoState`: UniffiCallbackInterfaceLinkCallbackMethod48? = null,
-    ): UniffiVTableCallbackInterfaceLinkCallback(`uniffiFree`,`uniffiClone`,`onPairingRequested`,`onPairingFinished`,`onPeersChanged`,`onNotificationPosted`,`onNotificationRemoved`,`onDismissLocal`,`onActionRequested`,`onReplyRequested`,`onPeerBattery`,`onPeerPlayers`,`onPeerAudioOutputs`,`onMediaCommand`,`onSetAudioOutput`,`onSetRinger`,`onCallCommand`,`onPhotoListRequest`,`onPhotoRequest`,`onClipboard`,`onSmsThreadsRequest`,`onSmsMessagesRequest`,`onSendSms`,`onCallLogRequest`,`onContactsRequest`,`onContactPhotosRequest`,`onDial`,`onActiveNotificationsRequest`,`onWallpaperRequest`,`onPhotoDelete`,`onFindPhone`,`onCamerasRequest`,`onWebcamStart`,`onWebcamStop`,`onWebcamAck`,`onQrScan`,`onMicStart`,`onMicStop`,`onDtmf`,`onWifiNetwork`,`onUsbTether`,`onUsbTetherStop`,`onPluginCards`,`onPluginAction`,`onKeyInput`,`onTouchInput`,`onScreenVideoStart`,`onScreenVideoStop`,`onScreenVideo`,`onScreenVideoAck`,`onScreenVideoState`,), Structure.ByValue
+        `onProgress`: UniffiCallbackInterfaceFileProgressMethod0? = null,
+    ): UniffiVTableCallbackInterfaceFileProgress(`uniffiFree`,`uniffiClone`,`onProgress`,), Structure.ByValue
+
+   internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceFileProgress) {
+        `uniffiFree` = other.`uniffiFree`
+        `uniffiClone` = other.`uniffiClone`
+        `onProgress` = other.`onProgress`
+    }
+
+}
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "onFileReceived", "onPairingRequested", "onPairingFinished", "onPeersChanged", "onNotificationPosted", "onNotificationRemoved", "onDismissLocal", "onActionRequested", "onReplyRequested", "onPeerBattery", "onPeerPlayers", "onPeerAudioOutputs", "onMediaCommand", "onSetAudioOutput", "onSetRinger", "onCallCommand", "onPhotoListRequest", "onPhotoRequest", "onClipboard", "onSmsThreadsRequest", "onSmsMessagesRequest", "onSendSms", "onCallLogRequest", "onContactsRequest", "onContactPhotosRequest", "onDial", "onActiveNotificationsRequest", "onWallpaperRequest", "onPhotoDelete", "onFindPhone", "onCamerasRequest", "onWebcamStart", "onWebcamStop", "onWebcamAck", "onQrScan", "onMicStart", "onMicStop", "onDtmf", "onWifiNetwork", "onUsbTether", "onUsbTetherStop", "onPluginCards", "onPluginAction", "onKeyInput", "onTouchInput", "onScreenVideoStart", "onScreenVideoStop", "onScreenVideo", "onScreenVideoAck", "onScreenVideoState")
+internal open class UniffiVTableCallbackInterfaceLinkCallback(
+    @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+    @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+    @JvmField internal var `onFileReceived`: UniffiCallbackInterfaceLinkCallbackMethod0? = null,
+    @JvmField internal var `onPairingRequested`: UniffiCallbackInterfaceLinkCallbackMethod1? = null,
+    @JvmField internal var `onPairingFinished`: UniffiCallbackInterfaceLinkCallbackMethod2? = null,
+    @JvmField internal var `onPeersChanged`: UniffiCallbackInterfaceLinkCallbackMethod3? = null,
+    @JvmField internal var `onNotificationPosted`: UniffiCallbackInterfaceLinkCallbackMethod4? = null,
+    @JvmField internal var `onNotificationRemoved`: UniffiCallbackInterfaceLinkCallbackMethod5? = null,
+    @JvmField internal var `onDismissLocal`: UniffiCallbackInterfaceLinkCallbackMethod6? = null,
+    @JvmField internal var `onActionRequested`: UniffiCallbackInterfaceLinkCallbackMethod7? = null,
+    @JvmField internal var `onReplyRequested`: UniffiCallbackInterfaceLinkCallbackMethod8? = null,
+    @JvmField internal var `onPeerBattery`: UniffiCallbackInterfaceLinkCallbackMethod9? = null,
+    @JvmField internal var `onPeerPlayers`: UniffiCallbackInterfaceLinkCallbackMethod10? = null,
+    @JvmField internal var `onPeerAudioOutputs`: UniffiCallbackInterfaceLinkCallbackMethod11? = null,
+    @JvmField internal var `onMediaCommand`: UniffiCallbackInterfaceLinkCallbackMethod12? = null,
+    @JvmField internal var `onSetAudioOutput`: UniffiCallbackInterfaceLinkCallbackMethod13? = null,
+    @JvmField internal var `onSetRinger`: UniffiCallbackInterfaceLinkCallbackMethod14? = null,
+    @JvmField internal var `onCallCommand`: UniffiCallbackInterfaceLinkCallbackMethod15? = null,
+    @JvmField internal var `onPhotoListRequest`: UniffiCallbackInterfaceLinkCallbackMethod16? = null,
+    @JvmField internal var `onPhotoRequest`: UniffiCallbackInterfaceLinkCallbackMethod17? = null,
+    @JvmField internal var `onClipboard`: UniffiCallbackInterfaceLinkCallbackMethod18? = null,
+    @JvmField internal var `onSmsThreadsRequest`: UniffiCallbackInterfaceLinkCallbackMethod19? = null,
+    @JvmField internal var `onSmsMessagesRequest`: UniffiCallbackInterfaceLinkCallbackMethod20? = null,
+    @JvmField internal var `onSendSms`: UniffiCallbackInterfaceLinkCallbackMethod21? = null,
+    @JvmField internal var `onCallLogRequest`: UniffiCallbackInterfaceLinkCallbackMethod22? = null,
+    @JvmField internal var `onContactsRequest`: UniffiCallbackInterfaceLinkCallbackMethod23? = null,
+    @JvmField internal var `onContactPhotosRequest`: UniffiCallbackInterfaceLinkCallbackMethod24? = null,
+    @JvmField internal var `onDial`: UniffiCallbackInterfaceLinkCallbackMethod25? = null,
+    @JvmField internal var `onActiveNotificationsRequest`: UniffiCallbackInterfaceLinkCallbackMethod26? = null,
+    @JvmField internal var `onWallpaperRequest`: UniffiCallbackInterfaceLinkCallbackMethod27? = null,
+    @JvmField internal var `onPhotoDelete`: UniffiCallbackInterfaceLinkCallbackMethod28? = null,
+    @JvmField internal var `onFindPhone`: UniffiCallbackInterfaceLinkCallbackMethod29? = null,
+    @JvmField internal var `onCamerasRequest`: UniffiCallbackInterfaceLinkCallbackMethod30? = null,
+    @JvmField internal var `onWebcamStart`: UniffiCallbackInterfaceLinkCallbackMethod31? = null,
+    @JvmField internal var `onWebcamStop`: UniffiCallbackInterfaceLinkCallbackMethod32? = null,
+    @JvmField internal var `onWebcamAck`: UniffiCallbackInterfaceLinkCallbackMethod33? = null,
+    @JvmField internal var `onQrScan`: UniffiCallbackInterfaceLinkCallbackMethod34? = null,
+    @JvmField internal var `onMicStart`: UniffiCallbackInterfaceLinkCallbackMethod35? = null,
+    @JvmField internal var `onMicStop`: UniffiCallbackInterfaceLinkCallbackMethod36? = null,
+    @JvmField internal var `onDtmf`: UniffiCallbackInterfaceLinkCallbackMethod37? = null,
+    @JvmField internal var `onWifiNetwork`: UniffiCallbackInterfaceLinkCallbackMethod38? = null,
+    @JvmField internal var `onUsbTether`: UniffiCallbackInterfaceLinkCallbackMethod39? = null,
+    @JvmField internal var `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod40? = null,
+    @JvmField internal var `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod41? = null,
+    @JvmField internal var `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod42? = null,
+    @JvmField internal var `onKeyInput`: UniffiCallbackInterfaceLinkCallbackMethod43? = null,
+    @JvmField internal var `onTouchInput`: UniffiCallbackInterfaceLinkCallbackMethod44? = null,
+    @JvmField internal var `onScreenVideoStart`: UniffiCallbackInterfaceLinkCallbackMethod45? = null,
+    @JvmField internal var `onScreenVideoStop`: UniffiCallbackInterfaceLinkCallbackMethod46? = null,
+    @JvmField internal var `onScreenVideo`: UniffiCallbackInterfaceLinkCallbackMethod47? = null,
+    @JvmField internal var `onScreenVideoAck`: UniffiCallbackInterfaceLinkCallbackMethod48? = null,
+    @JvmField internal var `onScreenVideoState`: UniffiCallbackInterfaceLinkCallbackMethod49? = null,
+) : Structure() {
+    class UniffiByValue(
+        `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+        `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+        `onFileReceived`: UniffiCallbackInterfaceLinkCallbackMethod0? = null,
+        `onPairingRequested`: UniffiCallbackInterfaceLinkCallbackMethod1? = null,
+        `onPairingFinished`: UniffiCallbackInterfaceLinkCallbackMethod2? = null,
+        `onPeersChanged`: UniffiCallbackInterfaceLinkCallbackMethod3? = null,
+        `onNotificationPosted`: UniffiCallbackInterfaceLinkCallbackMethod4? = null,
+        `onNotificationRemoved`: UniffiCallbackInterfaceLinkCallbackMethod5? = null,
+        `onDismissLocal`: UniffiCallbackInterfaceLinkCallbackMethod6? = null,
+        `onActionRequested`: UniffiCallbackInterfaceLinkCallbackMethod7? = null,
+        `onReplyRequested`: UniffiCallbackInterfaceLinkCallbackMethod8? = null,
+        `onPeerBattery`: UniffiCallbackInterfaceLinkCallbackMethod9? = null,
+        `onPeerPlayers`: UniffiCallbackInterfaceLinkCallbackMethod10? = null,
+        `onPeerAudioOutputs`: UniffiCallbackInterfaceLinkCallbackMethod11? = null,
+        `onMediaCommand`: UniffiCallbackInterfaceLinkCallbackMethod12? = null,
+        `onSetAudioOutput`: UniffiCallbackInterfaceLinkCallbackMethod13? = null,
+        `onSetRinger`: UniffiCallbackInterfaceLinkCallbackMethod14? = null,
+        `onCallCommand`: UniffiCallbackInterfaceLinkCallbackMethod15? = null,
+        `onPhotoListRequest`: UniffiCallbackInterfaceLinkCallbackMethod16? = null,
+        `onPhotoRequest`: UniffiCallbackInterfaceLinkCallbackMethod17? = null,
+        `onClipboard`: UniffiCallbackInterfaceLinkCallbackMethod18? = null,
+        `onSmsThreadsRequest`: UniffiCallbackInterfaceLinkCallbackMethod19? = null,
+        `onSmsMessagesRequest`: UniffiCallbackInterfaceLinkCallbackMethod20? = null,
+        `onSendSms`: UniffiCallbackInterfaceLinkCallbackMethod21? = null,
+        `onCallLogRequest`: UniffiCallbackInterfaceLinkCallbackMethod22? = null,
+        `onContactsRequest`: UniffiCallbackInterfaceLinkCallbackMethod23? = null,
+        `onContactPhotosRequest`: UniffiCallbackInterfaceLinkCallbackMethod24? = null,
+        `onDial`: UniffiCallbackInterfaceLinkCallbackMethod25? = null,
+        `onActiveNotificationsRequest`: UniffiCallbackInterfaceLinkCallbackMethod26? = null,
+        `onWallpaperRequest`: UniffiCallbackInterfaceLinkCallbackMethod27? = null,
+        `onPhotoDelete`: UniffiCallbackInterfaceLinkCallbackMethod28? = null,
+        `onFindPhone`: UniffiCallbackInterfaceLinkCallbackMethod29? = null,
+        `onCamerasRequest`: UniffiCallbackInterfaceLinkCallbackMethod30? = null,
+        `onWebcamStart`: UniffiCallbackInterfaceLinkCallbackMethod31? = null,
+        `onWebcamStop`: UniffiCallbackInterfaceLinkCallbackMethod32? = null,
+        `onWebcamAck`: UniffiCallbackInterfaceLinkCallbackMethod33? = null,
+        `onQrScan`: UniffiCallbackInterfaceLinkCallbackMethod34? = null,
+        `onMicStart`: UniffiCallbackInterfaceLinkCallbackMethod35? = null,
+        `onMicStop`: UniffiCallbackInterfaceLinkCallbackMethod36? = null,
+        `onDtmf`: UniffiCallbackInterfaceLinkCallbackMethod37? = null,
+        `onWifiNetwork`: UniffiCallbackInterfaceLinkCallbackMethod38? = null,
+        `onUsbTether`: UniffiCallbackInterfaceLinkCallbackMethod39? = null,
+        `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod40? = null,
+        `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod41? = null,
+        `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod42? = null,
+        `onKeyInput`: UniffiCallbackInterfaceLinkCallbackMethod43? = null,
+        `onTouchInput`: UniffiCallbackInterfaceLinkCallbackMethod44? = null,
+        `onScreenVideoStart`: UniffiCallbackInterfaceLinkCallbackMethod45? = null,
+        `onScreenVideoStop`: UniffiCallbackInterfaceLinkCallbackMethod46? = null,
+        `onScreenVideo`: UniffiCallbackInterfaceLinkCallbackMethod47? = null,
+        `onScreenVideoAck`: UniffiCallbackInterfaceLinkCallbackMethod48? = null,
+        `onScreenVideoState`: UniffiCallbackInterfaceLinkCallbackMethod49? = null,
+    ): UniffiVTableCallbackInterfaceLinkCallback(`uniffiFree`,`uniffiClone`,`onFileReceived`,`onPairingRequested`,`onPairingFinished`,`onPeersChanged`,`onNotificationPosted`,`onNotificationRemoved`,`onDismissLocal`,`onActionRequested`,`onReplyRequested`,`onPeerBattery`,`onPeerPlayers`,`onPeerAudioOutputs`,`onMediaCommand`,`onSetAudioOutput`,`onSetRinger`,`onCallCommand`,`onPhotoListRequest`,`onPhotoRequest`,`onClipboard`,`onSmsThreadsRequest`,`onSmsMessagesRequest`,`onSendSms`,`onCallLogRequest`,`onContactsRequest`,`onContactPhotosRequest`,`onDial`,`onActiveNotificationsRequest`,`onWallpaperRequest`,`onPhotoDelete`,`onFindPhone`,`onCamerasRequest`,`onWebcamStart`,`onWebcamStop`,`onWebcamAck`,`onQrScan`,`onMicStart`,`onMicStop`,`onDtmf`,`onWifiNetwork`,`onUsbTether`,`onUsbTetherStop`,`onPluginCards`,`onPluginAction`,`onKeyInput`,`onTouchInput`,`onScreenVideoStart`,`onScreenVideoStop`,`onScreenVideo`,`onScreenVideoAck`,`onScreenVideoState`,), Structure.ByValue
 
    internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceLinkCallback) {
         `uniffiFree` = other.`uniffiFree`
         `uniffiClone` = other.`uniffiClone`
+        `onFileReceived` = other.`onFileReceived`
         `onPairingRequested` = other.`onPairingRequested`
         `onPairingFinished` = other.`onPairingFinished`
         `onPeersChanged` = other.`onPeersChanged`
@@ -1168,6 +1196,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_contacts(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_send_files(
+    ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_key(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_send_media_command(
@@ -1206,6 +1236,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_set_direction(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkservice_set_file_access(
+    ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_shutdown(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkservice_start_screen_video(
@@ -1233,6 +1265,10 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_kushare_mobile_checksum_method_bytestreamio_write(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_bytestreamio_close(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_fileprogress_on_progress(
+    ): Int
+    external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_file_received(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_linkcallback_on_pairing_requested(
     ): Int
@@ -1349,6 +1385,7 @@ internal object UniffiLib {
     init {
         Native.register(UniffiLib::class.java, findLibraryName(componentName = "kushare_mobile"))
         uniffiCallbackInterfaceByteStreamIo.register(this)
+        uniffiCallbackInterfaceFileProgress.register(this)
         uniffiCallbackInterfaceLinkCallback.register(this)
         uniffiCallbackInterfaceReceiveCallback.register(this)
         uniffiCallbackInterfaceSendProgressCallback.register(this)
@@ -1442,6 +1479,8 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_contacts(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`contacts`: RustBuffer.ByValue,`error`: RustBuffer.ByValue,
     ): Long
+    external fun uniffi_kushare_mobile_fn_method_linkservice_send_files(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`paths`: RustBuffer.ByValue,`names`: RustBuffer.ByValue,`progress`: Long,
+    ): Long
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_key(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`modifiers`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_send_media_command(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`playerId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -1480,6 +1519,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_set_direction(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`outgoing`: Byte,`enabled`: Byte,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    external fun uniffi_kushare_mobile_fn_method_linkservice_set_file_access(`ptr`: Long,`root`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_shutdown(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_kushare_mobile_fn_method_linkservice_start_screen_video(`ptr`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`width`: Int,`height`: Int,`dpi`: Int,`maxSize`: Int,`bitrate`: Int,`fps`: Int,`output`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -1497,6 +1538,8 @@ internal object UniffiLib {
     external fun uniffi_kushare_mobile_fn_init_callback_vtable_sendprogresscallback(`vtable`: UniffiVTableCallbackInterfaceSendProgressCallback,
     ): Unit
     external fun uniffi_kushare_mobile_fn_init_callback_vtable_bytestreamio(`vtable`: UniffiVTableCallbackInterfaceByteStreamIo,
+    ): Unit
+    external fun uniffi_kushare_mobile_fn_init_callback_vtable_fileprogress(`vtable`: UniffiVTableCallbackInterfaceFileProgress,
     ): Unit
     external fun uniffi_kushare_mobile_fn_init_callback_vtable_linkcallback(`vtable`: UniffiVTableCallbackInterfaceLinkCallback,
     ): Unit
@@ -1761,6 +1804,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_contacts() and 0xFFFF) != 36997) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_files() and 0xFFFF) != 39391) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_send_key() and 0xFFFF) != 951) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1818,6 +1864,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_set_direction() and 0xFFFF) != 3686) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_set_file_access() and 0xFFFF) != 13493) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_kushare_mobile_checksum_method_linkservice_shutdown() and 0xFFFF) != 33778) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1860,151 +1909,157 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_kushare_mobile_checksum_method_bytestreamio_close() and 0xFFFF) != 7314) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_pairing_requested() and 0xFFFF) != 54453) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_fileprogress_on_progress() and 0xFFFF) != 5035) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_pairing_finished() and 0xFFFF) != 56223) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_file_received() and 0xFFFF) != 60667) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_peers_changed() and 0xFFFF) != 10905) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_pairing_requested() and 0xFFFF) != 38525) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_notification_posted() and 0xFFFF) != 64974) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_pairing_finished() and 0xFFFF) != 3454) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_notification_removed() and 0xFFFF) != 27908) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_peers_changed() and 0xFFFF) != 44262) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_dismiss_local() and 0xFFFF) != 28571) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_notification_posted() and 0xFFFF) != 61907) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_action_requested() and 0xFFFF) != 49508) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_notification_removed() and 0xFFFF) != 49652) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_reply_requested() and 0xFFFF) != 19540) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_dismiss_local() and 0xFFFF) != 3817) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_peer_battery() and 0xFFFF) != 2433) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_action_requested() and 0xFFFF) != 50582) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_peer_players() and 0xFFFF) != 50198) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_reply_requested() and 0xFFFF) != 15652) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_peer_audio_outputs() and 0xFFFF) != 45208) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_peer_battery() and 0xFFFF) != 9890) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_media_command() and 0xFFFF) != 35177) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_peer_players() and 0xFFFF) != 9798) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_set_audio_output() and 0xFFFF) != 52235) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_peer_audio_outputs() and 0xFFFF) != 58683) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_set_ringer() and 0xFFFF) != 5530) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_media_command() and 0xFFFF) != 45461) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_call_command() and 0xFFFF) != 31415) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_set_audio_output() and 0xFFFF) != 48600) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_photo_list_request() and 0xFFFF) != 17983) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_set_ringer() and 0xFFFF) != 5471) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_photo_request() and 0xFFFF) != 47956) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_call_command() and 0xFFFF) != 16480) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_clipboard() and 0xFFFF) != 26277) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_photo_list_request() and 0xFFFF) != 49625) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_sms_threads_request() and 0xFFFF) != 14274) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_photo_request() and 0xFFFF) != 36721) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_sms_messages_request() and 0xFFFF) != 60148) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_clipboard() and 0xFFFF) != 61640) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_send_sms() and 0xFFFF) != 16639) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_sms_threads_request() and 0xFFFF) != 2914) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_call_log_request() and 0xFFFF) != 1896) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_sms_messages_request() and 0xFFFF) != 29076) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_contacts_request() and 0xFFFF) != 11435) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_send_sms() and 0xFFFF) != 37899) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_contact_photos_request() and 0xFFFF) != 16815) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_call_log_request() and 0xFFFF) != 63442) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_dial() and 0xFFFF) != 57319) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_contacts_request() and 0xFFFF) != 7712) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_active_notifications_request() and 0xFFFF) != 58824) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_contact_photos_request() and 0xFFFF) != 56438) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_wallpaper_request() and 0xFFFF) != 49033) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_dial() and 0xFFFF) != 10303) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_photo_delete() and 0xFFFF) != 9338) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_active_notifications_request() and 0xFFFF) != 36496) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_find_phone() and 0xFFFF) != 32843) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_wallpaper_request() and 0xFFFF) != 40295) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_cameras_request() and 0xFFFF) != 62465) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_photo_delete() and 0xFFFF) != 56311) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_webcam_start() and 0xFFFF) != 27871) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_find_phone() and 0xFFFF) != 36225) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_webcam_stop() and 0xFFFF) != 42182) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_cameras_request() and 0xFFFF) != 11577) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_webcam_ack() and 0xFFFF) != 61304) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_webcam_start() and 0xFFFF) != 12960) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_qr_scan() and 0xFFFF) != 38661) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_webcam_stop() and 0xFFFF) != 3306) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_mic_start() and 0xFFFF) != 10863) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_webcam_ack() and 0xFFFF) != 26799) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_mic_stop() and 0xFFFF) != 43827) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_qr_scan() and 0xFFFF) != 49464) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_dtmf() and 0xFFFF) != 38009) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_mic_start() and 0xFFFF) != 59306) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_wifi_network() and 0xFFFF) != 51086) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_mic_stop() and 0xFFFF) != 53659) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_usb_tether() and 0xFFFF) != 42037) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_dtmf() and 0xFFFF) != 14276) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_usb_tether_stop() and 0xFFFF) != 40028) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_wifi_network() and 0xFFFF) != 42077) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_cards() and 0xFFFF) != 60190) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_usb_tether() and 0xFFFF) != 32081) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_action() and 0xFFFF) != 56363) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_usb_tether_stop() and 0xFFFF) != 22806) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_key_input() and 0xFFFF) != 51840) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_cards() and 0xFFFF) != 38013) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_touch_input() and 0xFFFF) != 43110) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_plugin_action() and 0xFFFF) != 61674) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_start() and 0xFFFF) != 51841) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_key_input() and 0xFFFF) != 47449) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_stop() and 0xFFFF) != 65112) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_touch_input() and 0xFFFF) != 7955) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video() and 0xFFFF) != 29514) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_start() and 0xFFFF) != 38008) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_ack() and 0xFFFF) != 20085) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_stop() and 0xFFFF) != 15227) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_state() and 0xFFFF) != 39630) {
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video() and 0xFFFF) != 48948) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_ack() and 0xFFFF) != 63354) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_method_linkcallback_on_screen_video_state() and 0xFFFF) != 33708) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
 }
@@ -2692,6 +2747,16 @@ public interface LinkServiceInterface {
     suspend fun `sendContacts`(`deviceId`: kotlin.String, `requestId`: kotlin.ULong, `contacts`: List<MobileContact>, `error`: kotlin.String)
     
     /**
+     * Manda archivos al PC por el enlace (cifrado y autenticado: el PC no
+     * pregunta y los deja en su carpeta de Descargas). `paths` son copias
+     * locales legibles; `names`, el nombre con que guardarlos (vacío = el
+     * del archivo). Si hay Wi-Fi común, antes se pide al PC que abra el
+     * enlace de datos (por Bluetooth una foto tarda ~1 min). Devuelve los
+     * nombres con que se guardaron.
+     */
+    suspend fun `sendFiles`(`deviceId`: kotlin.String, `paths`: List<kotlin.String>, `names`: List<kotlin.String>, `progress`: FileProgress): List<kotlin.String>
+    
+    /**
      * Texto y/o tecla especial hacia el PC («lock-screen» bloquea su sesión).
      */
     fun `sendKey`(`deviceId`: kotlin.String, `key`: kotlin.String, `text`: kotlin.String, `modifiers`: List<kotlin.String>)
@@ -2776,6 +2841,12 @@ public interface LinkServiceInterface {
      * `outgoing`: true = teléfono → peer; false = peer → teléfono.
      */
     fun `setDirection`(`deviceId`: kotlin.String, `outgoing`: kotlin.Boolean, `enabled`: kotlin.Boolean)
+    
+    /**
+     * Explorar los archivos del teléfono desde el PC: `root` es la carpeta
+     * que se comparte (el almacenamiento interno); vacío = no compartir.
+     */
+    fun `setFileAccess`(`root`: kotlin.String)
     
     /**
      * Apaga el enlace: cierra todas las conexiones y detiene la escucha, la
@@ -3618,6 +3689,39 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
 
     
     /**
+     * Manda archivos al PC por el enlace (cifrado y autenticado: el PC no
+     * pregunta y los deja en su carpeta de Descargas). `paths` son copias
+     * locales legibles; `names`, el nombre con que guardarlos (vacío = el
+     * del archivo). Si hay Wi-Fi común, antes se pide al PC que abra el
+     * enlace de datos (por Bluetooth una foto tarda ~1 min). Devuelve los
+     * nombres con que se guardaron.
+     */
+    @Throws(MobileException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `sendFiles`(`deviceId`: kotlin.String, `paths`: List<kotlin.String>, `names`: List<kotlin.String>, `progress`: FileProgress) : List<kotlin.String> {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_send_files(
+                uniffiHandle,
+                
+        FfiConverterString.lower(`deviceId`),
+        FfiConverterSequenceString.lower(`paths`),
+        FfiConverterSequenceString.lower(`names`),
+        FfiConverterTypeFileProgress.lower(`progress`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_kushare_mobile_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_kushare_mobile_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_kushare_mobile_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterSequenceString.lift(it) },
+        // Error FFI converter
+        MobileException.ErrorHandler,
+    )
+    }
+
+    
+    /**
      * Texto y/o tecla especial hacia el PC («lock-screen» bloquea su sesión).
      */override fun `sendKey`(`deviceId`: kotlin.String, `key`: kotlin.String, `text`: kotlin.String, `modifiers`: List<kotlin.String>)
         = 
@@ -4031,6 +4135,24 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
         FfiConverterString.lower(`deviceId`),
         FfiConverterBoolean.lower(`outgoing`),
         FfiConverterBoolean.lower(`enabled`),_status)
+}
+    }
+    
+    
+
+    
+    /**
+     * Explorar los archivos del teléfono desde el PC: `root` es la carpeta
+     * que se comparte (el almacenamiento interno); vacío = no compartir.
+     */
+    @Throws(MobileException::class)override fun `setFileAccess`(`root`: kotlin.String)
+        = 
+    callWithHandle {
+    uniffiRustCallWithError(MobileException) { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_method_linkservice_set_file_access(
+        it,
+        
+        FfiConverterString.lower(`root`),_status)
 }
     }
     
@@ -5613,8 +5735,80 @@ public object FfiConverterTypeByteStreamIo: FfiConverterCallbackInterface<ByteSt
 /**
  * Eventos del enlace hacia Kotlin. Se llaman desde hilos del runtime de
  * Rust (no el hilo principal de Android).
+ * Progreso de [`LinkService::send_files`].
  */
+public interface FileProgress {
+    
+    /**
+     * Archivo `index` (desde 1) de `count`: `sent` de `total` bytes.
+     */
+    fun `onProgress`(`index`: kotlin.UInt, `count`: kotlin.UInt, `sent`: kotlin.ULong, `total`: kotlin.ULong)
+    
+    companion object
+}
+
+
+
+// Put the implementation in an object so we don't pollute the top-level namespace
+internal object uniffiCallbackInterfaceFileProgress {
+    internal object `onProgress`: UniffiCallbackInterfaceFileProgressMethod0 {
+        override fun callback(`uniffiHandle`: Long,`index`: Int,`count`: Int,`sent`: Long,`total`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeFileProgress.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onProgress`(
+                    FfiConverterUInt.lift(`index`),
+                    FfiConverterUInt.lift(`count`),
+                    FfiConverterULong.lift(`sent`),
+                    FfiConverterULong.lift(`total`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+
+    internal object uniffiFree: UniffiCallbackInterfaceFree {
+        override fun callback(handle: Long) {
+            FfiConverterTypeFileProgress.handleMap.remove(handle)
+        }
+    }
+
+    internal object uniffiClone: UniffiCallbackInterfaceClone {
+        override fun callback(handle: Long): Long {
+            return FfiConverterTypeFileProgress.handleMap.clone(handle)
+        }
+    }
+
+    internal var vtable = UniffiVTableCallbackInterfaceFileProgress.UniffiByValue(
+        uniffiFree,
+        uniffiClone,
+        `onProgress`,
+    )
+
+    // Registers the foreign callback with the Rust side.
+    // This method is generated for each callback interface.
+    internal fun register(lib: UniffiLib) {
+        lib.uniffi_kushare_mobile_fn_init_callback_vtable_fileprogress(vtable)
+    }
+}
+
+/**
+ * The ffiConverter which transforms the Callbacks in to handles to pass to Rust.
+ *
+ * @suppress
+ */
+public object FfiConverterTypeFileProgress: FfiConverterCallbackInterface<FileProgress>()
+
+
+
+
+
 public interface LinkCallback {
+    
+    /**
+     * El PC subió un archivo con el explorador (para avisar a la galería).
+     */
+    fun `onFileReceived`(`path`: kotlin.String)
     
     fun `onPairingRequested`(`deviceId`: kotlin.String, `deviceName`: kotlin.String, `pin`: kotlin.String, `initiatedLocally`: kotlin.Boolean)
     
@@ -5844,7 +6038,19 @@ public interface LinkCallback {
 
 // Put the implementation in an object so we don't pollute the top-level namespace
 internal object uniffiCallbackInterfaceLinkCallback {
-    internal object `onPairingRequested`: UniffiCallbackInterfaceLinkCallbackMethod0 {
+    internal object `onFileReceived`: UniffiCallbackInterfaceLinkCallbackMethod0 {
+        override fun callback(`uniffiHandle`: Long,`path`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onFileReceived`(
+                    FfiConverterString.lift(`path`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onPairingRequested`: UniffiCallbackInterfaceLinkCallbackMethod1 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,`pin`: RustBuffer.ByValue,`initiatedLocally`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5859,7 +6065,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPairingFinished`: UniffiCallbackInterfaceLinkCallbackMethod1 {
+    internal object `onPairingFinished`: UniffiCallbackInterfaceLinkCallbackMethod2 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,`accepted`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5873,7 +6079,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPeersChanged`: UniffiCallbackInterfaceLinkCallbackMethod2 {
+    internal object `onPeersChanged`: UniffiCallbackInterfaceLinkCallbackMethod3 {
         override fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5884,7 +6090,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onNotificationPosted`: UniffiCallbackInterfaceLinkCallbackMethod3 {
+    internal object `onNotificationPosted`: UniffiCallbackInterfaceLinkCallbackMethod4 {
         override fun callback(`uniffiHandle`: Long,`notification`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5896,7 +6102,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onNotificationRemoved`: UniffiCallbackInterfaceLinkCallbackMethod4 {
+    internal object `onNotificationRemoved`: UniffiCallbackInterfaceLinkCallbackMethod5 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5909,7 +6115,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onDismissLocal`: UniffiCallbackInterfaceLinkCallbackMethod5 {
+    internal object `onDismissLocal`: UniffiCallbackInterfaceLinkCallbackMethod6 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5922,7 +6128,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onActionRequested`: UniffiCallbackInterfaceLinkCallbackMethod6 {
+    internal object `onActionRequested`: UniffiCallbackInterfaceLinkCallbackMethod7 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`actionId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5936,7 +6142,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onReplyRequested`: UniffiCallbackInterfaceLinkCallbackMethod7 {
+    internal object `onReplyRequested`: UniffiCallbackInterfaceLinkCallbackMethod8 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`actionId`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5951,7 +6157,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPeerBattery`: UniffiCallbackInterfaceLinkCallbackMethod8 {
+    internal object `onPeerBattery`: UniffiCallbackInterfaceLinkCallbackMethod9 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`battery`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5964,7 +6170,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPeerPlayers`: UniffiCallbackInterfaceLinkCallbackMethod9 {
+    internal object `onPeerPlayers`: UniffiCallbackInterfaceLinkCallbackMethod10 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`players`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5977,7 +6183,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPeerAudioOutputs`: UniffiCallbackInterfaceLinkCallbackMethod10 {
+    internal object `onPeerAudioOutputs`: UniffiCallbackInterfaceLinkCallbackMethod11 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`selectable`: Byte,`outputs`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -5991,7 +6197,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onMediaCommand`: UniffiCallbackInterfaceLinkCallbackMethod11 {
+    internal object `onMediaCommand`: UniffiCallbackInterfaceLinkCallbackMethod12 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`playerId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6005,7 +6211,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onSetAudioOutput`: UniffiCallbackInterfaceLinkCallbackMethod12 {
+    internal object `onSetAudioOutput`: UniffiCallbackInterfaceLinkCallbackMethod13 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`outputId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6018,7 +6224,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onSetRinger`: UniffiCallbackInterfaceLinkCallbackMethod13 {
+    internal object `onSetRinger`: UniffiCallbackInterfaceLinkCallbackMethod14 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6031,7 +6237,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onCallCommand`: UniffiCallbackInterfaceLinkCallbackMethod14 {
+    internal object `onCallCommand`: UniffiCallbackInterfaceLinkCallbackMethod15 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6044,7 +6250,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPhotoListRequest`: UniffiCallbackInterfaceLinkCallbackMethod15 {
+    internal object `onPhotoListRequest`: UniffiCallbackInterfaceLinkCallbackMethod16 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`offset`: Int,`limit`: Int,`haveThumbnails`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6060,7 +6266,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPhotoRequest`: UniffiCallbackInterfaceLinkCallbackMethod16 {
+    internal object `onPhotoRequest`: UniffiCallbackInterfaceLinkCallbackMethod17 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`photoId`: RustBuffer.ByValue,`chunkSize`: Int,`background`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6076,7 +6282,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onClipboard`: UniffiCallbackInterfaceLinkCallbackMethod17 {
+    internal object `onClipboard`: UniffiCallbackInterfaceLinkCallbackMethod18 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6089,7 +6295,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onSmsThreadsRequest`: UniffiCallbackInterfaceLinkCallbackMethod18 {
+    internal object `onSmsThreadsRequest`: UniffiCallbackInterfaceLinkCallbackMethod19 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`offset`: Int,`limit`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6104,7 +6310,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onSmsMessagesRequest`: UniffiCallbackInterfaceLinkCallbackMethod19 {
+    internal object `onSmsMessagesRequest`: UniffiCallbackInterfaceLinkCallbackMethod20 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`threadId`: RustBuffer.ByValue,`limit`: Int,`beforeMs`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6120,7 +6326,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onSendSms`: UniffiCallbackInterfaceLinkCallbackMethod20 {
+    internal object `onSendSms`: UniffiCallbackInterfaceLinkCallbackMethod21 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`address`: RustBuffer.ByValue,`body`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6135,7 +6341,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onCallLogRequest`: UniffiCallbackInterfaceLinkCallbackMethod21 {
+    internal object `onCallLogRequest`: UniffiCallbackInterfaceLinkCallbackMethod22 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`limit`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6149,7 +6355,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onContactsRequest`: UniffiCallbackInterfaceLinkCallbackMethod22 {
+    internal object `onContactsRequest`: UniffiCallbackInterfaceLinkCallbackMethod23 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6162,7 +6368,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onContactPhotosRequest`: UniffiCallbackInterfaceLinkCallbackMethod23 {
+    internal object `onContactPhotosRequest`: UniffiCallbackInterfaceLinkCallbackMethod24 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`keys`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6176,7 +6382,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onDial`: UniffiCallbackInterfaceLinkCallbackMethod24 {
+    internal object `onDial`: UniffiCallbackInterfaceLinkCallbackMethod25 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`number`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6190,7 +6396,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onActiveNotificationsRequest`: UniffiCallbackInterfaceLinkCallbackMethod25 {
+    internal object `onActiveNotificationsRequest`: UniffiCallbackInterfaceLinkCallbackMethod26 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`haveIcons`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6204,7 +6410,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onWallpaperRequest`: UniffiCallbackInterfaceLinkCallbackMethod26 {
+    internal object `onWallpaperRequest`: UniffiCallbackInterfaceLinkCallbackMethod27 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`maxSize`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6218,7 +6424,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPhotoDelete`: UniffiCallbackInterfaceLinkCallbackMethod27 {
+    internal object `onPhotoDelete`: UniffiCallbackInterfaceLinkCallbackMethod28 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`photoId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6232,7 +6438,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onFindPhone`: UniffiCallbackInterfaceLinkCallbackMethod28 {
+    internal object `onFindPhone`: UniffiCallbackInterfaceLinkCallbackMethod29 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`ring`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6245,7 +6451,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onCamerasRequest`: UniffiCallbackInterfaceLinkCallbackMethod29 {
+    internal object `onCamerasRequest`: UniffiCallbackInterfaceLinkCallbackMethod30 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6258,7 +6464,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onWebcamStart`: UniffiCallbackInterfaceLinkCallbackMethod30 {
+    internal object `onWebcamStart`: UniffiCallbackInterfaceLinkCallbackMethod31 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`cameraId`: RustBuffer.ByValue,`width`: Int,`height`: Int,`fps`: Int,`quality`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6275,7 +6481,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onWebcamStop`: UniffiCallbackInterfaceLinkCallbackMethod31 {
+    internal object `onWebcamStop`: UniffiCallbackInterfaceLinkCallbackMethod32 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6287,7 +6493,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onWebcamAck`: UniffiCallbackInterfaceLinkCallbackMethod32 {
+    internal object `onWebcamAck`: UniffiCallbackInterfaceLinkCallbackMethod33 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`seq`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6300,7 +6506,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onQrScan`: UniffiCallbackInterfaceLinkCallbackMethod33 {
+    internal object `onQrScan`: UniffiCallbackInterfaceLinkCallbackMethod34 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6312,7 +6518,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onMicStart`: UniffiCallbackInterfaceLinkCallbackMethod34 {
+    internal object `onMicStart`: UniffiCallbackInterfaceLinkCallbackMethod35 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`rate`: Int,`adpcm`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6326,7 +6532,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onMicStop`: UniffiCallbackInterfaceLinkCallbackMethod35 {
+    internal object `onMicStop`: UniffiCallbackInterfaceLinkCallbackMethod36 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6338,7 +6544,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onDtmf`: UniffiCallbackInterfaceLinkCallbackMethod36 {
+    internal object `onDtmf`: UniffiCallbackInterfaceLinkCallbackMethod37 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`requestId`: Long,`digits`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6352,7 +6558,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onWifiNetwork`: UniffiCallbackInterfaceLinkCallbackMethod37 {
+    internal object `onWifiNetwork`: UniffiCallbackInterfaceLinkCallbackMethod38 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`ssid`: RustBuffer.ByValue,`password`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6366,7 +6572,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onUsbTether`: UniffiCallbackInterfaceLinkCallbackMethod38 {
+    internal object `onUsbTether`: UniffiCallbackInterfaceLinkCallbackMethod39 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`port`: Int,`token`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6380,7 +6586,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod39 {
+    internal object `onUsbTetherStop`: UniffiCallbackInterfaceLinkCallbackMethod40 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6392,7 +6598,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod40 {
+    internal object `onPluginCards`: UniffiCallbackInterfaceLinkCallbackMethod41 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`json`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6405,7 +6611,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod41 {
+    internal object `onPluginAction`: UniffiCallbackInterfaceLinkCallbackMethod42 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`plugin`: RustBuffer.ByValue,`card`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6420,7 +6626,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onKeyInput`: UniffiCallbackInterfaceLinkCallbackMethod42 {
+    internal object `onKeyInput`: UniffiCallbackInterfaceLinkCallbackMethod43 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`key`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`modifiers`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6435,7 +6641,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onTouchInput`: UniffiCallbackInterfaceLinkCallbackMethod43 {
+    internal object `onTouchInput`: UniffiCallbackInterfaceLinkCallbackMethod44 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`action`: RustBuffer.ByValue,`x`: Float,`y`: Float,`dx`: Float,`dy`: Float,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6452,7 +6658,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onScreenVideoStart`: UniffiCallbackInterfaceLinkCallbackMethod44 {
+    internal object `onScreenVideoStart`: UniffiCallbackInterfaceLinkCallbackMethod45 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`width`: Int,`height`: Int,`dpi`: Int,`maxSize`: Int,`bitrate`: Int,`fps`: Int,`output`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6472,7 +6678,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onScreenVideoStop`: UniffiCallbackInterfaceLinkCallbackMethod45 {
+    internal object `onScreenVideoStop`: UniffiCallbackInterfaceLinkCallbackMethod46 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6485,7 +6691,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onScreenVideo`: UniffiCallbackInterfaceLinkCallbackMethod46 {
+    internal object `onScreenVideo`: UniffiCallbackInterfaceLinkCallbackMethod47 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`data`: RustBuffer.ByValue,`keyframe`: Byte,`width`: Int,`height`: Int,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6503,7 +6709,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onScreenVideoAck`: UniffiCallbackInterfaceLinkCallbackMethod47 {
+    internal object `onScreenVideoAck`: UniffiCallbackInterfaceLinkCallbackMethod48 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`seq`: Int,`wantKeyframe`: Byte,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6518,7 +6724,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
             uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
         }
     }
-    internal object `onScreenVideoState`: UniffiCallbackInterfaceLinkCallbackMethod48 {
+    internal object `onScreenVideoState`: UniffiCallbackInterfaceLinkCallbackMethod49 {
         override fun callback(`uniffiHandle`: Long,`deviceId`: RustBuffer.ByValue,`mode`: RustBuffer.ByValue,`active`: Byte,`error`: RustBuffer.ByValue,`width`: Int,`height`: Int,`backend`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeLinkCallback.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -6552,6 +6758,7 @@ internal object uniffiCallbackInterfaceLinkCallback {
     internal var vtable = UniffiVTableCallbackInterfaceLinkCallback.UniffiByValue(
         uniffiFree,
         uniffiClone,
+        `onFileReceived`,
         `onPairingRequested`,
         `onPairingFinished`,
         `onPeersChanged`,

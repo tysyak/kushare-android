@@ -134,7 +134,7 @@
     <string name="features_dnd_detail">Que el PC pueda poner el teléfono en silencio (y quitar No molestar al buscarlo).</string>
     <string name="features_full_screen">Pantalla de «Encontrar teléfono»</string>
     <string name="features_overlay">Mostrar sobre otras apps</string>
-    <string name="features_overlay_detail">Para que «Encontrar teléfono» abra su pantalla también si lo estás usando (si no, sale como notificación).</string>
+    <string name="features_overlay_detail">Para abrir pantallas desde segundo plano (encontrar teléfono, segunda pantalla, webcam, micrófono, QR…); sin él salen como notificación. kushare no dibuja nada encima de otras apps, pero algunas apps de banco no abren mientras este permiso esté dado: si te pasa, quítalo.</string>
     <string name="features_battery">Uso de batería sin restricciones</string>
     <string name="features_battery_detail">Opcional. Algunas marcas cierran las apps en segundo plano y cortan el enlace con el PC. En reposo kushare apenas gasta: solo mantiene abierto el Bluetooth.</string>
     <string name="features_full_screen_detail">Al buscarlo desde el PC, mostrar el botón para silenciarlo aunque esté bloqueado.</string>
@@ -366,5 +366,30 @@
     <string name="devices_touchpad">Touchpad</string>
     <string name="devices_lock">Bloquear</string>
     <string name="perm_accessibility">Control desde el PC</string>
-    <string name="perm_accessibility_detail">Opcional: que el PC toque, navegue, escriba y bloquee el teléfono (servicio de accesibilidad).</string>
+    <string name="perm_accessibility_detail">Opcional: que el PC toque, navegue, escriba y bloquee el teléfono (servicio de accesibilidad). Algunas apps de banco no abren mientras haya un servicio de accesibilidad activo: actívalo solo cuando lo uses.</string>
+    <string name="remote_active_title">%1$s está controlando el teléfono</string>
+    <string name="remote_active_text">Toques, teclas o pantalla desde el PC.</string>
+    <string name="remote_cut">Cortar</string>
+    <string name="remote_cut_done">Control desde el PC cortado durante 5 minutos</string>
+    <!-- Compartir archivos → PC -->
+    <string name="share_files_label">Enviar al PC</string>
+    <string name="share_files_title">Enviar %1$s</string>
+    <string name="share_files_to">A %1$s, por el enlace cifrado. Se guardará en su carpeta de Descargas.</string>
+    <string name="share_files_send">Enviar</string>
+    <string name="share_files_no_pc">No hay ningún PC conectado</string>
+    <string name="share_files_preparing">Preparando…</string>
+    <string name="share_files_unreadable">%1$d archivos no se pudieron leer</string>
+    <string name="share_files_sending">Enviando a %1$s</string>
+    <string name="share_files_sent">Enviado a %1$s</string>
+    <string name="share_files_failed">No se pudo enviar a %1$s</string>
+    <string name="channel_share_to_pc">Envíos al PC</string>
+    <plurals name="share_files_count">
+        <item quantity="one">%1$d archivo</item>
+        <item quantity="many">%1$d archivos</item>
+        <item quantity="other">%1$d archivos</item>
+    </plurals>
+    <string name="settings_file_access">Explorar archivos desde el PC</string>
+    <string name="settings_file_access_detail">El PC emparejado puede ver, descargar y subir archivos del almacenamiento interno, y crear carpetas (no borrar). Va cifrado por el enlace.</string>
+    <string name="settings_file_access_needs_permission">Falta el permiso «Acceso a todos los archivos»: apágalo y enciéndelo para darlo.</string>
+    <string name="settings_file_access_unsupported">Necesita Android 11 o posterior.</string>
 </resources>

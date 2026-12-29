@@ -115,6 +115,8 @@ class SecondScreenActivity : Activity(), SurfaceHolder.Callback {
     @Volatile private var surfaceReady = false
     private var videoW = 0
     private var videoH = 0
+    /** La última petición falló (se muestra el error): otra petición reintenta. */
+    @Volatile private var failed = false
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -147,16 +149,46 @@ class SecondScreenActivity : Activity(), SurfaceHolder.Callback {
 
     private fun hideSystemBars() {
         window.decorView.post {
-            window.insetsController?.let {
-                it.hide(WindowInsets.Type.systemBars())
-                it.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                window.insetsController?.let {
+                    it.hide(WindowInsets.Type.systemBars())
+                    it.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility = (
+                    android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                        android.view.View.SYSTEM_UI_FLAG_FULLSCREEN or
+                        android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                        android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                        android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                        android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    )
             }
         }
     }
 
+    /**
+     * Otra petición con la ventana ya abierta (`singleTask`): tras un error
+     * se vuelve a pedir el vídeo en lugar de quedarse con el mensaje; si ya
+     * hay vídeo de ese PC, solo se trae al frente.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val device = intent.getStringExtra("device").orEmpty()
+        if (device.isEmpty() || (device == deviceId && !failed)) return
+        setIntent(intent)
+        failed = false
+        if (device != deviceId) KushareLink.service?.stopScreenVideo(deviceId, SecondScreen.MODE)
+        deviceId = device
+        status.visibility = View.VISIBLE
+        status.text = getString(R.string.second_screen_waiting)
+        if (surfaceReady) requestVideo()
+    }
+
     /** Pide el vídeo con el tamaño real de esta pantalla (en horizontal). */
     private fun requestVideo() {
-        val b = windowManager.maximumWindowMetrics.bounds
+        val b = screenBounds()
         val w = maxOf(b.width(), b.height())
         val h = minOf(b.width(), b.height())
         val output = intent.getStringExtra("output").orEmpty()
@@ -190,6 +222,7 @@ class SecondScreenActivity : Activity(), SurfaceHolder.Callback {
     fun onState(active: Boolean, error: String, backend: String) = runOnUiThread {
         when {
             error.isNotEmpty() -> {
+                failed = true
                 status.visibility = View.VISIBLE
                 status.text = getString(R.string.second_screen_error, error)
             }

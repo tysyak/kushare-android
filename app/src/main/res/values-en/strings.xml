@@ -125,7 +125,7 @@
     <string name="features_dnd_detail">Let the PC silence the phone (and turn off Do not disturb when finding it).</string>
     <string name="features_full_screen">“Find phone” screen</string>
     <string name="features_overlay">Display over other apps</string>
-    <string name="features_overlay_detail">So “Find phone” opens its screen even while you are using it (otherwise it shows as a notification).</string>
+    <string name="features_overlay_detail">To open screens from the background (find phone, second screen, webcam, microphone, QR…); without it they show as a notification. kushare never draws over other apps, but some banking apps refuse to open while this permission is granted: if that happens, turn it off.</string>
     <string name="features_battery">Unrestricted battery use</string>
     <string name="features_battery_detail">Optional. Some brands close background apps and cut the link with the PC. When idle kushare barely uses any battery: it only keeps Bluetooth open.</string>
     <string name="features_full_screen_detail">When the PC is looking for it, show the button to silence it even when locked.</string>
@@ -357,5 +357,29 @@
     <string name="devices_touchpad">Touchpad</string>
     <string name="devices_lock">Lock</string>
     <string name="perm_accessibility">Control from the PC</string>
-    <string name="perm_accessibility_detail">Optional: let the PC tap, navigate, type and lock the phone (accessibility service).</string>
+    <string name="perm_accessibility_detail">Optional: let the PC tap, navigate, type and lock the phone (accessibility service). Some banking apps refuse to open while an accessibility service is on: turn it on only when you use it.</string>
+    <string name="remote_active_title">%1$s is controlling the phone</string>
+    <string name="remote_active_text">Touches, keys or screen from the PC.</string>
+    <string name="remote_cut">Cut off</string>
+    <string name="remote_cut_done">Control from the PC cut off for 5 minutes</string>
+    <!-- Share files → PC -->
+    <string name="share_files_label">Send to PC</string>
+    <string name="share_files_title">Send %1$s</string>
+    <string name="share_files_to">To %1$s, over the encrypted link. It will be saved in its Downloads folder.</string>
+    <string name="share_files_send">Send</string>
+    <string name="share_files_no_pc">No PC is connected</string>
+    <string name="share_files_preparing">Preparing…</string>
+    <string name="share_files_unreadable">%1$d files could not be read</string>
+    <string name="share_files_sending">Sending to %1$s</string>
+    <string name="share_files_sent">Sent to %1$s</string>
+    <string name="share_files_failed">Could not send to %1$s</string>
+    <string name="channel_share_to_pc">Sending to PC</string>
+    <plurals name="share_files_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <string name="settings_file_access">Browse files from the PC</string>
+    <string name="settings_file_access_detail">The paired PC can see, download and upload files in internal storage, and create folders (not delete). Encrypted over the link.</string>
+    <string name="settings_file_access_needs_permission">"All files access" permission missing: turn this off and on to grant it.</string>
+    <string name="settings_file_access_unsupported">Needs Android 11 or later.</string>
 </resources>

@@ -181,8 +181,7 @@ class PhoneScreenService : Service() {
 
     /** Tamaño del vídeo: el de la pantalla, con el lado largo ≤ maxSize y múltiplo de 16. */
     private fun videoSize(maxSize: Int): Triple<Int, Int, Int> {
-        val wm = getSystemService(WindowManager::class.java)
-        val b = wm.maximumWindowMetrics.bounds
+        val b = screenBounds()
         var w = b.width()
         var h = b.height()
         val long = maxOf(w, h)
@@ -287,7 +286,7 @@ class PhoneScreenService : Service() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         if (!running) return
-        val b = getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
+        val b = screenBounds()
         // Al girar el teléfono se rehace el vídeo con el tamaño nuevo.
         if ((b.width() > b.height()) != landscape) {
             stopPipeline()

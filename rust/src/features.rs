@@ -135,7 +135,7 @@ pub struct LocalCache {
     outputs: Option<pb::AudioOutputs>,
     ringer: Option<pb::RingerMode>,
     call: Option<pb::CallState>,
-    lan: Option<pb::LanAddress>,
+    pub(crate) lan: Option<pb::LanAddress>,
     /// Tarjetas de los plugins del teléfono (p. ej. el IQOS).
     plugins: Option<pb::PluginCards>,
 }
@@ -461,8 +461,16 @@ pub fn dispatch(callback: &dyn LinkCallback, device_id: String, feature: pb::Fea
         // El volumen del teléfono no se controla desde el PC.
         | F::SetAudioVolume(_)
         | F::UsbTetherState(_)
-        // Archivos por el enlace: solo entre PCs (el teléfono usa Quick Share).
+        // Archivos: el teléfono manda (send_files) pero no recibe por aquí
+        // (lo del PC le llega por Quick Share/Bluetooth); FileDone lo atiende
+        // el bucle de eventos.
         | F::FileChunk(_)
+        // El explorador lo atiende `FsServer` en el bucle de eventos.
+        | F::FsListRequest(_)
+        | F::FsList(_)
+        | F::FsGet(_)
+        | F::FsMkdir(_)
+        | F::FsResult(_)
         | F::FileCancel(_)
         | F::FileDone(_)
         | F::StreamOpen(_)

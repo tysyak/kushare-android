@@ -4,6 +4,23 @@ Todos los cambios notables de kushare-android. Formato basado en
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado
 [SemVer](https://semver.org/lang/es/).
 
+## [0.11.0] - 2026-12-28
+
+### Añadido
+- **Compartir → Enviar al PC** con cualquier archivo (fotos, vídeos, documentos…, uno o varios) desde cualquier app. Antes kushare solo aparecía al compartir texto. Va por el enlace cifrado al PC emparejado (sin preguntar en el PC; se guarda en su carpeta de Descargas), por Wi-Fi si hay red común y si no por Bluetooth, con notificación de progreso. Si hay varios PCs conectados, se elige a cuál. Necesita la versión del PC 0.10.0 o posterior.
+- **Explorar archivos desde el PC** (*Ajustes*, apagado por defecto): el PC emparejado puede ver, descargar y subir archivos del almacenamiento interno y crear carpetas, no borrar. Necesita Android 11+ y el permiso «Acceso a todos los archivos». Lo subido aparece en la galería.
+- CI con GitHub Actions (crate, `.so`, bindings al día y APK).
+
+### Corregido
+- Segunda pantalla mucho más fluida por Wi-Fi (de unos 25 a unos 55 fps): las confirmaciones de fotogramas y los toques iban por Bluetooth.
+- Segunda pantalla: si fallaba, volver a lanzarla desde el PC se quedaba en el error; ahora reintenta.
+- Ver la pantalla del teléfono, el control remoto y la segunda pantalla usaban funciones de Android 11 sin alternativa: en Android 10 se cerraban.
+- Lint sin errores (está en el CI).
+- *Permisos*: la fila «Control desde el PC» avisa de que algunas apps de banco no abren con un servicio de accesibilidad activo, igual que la de «Mostrar sobre otras apps».
+
+### Seguridad
+- Mientras el PC controla el teléfono (toques, teclas, pantalla), sale un aviso «<PC> está controlando el teléfono» con **Cortar**: deja de obedecer a ese PC durante 5 minutos y para la captura de pantalla. Se quita solo a los 15 s sin órdenes. Bloquear la pantalla no lo muestra.
+
 ## [0.10.0] - 2026-12-15
 
 ### Añadido

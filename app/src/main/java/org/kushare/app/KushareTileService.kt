@@ -1,5 +1,6 @@
 package org.kushare.app
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.bluetooth.BluetoothAdapter
 import android.content.Intent
@@ -42,6 +43,7 @@ class KushareTileService : TileService() {
                 )
             } else {
                 @Suppress("DEPRECATION")
+                @SuppressLint("StartActivityAndCollapseDeprecated") // solo por debajo de la API 34
                 startActivityAndCollapse(intent)
             }
         }

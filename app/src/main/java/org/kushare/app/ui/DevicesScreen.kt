@@ -77,6 +77,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.Lifecycle
@@ -110,6 +111,7 @@ private data class AppFilterTarget(val peer: MobilePeer, val outgoing: Boolean)
 @Composable
 fun DevicesScreen(onBack: () -> Unit, onTouchpad: (String) -> Unit = {}) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val peers by KushareLink.peers.collectAsState()
     val discovered by KushareLink.discovered.collectAsState()
@@ -156,7 +158,7 @@ fun DevicesScreen(onBack: () -> Unit, onTouchpad: (String) -> Unit = {}) {
             try {
                 action()
             } catch (e: Exception) {
-                KushareLink.messages.value = context.getString(R.string.devices_pair_failed, context.friendlyError(e))
+                KushareLink.messages.value = resources.getString(R.string.devices_pair_failed, context.friendlyError(e))
             } finally {
                 pairingInProgress = null
                 KushareLink.refreshPeers()

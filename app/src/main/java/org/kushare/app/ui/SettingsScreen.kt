@@ -185,6 +185,35 @@ fun SettingsScreen(onBack: () -> Unit, onPermissions: () -> Unit) {
                         checked = enabled,
                         onCheckedChange = { KushareSwitch.setEnabled(context, it) },
                     )
+                    var files by remember { mutableStateOf(org.kushare.app.FileAccess.isOn(context)) }
+                    var filesGranted by remember { mutableStateOf(org.kushare.app.FileAccess.granted()) }
+                    val filesOwner = LocalLifecycleOwner.current
+                    DisposableEffect(filesOwner) {
+                        val observer =
+                            LifecycleEventObserver { _, event ->
+                                if (event == Lifecycle.Event.ON_RESUME) {
+                                    filesGranted = org.kushare.app.FileAccess.granted()
+                                    org.kushare.app.FileAccess.apply(context)
+                                }
+                            }
+                        filesOwner.lifecycle.addObserver(observer)
+                        onDispose { filesOwner.lifecycle.removeObserver(observer) }
+                    }
+                    SwitchRow(
+                        title = stringResource(R.string.settings_file_access),
+                        subtitle =
+                            when {
+                                !org.kushare.app.FileAccess.supported -> stringResource(R.string.settings_file_access_unsupported)
+                                files && !filesGranted -> stringResource(R.string.settings_file_access_needs_permission)
+                                else -> stringResource(R.string.settings_file_access_detail)
+                            },
+                        checked = files && org.kushare.app.FileAccess.supported,
+                        enabled = org.kushare.app.FileAccess.supported,
+                        onCheckedChange = {
+                            files = it
+                            org.kushare.app.FileAccess.set(context, it)
+                        },
+                    )
                     var hybrid by remember { mutableStateOf(KushareSwitch.isHybrid(context)) }
                     SwitchRow(
                         title = stringResource(R.string.settings_hybrid),

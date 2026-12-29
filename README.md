@@ -20,6 +20,8 @@ Del lado del PC (cliente [kushare](https://github.com/tysyak/kushare)): ver sus 
   - reconexión automática, sin volver a pedir el PIN.
 - **Teléfono desde el PC** (al estilo KDE Connect): batería, modo de timbre, reproductores (controlar YouTube, TIDAL, Spotify… y *Pausar todo*), salidas de audio, llamadas (contestar, rechazar, colgar, silenciar; con el PC como manos libres por Bluetooth) y galería de fotos (miniaturas y descarga del original).
 - **"Enlace Móvil" para Linux** (0.4.0): el PC lee y manda **SMS**, ve el **registro de llamadas**, busca **contactos** y **llama** desde el teléfono, ve sus **notificaciones activas** (con acciones y respuesta), su **fondo de pantalla**, y puede **borrar fotos** (van a la papelera, confirmándolo aquí).
+- **Enviar archivos al PC**: *Compartir → Enviar al PC* desde cualquier app (fotos, vídeos, documentos; uno o varios). Van cifrados por el enlace a la carpeta de Descargas del PC, por Wi-Fi si hay red común y si no por Bluetooth.
+- **Explorar archivos desde el PC** (opcional, apagado por defecto): el PC ve, descarga y sube archivos del almacenamiento interno.
 - **Portapapeles compartido**: lo que copia el PC llega al instante; lo del teléfono se manda al abrir kushare, con *Enviar portapapeles* (en su notificación o en *Ajustes*), con el botón de ajustes rápidos *Portapapeles al PC* o con *Compartir → Copiar en el PC*. Android no deja leer el portapapeles en segundo plano.
 - **Menú lateral** (☰) al estilo de Enlace Móvil: PC vinculados con su estado, *Agregar PC*, *Portapapeles* (lo último copiado con el PC), *Permisos de la aplicación*, *Ajustes* y *Actualizaciones*.
 - **PC desde el teléfono**: su batería, sus reproductores (MPRIS), su salida de audio y su volumen (con silencio), en *Dispositivos*.

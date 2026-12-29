@@ -11,6 +11,7 @@ import android.bluetooth.BluetoothGatt
 import android.bluetooth.BluetoothGattCallback
 import android.bluetooth.BluetoothGattCharacteristic
 import android.bluetooth.BluetoothGattDescriptor
+import android.bluetooth.BluetoothStatusCodes
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.content.Context
@@ -305,7 +306,7 @@ object IqosPlugin {
                     val d = c.getDescriptor(CCCD) ?: return@let false
                     val value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        g.writeDescriptor(d, value) == BluetoothGatt.GATT_SUCCESS
+                        g.writeDescriptor(d, value) == BluetoothStatusCodes.SUCCESS
                     } else {
                         @Suppress("DEPRECATION")
                         d.value = value
@@ -317,7 +318,7 @@ object IqosPlugin {
                     // Con respuesta: el IQOS no contesta a las escrituras sin ella.
                     val type = BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        g.writeCharacteristic(c, op.cmd, type) == BluetoothGatt.GATT_SUCCESS
+                        g.writeCharacteristic(c, op.cmd, type) == BluetoothStatusCodes.SUCCESS
                     } else {
                         @Suppress("DEPRECATION")
                         c.value = op.cmd

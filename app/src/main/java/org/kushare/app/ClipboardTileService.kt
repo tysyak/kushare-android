@@ -1,5 +1,6 @@
 package org.kushare.app
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
@@ -14,6 +15,7 @@ class ClipboardTileService : TileService() {
             startActivityAndCollapse(PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE))
         } else {
             @Suppress("DEPRECATION")
+            @SuppressLint("StartActivityAndCollapseDeprecated") // solo por debajo de la API 34
             startActivityAndCollapse(intent)
         }
     }

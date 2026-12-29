@@ -85,6 +85,7 @@ object KushareLink {
             )
         service = svc
         PhoneFeatures.start(appContext)
+        FileAccess.apply(appContext)
         IqosPlugin.republish()
         refreshPeers()
         Log.i(TAG, "enlace listo, device_id=${svc.deviceId()}")
@@ -241,6 +242,8 @@ object KushareLink {
 
         override fun onPeersChanged() = refreshPeers()
 
+        override fun onFileReceived(path: String) = FileAccess.onReceived(appContext, path)
+
         override fun onNotificationPosted(notification: MobileRemoteNotification) = showMirror(notification)
 
         override fun onNotificationRemoved(deviceId: String, key: String) {
@@ -365,10 +368,10 @@ object KushareLink {
             PhoneData.onPhotoDelete(deviceId, requestId, photoId)
 
         override fun onKeyInput(deviceId: String, key: String, text: String, modifiers: List<String>) =
-            RemoteControl.onKeyInput(appContext, key, text, modifiers)
+            RemoteControl.onKeyInput(appContext, deviceId, key, text, modifiers)
 
         override fun onTouchInput(deviceId: String, action: String, x: Float, y: Float, dx: Float, dy: Float) =
-            RemoteControl.onTouchInput(appContext, action, x, y, dx, dy)
+            RemoteControl.onTouchInput(appContext, deviceId, action, x, y, dx, dy)
 
         override fun onScreenVideoStart(
             deviceId: String, mode: String, width: UInt, height: UInt, dpi: UInt,
