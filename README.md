@@ -1,6 +1,6 @@
 # kushare-android
 
-App Android de [kushare](https://github.com/tysyak/kushare): transferencia de archivos y **notificaciones sincronizadas** con el PC, al estilo de KDE Connect. La interfaz es Kotlin + Jetpack Compose con **Material 3 Expressive** (formas de `MaterialShapes`, tipografía enfática, esquema de movimiento expresivo y color dinámico). En *Ajustes* se elige el tema: Sistema, Claro, Oscuro u **Oscuro OLED** (negro puro). El protocolo, la criptografía y la lógica del enlace son **el mismo código Rust** que usa el cliente de escritorio, expuesto a Kotlin con [UniFFI](https://mozilla.github.io/uniffi-rs/).
+App Android de [kushare](https://github.com/tysyak/kushare): transferencia de archivos y **notificaciones sincronizadas** con el PC, al estilo de KDE Connect. La interfaz es Kotlin + Jetpack Compose con **Material 3 Expressive** (formas de `MaterialShapes`, tipografía enfática, esquema de movimiento expresivo) o, a elegir, los estilos **Linear**, **Adwaita** y **Fluent** (los mismos que la GUI del PC). En *Ajustes → Tema* se eligen el estilo, el color de acento (el del estilo, violeta o Material You) y la apariencia: Sistema, Claro, Oscuro u **Oscuro OLED** (negro puro). La letra Adwaita Sans va incluida (OFL, licencia en `app/src/main/assets/licenses/`). El protocolo, la criptografía y la lógica del enlace son **el mismo código Rust** que usa el cliente de escritorio, expuesto a Kotlin con [UniFFI](https://mozilla.github.io/uniffi-rs/).
 
 ## Capturas
 
@@ -77,7 +77,8 @@ El enlace está pensado para quedarse abierto siempre por Bluetooth sin gastar:
 ```
 app/src/main/java/org/kushare/app/
   MainActivity.kt                 navegación animada entre pantallas y lógica de enviar/recibir
-  ui/Theme.kt, ThemeSettings.kt   tema Expressive (color dinámico, OLED, tipografía, formas, movimiento)
+  ui/Theme.kt, ThemeSettings.kt   tema: estilo, acento, OLED, tipografía, formas, movimiento
+  ui/Palette.kt, ThemePickers.kt  colores por estilo (OKLCH, WCAG) · selectores y bienvenida
   ui/Components.kt                tarjetas asimétricas, iconos en MaterialShapes, microinteracciones
   ui/HomeScreen.kt, SettingsScreen.kt, DevicesScreen.kt, TransferScreens.kt
   ReceivedFiles.kt                archivos recibidos en segundo plano → Descargas + notificación

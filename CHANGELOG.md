@@ -4,6 +4,16 @@ Todos los cambios notables de kushare-android. Formato basado en
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado
 [SemVer](https://semver.org/lang/es/).
 
+## [0.12.0] - 2026-12-29
+
+### Añadido
+- **Estilos**, los mismos que en el PC: Material 3 Expressive (el de siempre), *Linear* (sobrio, bordes finos), *Adwaita* (como GNOME, con la letra Adwaita Sans incluida en la app) y *Fluent* (como Windows 11, con Roboto). Fuera de Expressive no quedan los rasgos de Material: barras superiores normales en vez de la grande, iconos en baldosas en vez de formas orgánicas, botones de radio pequeño que no cambian de forma, sin indicadores ondulados ni rebotes, titulares a tamaño normal. Independientes de claro/oscuro/OLED.
+- **Color de acento** elegible: el del estilo, el violeta de kushare o Material You (Android 12+). Sustituye al interruptor «Color dinámico» (quien lo tenía encendido pasa a Material You). Los demás colores se derivan del acento con contraste WCAG 4,5:1 (test `PaletteTest`).
+- **Bienvenida** la primera vez: estilo, claro u oscuro y acento, aplicados al momento detrás; luego recuerda *☰ → Ajustes → Tema* y deja marcados ☰ y *Ajustes* hasta entrar. No vuelve a salir, tampoco tras actualizar. Los permisos se piden después, para que su diálogo no la tape.
+
+### Cambiado
+- **Iconos en lugar de «Bluetooth» / «Wi-Fi»** (Bluetooth, Wi-Fi o los dos en modo híbrido; con texto para lectores de pantalla), y en *Inicio* los PCs conectados salen como **etiquetas** en vez de una línea de texto.
+
 ## [0.11.0] - 2026-12-28
 
 ### Añadido

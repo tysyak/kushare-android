@@ -21,7 +21,6 @@
     <string name="devices_apps_out">Apps I send</string>
     <string name="devices_apps_out_to">Apps I send to %1$s</string>
     <string name="devices_connected_of">%1$d of %2$d connected</string>
-    <string name="devices_connected_via">Connected over %1$s</string>
     <string name="devices_disconnected">Disconnected</string>
     <string name="devices_enable_hint">Turn it on to pair and sync.</string>
     <string name="devices_grant_access">Allow access</string>
@@ -195,9 +194,6 @@
     <string name="settings_access_missing">Without it, the phone\'s notifications are not sent.</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_connection">Connection</string>
-    <string name="settings_dynamic">Dynamic color</string>
-    <string name="settings_dynamic_detail">Colors taken from your wallpaper (Material You).</string>
-    <string name="settings_dynamic_unsupported">Requires Android 12 or later.</string>
     <string name="settings_enabled_detail">Also from the quick settings tile.</string>
     <string name="settings_grant">Grant access</string>
     <string name="settings_id">Identifier</string>
@@ -255,7 +251,6 @@
     <string name="drawer_open">Open menu</string>
     <string name="drawer_linked">Linked computers</string>
     <string name="drawer_connected">Connected</string>
-    <string name="drawer_connected_via">Connected · %1$s</string>
     <string name="drawer_add_pc">Add PC</string>
     <string name="drawer_permissions">App permissions</string>
     <string name="drawer_feedback">Send feedback</string>
@@ -382,4 +377,31 @@
     <string name="settings_file_access_detail">The paired PC can see, download and upload files in internal storage, and create folders (not delete). Encrypted over the link.</string>
     <string name="settings_file_access_needs_permission">"All files access" permission missing: turn this off and on to grant it.</string>
     <string name="settings_file_access_unsupported">Needs Android 11 or later.</string>
+    <string name="design_expressive">Expressive</string>
+    <string name="design_expressive_detail">Material 3, as always</string>
+    <string name="design_linear">Linear</string>
+    <string name="design_linear_detail">Understated, thin borders</string>
+    <string name="design_adwaita">Adwaita</string>
+    <string name="design_adwaita_detail">Like GNOME apps</string>
+    <string name="design_fluent">Fluent</string>
+    <string name="design_fluent_detail">Like Windows 11</string>
+    <string name="accent_native">Style\'s own</string>
+    <string name="accent_kushare">Violet</string>
+    <string name="accent_system">Material You</string>
+    <string name="accent_system_unsupported">Material You needs Android 12 or later: the style\'s own is used.</string>
+    <string name="settings_design">Style</string>
+    <string name="settings_design_detail">App shapes, buttons and font (same as on the PC).</string>
+    <string name="settings_accent">Accent color</string>
+    <string name="settings_accent_detail">Buttons and selected items.</string>
+    <string name="welcome_title">How do you want kushare to look?</string>
+    <string name="welcome_subtitle">Your choice applies right away, so you can see it behind.</string>
+    <string name="welcome_mode">Light or dark</string>
+    <string name="welcome_done">Done</string>
+    <string name="welcome_reminder_title">You can change it anytime</string>
+    <string name="welcome_menu">Menu</string>
+    <string name="welcome_reminder_detail">It\'s highlighted in the menu. This message won\'t show again.</string>
+    <string name="welcome_got_it">Got it</string>
+    <string name="via_bluetooth">Over Bluetooth</string>
+    <string name="via_hybrid">Over Bluetooth and Wi-Fi</string>
+    <string name="via_wifi">Over Wi-Fi</string>
 </resources>

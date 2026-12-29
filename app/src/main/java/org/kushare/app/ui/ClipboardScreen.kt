@@ -17,7 +17,6 @@ import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -55,7 +54,7 @@ fun ClipboardScreen(onBack: () -> Unit) {
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeFlexibleTopAppBar(
+            KushareTopAppBar(
                 title = { Text(stringResource(R.string.settings_clipboard), style = MaterialTheme.typography.displaySmallEmphasized) },
                 subtitle = { Text(stringResource(R.string.clipboard_subtitle)) },
                 navigationIcon = {

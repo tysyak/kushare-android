@@ -27,7 +27,6 @@
     <string name="devices_apps_out">Apps que envío</string>
     <string name="devices_apps_out_to">Apps que envío a %1$s</string>
     <string name="devices_connected_of">%1$d conectado(s) de %2$d</string>
-    <string name="devices_connected_via">Conectado por %1$s</string>
     <string name="devices_disconnected">Desconectado</string>
     <string name="devices_enable_hint">Enciéndelo para emparejar y sincronizar.</string>
     <string name="devices_grant_access">Permitir acceso</string>
@@ -204,9 +203,6 @@
     <string name="settings_access_missing">Sin él no se envían las notificaciones del teléfono.</string>
     <string name="settings_appearance">Apariencia</string>
     <string name="settings_connection">Conexión</string>
-    <string name="settings_dynamic">Color dinámico</string>
-    <string name="settings_dynamic_detail">Colores sacados de tu fondo de pantalla (Material You).</string>
-    <string name="settings_dynamic_unsupported">Requiere Android 12 o superior.</string>
     <string name="settings_enabled_detail">También desde el botón de los ajustes rápidos.</string>
     <string name="settings_grant">Conceder acceso</string>
     <string name="settings_id">Identificador</string>
@@ -264,7 +260,6 @@
     <string name="drawer_open">Abrir menú</string>
     <string name="drawer_linked">Equipos vinculados</string>
     <string name="drawer_connected">Conectado</string>
-    <string name="drawer_connected_via">Conectado · %1$s</string>
     <string name="drawer_add_pc">Agregar PC</string>
     <string name="drawer_permissions">Permisos de la aplicación</string>
     <string name="drawer_feedback">Envíanos comentarios</string>
@@ -392,4 +387,31 @@
     <string name="settings_file_access_detail">El PC emparejado puede ver, descargar y subir archivos del almacenamiento interno, y crear carpetas (no borrar). Va cifrado por el enlace.</string>
     <string name="settings_file_access_needs_permission">Falta el permiso «Acceso a todos los archivos»: apágalo y enciéndelo para darlo.</string>
     <string name="settings_file_access_unsupported">Necesita Android 11 o posterior.</string>
+    <string name="design_expressive">Expressive</string>
+    <string name="design_expressive_detail">Material 3, como siempre</string>
+    <string name="design_linear">Linear</string>
+    <string name="design_linear_detail">Sobrio, bordes finos</string>
+    <string name="design_adwaita">Adwaita</string>
+    <string name="design_adwaita_detail">Como las apps de GNOME</string>
+    <string name="design_fluent">Fluent</string>
+    <string name="design_fluent_detail">Como Windows 11</string>
+    <string name="accent_native">Del estilo</string>
+    <string name="accent_kushare">Violeta</string>
+    <string name="accent_system">Material You</string>
+    <string name="accent_system_unsupported">Material You necesita Android 12 o posterior: se usa el del estilo.</string>
+    <string name="settings_design">Estilo</string>
+    <string name="settings_design_detail">Formas, botones y letra de la app (igual que en el PC).</string>
+    <string name="settings_accent">Color de acento</string>
+    <string name="settings_accent_detail">Botones y elementos elegidos.</string>
+    <string name="welcome_title">¿Cómo quieres ver kushare?</string>
+    <string name="welcome_subtitle">Lo que elijas se aplica al momento, para que lo veas detrás.</string>
+    <string name="welcome_mode">Claro u oscuro</string>
+    <string name="welcome_done">Listo</string>
+    <string name="welcome_reminder_title">Puedes cambiarlo cuando quieras</string>
+    <string name="welcome_menu">Menú</string>
+    <string name="welcome_reminder_detail">Te lo marcamos en el menú. Este aviso no volverá a salir.</string>
+    <string name="welcome_got_it">Entendido</string>
+    <string name="via_bluetooth">Por Bluetooth</string>
+    <string name="via_hybrid">Por Bluetooth y Wi-Fi</string>
+    <string name="via_wifi">Por Wi-Fi</string>
 </resources>

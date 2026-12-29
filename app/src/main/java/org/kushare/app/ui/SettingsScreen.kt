@@ -45,7 +45,6 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -122,7 +121,7 @@ fun SettingsScreen(onBack: () -> Unit, onPermissions: () -> Unit) {
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeFlexibleTopAppBar(
+            KushareTopAppBar(
                 title = { Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.displaySmallEmphasized) },
                 subtitle = { Text(stringResource(R.string.settings_subtitle)) },
                 navigationIcon = {
@@ -161,18 +160,24 @@ fun SettingsScreen(onBack: () -> Unit, onPermissions: () -> Unit) {
                             modifier = Modifier.padding(top = 12.dp),
                         )
                     }
-                    SwitchRow(
-                        title = stringResource(R.string.settings_dynamic),
-                        subtitle =
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                stringResource(R.string.settings_dynamic_detail)
-                            } else {
-                                stringResource(R.string.settings_dynamic_unsupported)
-                            },
-                        checked = config.dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
-                        enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
-                        onCheckedChange = { on -> ThemeSettings.update(context) { it.copy(dynamicColor = on) } },
+                    Spacer(Modifier.size(16.dp))
+                    Text(stringResource(R.string.settings_design), style = MaterialTheme.typography.titleMediumEmphasized)
+                    Text(
+                        stringResource(R.string.settings_design_detail),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    Spacer(Modifier.size(8.dp))
+                    DesignPicker(config) { d -> ThemeSettings.update(context) { it.copy(design = d) } }
+                    Spacer(Modifier.size(16.dp))
+                    Text(stringResource(R.string.settings_accent), style = MaterialTheme.typography.titleMediumEmphasized)
+                    Text(
+                        stringResource(R.string.settings_accent_detail),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.size(8.dp))
+                    AccentPicker(config) { a -> ThemeSettings.update(context) { it.copy(accent = a) } }
                 }
             }
 
@@ -259,10 +264,22 @@ fun SettingsScreen(onBack: () -> Unit, onPermissions: () -> Unit) {
     }
 }
 
-/** Selector de tema: botones conectados (M3 Expressive) que cambian de forma al elegirse. */
+/**
+ * Selector de tema: botones conectados (M3 Expressive) que cambian de forma al
+ * elegirse; en los demás estilos, una fila de opciones sobria.
+ */
 @Composable
-private fun ThemeModeSelector(selected: ThemeMode, onSelect: (ThemeMode) -> Unit) {
+internal fun ThemeModeSelector(selected: ThemeMode, onSelect: (ThemeMode) -> Unit) {
     val modes = ThemeMode.entries
+    if (LocalDesign.current != Design.EXPRESSIVE) {
+        FlatChoiceRow(modes, selected, onSelect) { mode, _ ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(mode.icon(), contentDescription = null)
+                Text(mode.shortLabel(), style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        return
+    }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
@@ -468,7 +485,7 @@ internal fun PhoneFeaturesCard() {
             },
         )
         Spacer(Modifier.size(8.dp))
-        FilledTonalButton(onClick = { PhoneFeatures.openOutputSwitcher(context) }, shapes = ButtonDefaults.shapes()) {
+        FilledTonalButton(onClick = { PhoneFeatures.openOutputSwitcher(context) }, shapes = kButtonShapes()) {
             Text(stringResource(R.string.features_output))
         }
     }
@@ -494,7 +511,7 @@ private fun PermissionRow(title: String, subtitle: String, granted: Boolean, onG
         if (granted) {
             Text(stringResource(R.string.features_granted), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         } else {
-            FilledTonalButton(onClick = onGrant, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.features_allow)) }
+            FilledTonalButton(onClick = onGrant, shapes = kButtonShapes()) { Text(stringResource(R.string.features_allow)) }
         }
     }
 }
@@ -526,7 +543,7 @@ internal fun ClipboardCard() {
                 val sent = PhoneData.sendClipboard(context, force = true)
                 Toast.makeText(context, if (sent) R.string.clipboard_sent else R.string.clipboard_empty, Toast.LENGTH_SHORT).show()
             },
-            shapes = ButtonDefaults.shapes(),
+            shapes = kButtonShapes(),
         ) { Text(stringResource(R.string.clipboard_send)) }
     }
 }
@@ -564,12 +581,12 @@ private fun UpdateCard() {
                 } else {
                     scope.launch { UpdateChecker.install(context, s.release) }
                 }
-            }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.update_install)) }
+            }, shapes = kButtonShapes()) { Text(stringResource(R.string.update_install)) }
         } else {
             FilledTonalButton(
                 onClick = { scope.launch { UpdateChecker.check(context) } },
                 enabled = s !is UpdateChecker.State.Checking && s !is UpdateChecker.State.Downloading,
-                shapes = ButtonDefaults.shapes(),
+                shapes = kButtonShapes(),
             ) { Text(stringResource(R.string.update_check)) }
         }
     }
@@ -619,7 +636,7 @@ internal fun NotificationAccessCard() {
                     Spacer(Modifier.size(12.dp))
                     FilledTonalButton(
                         onClick = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = kButtonShapes(),
                     ) { Text(if (listenerGranted) stringResource(R.string.settings_review) else stringResource(R.string.settings_grant)) }
     }
 }

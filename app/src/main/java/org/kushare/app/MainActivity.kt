@@ -1,5 +1,9 @@
 package org.kushare.app
 
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import org.kushare.app.ui.WelcomeOverlay
 import android.Manifest
 import android.bluetooth.BluetoothManager
 import android.content.Context
@@ -188,7 +192,6 @@ private fun KushareApp(activity: ComponentActivity, openDevices: MutableState<Bo
         if (missing.isNotEmpty()) permissionLauncher.launch(missing.toTypedArray())
     }
 
-    LaunchedEffect(Unit) { ensurePermissions() }
     LaunchedEffect(openDevices.value) {
         if (openDevices.value) {
             openDevices.value = false
@@ -313,11 +316,28 @@ private fun KushareApp(activity: ComponentActivity, openDevices: MutableState<Bo
     // entrar desliza desde la derecha; volver, desde la izquierda.
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    // Bienvenida de la primera vez: elegir tema y luego recordar dónde se cambia.
+    val themeConfig by ThemeSettings.config.collectAsState()
+    var welcomeReminder by remember { mutableStateOf(false) }
+    // Tras la bienvenida, ☰ y «Ajustes» quedan marcados hasta que se entra en Ajustes.
+    var themeHint by remember { mutableStateOf(false) }
+    val welcomeVisible = !themeConfig.welcomeDone || welcomeReminder
+    // Los permisos esperan a que acabe la bienvenida (si no, el diálogo del sistema la tapa).
+    LaunchedEffect(welcomeVisible) { if (!welcomeVisible) ensurePermissions() }
+    val finishWelcomeChoice = {
+        welcomeReminder = true
+        themeHint = true
+        ThemeSettings.update(activity) { it.copy(welcomeDone = true) }
+    }
+    BackHandler(enabled = welcomeVisible) {
+        if (welcomeReminder) welcomeReminder = false else finishWelcomeChoice()
+    }
+    Box(Modifier.fillMaxSize()) {
     ModalNavigationDrawer(
         drawerState = drawerState,
         gesturesEnabled = screen == Screen.Home || drawerState.isOpen,
         drawerContent = {
-            DrawerContent { target ->
+            DrawerContent(highlightSettings = themeHint) { target ->
                 scope.launch { drawerState.close() }
                 when (target) {
                     DrawerTarget.Devices -> {
@@ -328,7 +348,10 @@ private fun KushareApp(activity: ComponentActivity, openDevices: MutableState<Bo
                     DrawerTarget.Touchpad -> screen = Screen.Touchpad()
                     DrawerTarget.Plugins -> screen = Screen.Plugins
                     DrawerTarget.Permissions -> screen = Screen.Permissions
-                    DrawerTarget.Settings -> screen = Screen.Settings
+                    DrawerTarget.Settings -> {
+                        themeHint = false
+                        screen = Screen.Settings
+                    }
                     DrawerTarget.Updates -> {
                         screen = Screen.Settings
                         scope.launch { UpdateChecker.check(activity) }
@@ -369,6 +392,7 @@ private fun KushareApp(activity: ComponentActivity, openDevices: MutableState<Bo
                         screen = Screen.Devices
                     },
                     onMenu = { scope.launch { drawerState.open() } },
+                    highlightMenu = themeHint,
                     onPlugins = { screen = Screen.Plugins },
                 )
             is Screen.Devices -> DevicesScreen(onBack = ::goHome, onTouchpad = { screen = Screen.Touchpad(it) })
@@ -417,6 +441,15 @@ private fun KushareApp(activity: ComponentActivity, openDevices: MutableState<Bo
                     onBack = ::goHome,
                 )
         }
+    }
+    }
+    if (welcomeVisible) {
+        WelcomeOverlay(
+            reminder = welcomeReminder,
+            config = themeConfig,
+            onDone = finishWelcomeChoice,
+            onDismiss = { welcomeReminder = false },
+        )
     }
     }
 }

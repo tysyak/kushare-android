@@ -50,8 +50,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -169,7 +167,7 @@ fun DevicesScreen(onBack: () -> Unit, onTouchpad: (String) -> Unit = {}) {
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeFlexibleTopAppBar(
+            KushareTopAppBar(
                 title = { Text(stringResource(R.string.devices_title), style = MaterialTheme.typography.displaySmallEmphasized) },
                 subtitle = {
                     Text(
@@ -227,7 +225,7 @@ fun DevicesScreen(onBack: () -> Unit, onTouchpad: (String) -> Unit = {}) {
                         Spacer(Modifier.size(12.dp))
                         Button(
                             onClick = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = kButtonShapes(),
                         ) { Text(stringResource(R.string.devices_grant_access)) }
                     }
                 }
@@ -267,10 +265,10 @@ fun DevicesScreen(onBack: () -> Unit, onTouchpad: (String) -> Unit = {}) {
                     FilledTonalButton(
                         enabled = canUseLink && !scanning,
                         onClick = { KushareService.scan(context) },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = kButtonShapes(),
                     ) {
                         if (scanning) {
-                            LoadingIndicator(modifier = Modifier.size(20.dp))
+                            KushareLoading(modifier = Modifier.size(20.dp))
                         } else {
                             Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                         }
@@ -369,12 +367,12 @@ fun DevicesScreen(onBack: () -> Unit, onTouchpad: (String) -> Unit = {}) {
                 }
             },
             confirmButton = {
-                Button(onClick = { KushareLink.respondPairing(prompt.deviceId, true) }, shapes = ButtonDefaults.shapes()) {
+                Button(onClick = { KushareLink.respondPairing(prompt.deviceId, true) }, shapes = kButtonShapes()) {
                     Text(stringResource(R.string.devices_pin_matches))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { KushareLink.respondPairing(prompt.deviceId, false) }) { Text(stringResource(R.string.common_reject)) }
+                TextButton(shapes = kButtonShapes(), onClick = { KushareLink.respondPairing(prompt.deviceId, false) }) { Text(stringResource(R.string.common_reject)) }
             },
         )
     }
@@ -406,7 +404,7 @@ private fun CandidateRow(
                 Text(name, style = MaterialTheme.typography.titleMediumEmphasized)
                 Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Button(onClick = onPair, enabled = enabled, shapes = ButtonDefaults.shapes()) {
+            Button(onClick = onPair, enabled = enabled, shapes = kButtonShapes()) {
                 Text(if (busy) stringResource(R.string.devices_waiting) else stringResource(R.string.devices_pair))
             }
         }
@@ -420,7 +418,7 @@ private fun PeerControls(deviceId: String, extras: PeerExtras) {
     if (extras.players.isNotEmpty()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
             Text(stringResource(R.string.devices_media), style = MaterialTheme.typography.titleSmallEmphasized, modifier = Modifier.weight(1f))
-            TextButton(
+            TextButton(shapes = kButtonShapes(), 
                 enabled = extras.players.any { it.state == "playing" },
                 onClick = { link.sendMediaCommand(deviceId, "", "pause") },
             ) { Text(stringResource(R.string.devices_pause_all)) }
@@ -542,12 +540,7 @@ private fun PeerCard(
     onUnpair: () -> Unit,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val via =
-        when {
-            peer.transport?.startsWith("bluetooth") == true -> "Bluetooth"
-            peer.transport?.startsWith("wifi") == true -> "Wi-Fi"
-            else -> peer.transport
-        }
+    val via = peer.via()
     ExpressiveCard(
         modifier = Modifier.animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()),
         shape = KushareShapes.Hero,
@@ -566,10 +559,13 @@ private fun PeerCard(
             Spacer(Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(peer.deviceName, style = MaterialTheme.typography.headlineSmallEmphasized)
-                Text(
-                    if (peer.connected) stringResource(R.string.devices_connected_via, via ?: "") else stringResource(R.string.devices_disconnected),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        stringResource(if (peer.connected) R.string.drawer_connected else R.string.devices_disconnected),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (peer.connected && via != null) TransportIcons(via)
+                }
                 extras?.battery?.takeIf { it.present }?.let { b ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
@@ -590,14 +586,14 @@ private fun PeerCard(
         if (peer.connected && peer.deviceKind == "desktop") {
             // Control remoto: touchpad/teclado, segunda pantalla y bloquear el PC.
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                FilledTonalButton(onClick = onTouchpad, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.devices_touchpad)) }
-                FilledTonalButton(onClick = { org.kushare.app.SecondScreen.open(context, peer.deviceId) }, shapes = ButtonDefaults.shapes()) {
+                FilledTonalButton(onClick = onTouchpad, shapes = kButtonShapes()) { Text(stringResource(R.string.devices_touchpad)) }
+                FilledTonalButton(onClick = { org.kushare.app.SecondScreen.open(context, peer.deviceId) }, shapes = kButtonShapes()) {
                     Text(stringResource(R.string.second_screen_title))
                 }
             }
             OutlinedButton(
                 onClick = { KushareLink.service?.sendKey(peer.deviceId, "lock-screen", "", emptyList()) },
-                shapes = ButtonDefaults.shapes(),
+                shapes = kButtonShapes(),
                 modifier = Modifier.padding(top = 4.dp),
             ) { Text(stringResource(R.string.devices_lock)) }
         }
@@ -605,10 +601,10 @@ private fun PeerCard(
         SwitchRow(stringResource(R.string.devices_send_notifications), peer.outgoingEnabled, { onDirection(true, it) })
         SwitchRow(stringResource(R.string.devices_receive_notifications), peer.incomingEnabled, { onDirection(false, it) })
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-            OutlinedButton(onClick = { onApps(true) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.devices_apps_out)) }
-            OutlinedButton(onClick = { onApps(false) }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.devices_apps_in)) }
+            OutlinedButton(onClick = { onApps(true) }, shapes = kButtonShapes()) { Text(stringResource(R.string.devices_apps_out)) }
+            OutlinedButton(onClick = { onApps(false) }, shapes = kButtonShapes()) { Text(stringResource(R.string.devices_apps_in)) }
         }
-        TextButton(onClick = onUnpair) { Text(stringResource(R.string.devices_unpair)) }
+        TextButton(shapes = kButtonShapes(), onClick = onUnpair) { Text(stringResource(R.string.devices_unpair)) }
     }
 }
 
@@ -653,6 +649,6 @@ private fun AppFilterDialog(target: AppFilterTarget, onDismiss: () -> Unit) {
                 }
             }
         },
-        confirmButton = { Button(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.common_done)) } },
+        confirmButton = { Button(onClick = onDismiss, shapes = kButtonShapes()) { Text(stringResource(R.string.common_done)) } },
     )
 }

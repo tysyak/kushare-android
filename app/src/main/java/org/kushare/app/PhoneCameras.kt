@@ -1,5 +1,6 @@
 package org.kushare.app
 
+import org.kushare.app.ui.kButtonShapes
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Notification
@@ -375,11 +376,11 @@ class WebcamActivity : ComponentActivity() {
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
                         )
-                        Button(onClick = {
+                        Button(shapes = kButtonShapes(), onClick = {
                             Webcam.stop(this@WebcamActivity)
                             finish()
                         }) { Text(stringResource(R.string.webcam_stop)) }
-                        Button(onClick = { moveTaskToBack(true) }) { Text(stringResource(R.string.webcam_hide)) }
+                        Button(shapes = kButtonShapes(), onClick = { moveTaskToBack(true) }) { Text(stringResource(R.string.webcam_hide)) }
                     }
                 }
                 // Parada desde el PC (o por falta de Wi-Fi): cerrar esta pantalla.

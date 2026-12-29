@@ -87,7 +87,7 @@ private fun PcCard(deviceId: String, plugin: String, card: PcPluginCard) {
             if (buttons.isNotEmpty()) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     buttons.forEach { b ->
-                        FilledTonalButton(onClick = {
+                        FilledTonalButton(shapes = kButtonShapes(), onClick = {
                             KushareLink.service?.sendPluginAction(deviceId, plugin, card.id, b.id)
                         }) { Text(b.label) }
                     }

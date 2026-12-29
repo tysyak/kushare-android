@@ -1,5 +1,6 @@
 package org.kushare.app
 
+import org.kushare.app.ui.kButtonShapes
 import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
@@ -162,8 +163,8 @@ class WifiConnectActivity : ComponentActivity() {
             Text(stringResource(R.string.wifi_title), style = MaterialTheme.typography.titleLarge)
             Text(stringResource(R.string.wifi_text, ssid), style = MaterialTheme.typography.bodyMedium)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, androidx.compose.ui.Alignment.End)) {
-                TextButton(onClick = onCancel) { Text(stringResource(R.string.wifi_cancel)) }
-                Button(onClick = onConnect) { Text(stringResource(R.string.wifi_connect)) }
+                TextButton(shapes = kButtonShapes(), onClick = onCancel) { Text(stringResource(R.string.wifi_cancel)) }
+                Button(shapes = kButtonShapes(), onClick = onConnect) { Text(stringResource(R.string.wifi_connect)) }
             }
         }
     }

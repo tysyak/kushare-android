@@ -1,5 +1,6 @@
 package org.kushare.app
 
+import org.kushare.app.ui.kButtonShapes
 import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
@@ -181,7 +182,7 @@ class QrScanActivity : ComponentActivity() {
                                 }
                             }
                             var torch by remember { mutableStateOf(false) }
-                            OutlinedButton(onClick = {
+                            OutlinedButton(shapes = kButtonShapes(), onClick = {
                                 torch = !torch
                                 camera?.cameraControl?.enableTorch(torch)
                             }) { Text(stringResource(if (torch) R.string.qr_torch_off else R.string.qr_torch_on), color = Color.White) }
@@ -283,19 +284,19 @@ class QrScanActivity : ComponentActivity() {
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (wifi != null) {
-                        Button(onClick = { WifiConnect.connect(this@QrScanActivity, wifi.first, wifi.second) }) {
+                        Button(shapes = kButtonShapes(), onClick = { WifiConnect.connect(this@QrScanActivity, wifi.first, wifi.second) }) {
                             Text(stringResource(R.string.qr_wifi_connect))
                         }
                     }
                     if (isUrl) {
-                        Button(onClick = {
+                        Button(shapes = kButtonShapes(), onClick = {
                             runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(text))) }
                         }) { Text(stringResource(R.string.qr_open)) }
                     }
-                    FilledTonalButton(onClick = {
+                    FilledTonalButton(shapes = kButtonShapes(), onClick = {
                         getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("QR", text))
                     }) { Text(stringResource(R.string.qr_copy)) }
-                    OutlinedButton(onClick = { result.value = null }) { Text(stringResource(R.string.qr_again)) }
+                    OutlinedButton(shapes = kButtonShapes(), onClick = { result.value = null }) { Text(stringResource(R.string.qr_again)) }
                 }
             }
         }

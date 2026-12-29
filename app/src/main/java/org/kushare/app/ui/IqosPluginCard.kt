@@ -26,7 +26,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -81,7 +80,7 @@ fun IqosPluginCard() {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    FilledTonalButton(onClick = { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }) {
+                    FilledTonalButton(shapes = kButtonShapes(), onClick = { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }) {
                         Text(stringResource(R.string.plugin_iqos_open_bt))
                     }
                 }
@@ -173,17 +172,17 @@ fun IqosSummary(s: IqosPlugin.Status, inHome: Boolean = false) {
         }
         if (inHome) return@Column
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(
+            Button(shapes = kButtonShapes(), 
                 onClick = { IqosPlugin.onAction("refresh") },
                 enabled = s.connected && !s.refreshing,
                 modifier = Modifier.weight(1f),
             ) {
-                if (s.refreshing) LoadingIndicator(Modifier.size(20.dp))
+                if (s.refreshing) KushareLoading(Modifier.size(20.dp))
                 else Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.plugin_iqos_refresh), maxLines = 1)
             }
-            FilledTonalButton(
+            FilledTonalButton(shapes = kButtonShapes(), 
                 onClick = { IqosPlugin.find(!s.finding) },
                 enabled = s.connected,
                 modifier = Modifier.weight(1f),
@@ -253,6 +252,7 @@ private fun BatteryRing(label: String, percent: Int?, color: Color, size: Dp, co
             else -> color
         }
     val stroke = with(LocalDensity.current) { Stroke(width = 10.dp.toPx(), cap = StrokeCap.Round) }
+    val expressive = LocalDesign.current == Design.EXPRESSIVE
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size)) {
             CircularWavyProgressIndicator(
@@ -262,7 +262,8 @@ private fun BatteryRing(label: String, percent: Int?, color: Color, size: Dp, co
                 trackColor = scheme.surfaceContainerHighest,
                 stroke = stroke,
                 trackStroke = stroke,
-                amplitude = { if (it > 0f) 1f else 0f },
+                // Ondas solo en Expressive: en los demás estilos, anillo liso.
+                amplitude = { if (it > 0f && expressive) 1f else 0f },
                 wavelength = 28.dp,
                 waveSpeed = if (lively) 28.dp else 0.dp,
             )

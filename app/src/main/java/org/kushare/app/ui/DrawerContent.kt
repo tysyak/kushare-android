@@ -59,7 +59,7 @@ enum class DrawerTarget { Devices, Touchpad, Clipboard, ScanQr, Plugins, Permiss
  * emparejados con su estado y *Agregar PC*, y debajo las opciones.
  */
 @Composable
-fun DrawerContent(onSelect: (DrawerTarget) -> Unit) {
+fun DrawerContent(highlightSettings: Boolean = false, onSelect: (DrawerTarget) -> Unit) {
     val context = LocalContext.current
     val peers by KushareLink.peers.collectAsState()
     ModalDrawerSheet {
@@ -91,13 +91,7 @@ fun DrawerContent(onSelect: (DrawerTarget) -> Unit) {
             )
             for (peer in peers) {
                 val connected = peer.connected
-                val via =
-                    when {
-                        peer.transport?.startsWith("bluetooth") == true && peer.wifiReady -> "Bluetooth + Wi-Fi"
-                        peer.transport?.startsWith("bluetooth") == true -> "Bluetooth"
-                        peer.transport != null -> "Wi-Fi"
-                        else -> null
-                    }
+                val via = peer.via()
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier =
@@ -128,14 +122,11 @@ fun DrawerContent(onSelect: (DrawerTarget) -> Unit) {
                                 modifier = Modifier.size(18.dp),
                             )
                             Text(
-                                if (connected) {
-                                    via?.let { stringResource(R.string.drawer_connected_via, it) } ?: stringResource(R.string.drawer_connected)
-                                } else {
-                                    stringResource(R.string.devices_disconnected)
-                                },
+                                stringResource(if (connected) R.string.drawer_connected else R.string.devices_disconnected),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = color,
                             )
+                            if (connected && via != null) TransportIcons(via, tint = color)
                         }
                     }
                 }
@@ -158,7 +149,7 @@ fun DrawerContent(onSelect: (DrawerTarget) -> Unit) {
             DrawerItem(Icons.Rounded.QrCodeScanner, stringResource(R.string.qr_title)) { onSelect(DrawerTarget.ScanQr) }
             DrawerItem(Icons.Rounded.Extension, stringResource(R.string.settings_plugins)) { onSelect(DrawerTarget.Plugins) }
             DrawerItem(Icons.Rounded.Security, stringResource(R.string.drawer_permissions)) { onSelect(DrawerTarget.Permissions) }
-            DrawerItem(Icons.Rounded.Settings, stringResource(R.string.settings_title)) { onSelect(DrawerTarget.Settings) }
+            DrawerItem(Icons.Rounded.Settings, stringResource(R.string.settings_title), highlight = highlightSettings) { onSelect(DrawerTarget.Settings) }
             DrawerItem(Icons.Rounded.SystemUpdate, stringResource(R.string.update_check)) { onSelect(DrawerTarget.Updates) }
             DrawerItem(Icons.Rounded.Feedback, stringResource(R.string.drawer_feedback)) { onSelect(DrawerTarget.Feedback) }
             Spacer(Modifier.height(16.dp))
@@ -167,12 +158,20 @@ fun DrawerContent(onSelect: (DrawerTarget) -> Unit) {
 }
 
 @Composable
-private fun DrawerItem(icon: ImageVector, label: String, onClick: () -> Unit) {
+private fun DrawerItem(icon: ImageVector, label: String, highlight: Boolean = false, onClick: () -> Unit) {
+    // `highlight`: recordatorio de la bienvenida (dónde se cambia el tema).
     NavigationDrawerItem(
         icon = { Icon(icon, contentDescription = null) },
         label = { Text(label, style = MaterialTheme.typography.bodyLarge) },
-        selected = false,
+        selected = highlight,
         onClick = onClick,
-        modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
+        modifier =
+            Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).then(
+                if (highlight) {
+                    Modifier.border(2.dp, MaterialTheme.colorScheme.primary, androidx.compose.foundation.shape.CircleShape)
+                } else {
+                    Modifier
+                },
+            ),
     )
 }

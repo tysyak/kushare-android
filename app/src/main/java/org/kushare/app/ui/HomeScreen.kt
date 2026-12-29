@@ -1,5 +1,9 @@
 package org.kushare.app.ui
 
+import androidx.compose.material3.LocalContentColor
+import uniffi.kushare_mobile.MobilePeer
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.foundation.border
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -29,7 +33,6 @@ import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -59,6 +62,8 @@ private data class LinkStatus(
     val icon: ImageVector,
     val polygon: RoundedPolygon,
     val active: Boolean,
+    /** Conectados: se muestran como etiquetas en lugar de [detail]. */
+    val peers: List<MobilePeer> = emptyList(),
 )
 
 /** Pantalla de inicio: estado del enlace, accesos rápidos y lo que manda el PC. */
@@ -70,6 +75,8 @@ fun HomeScreen(
     onDevices: () -> Unit,
     onMenu: () -> Unit,
     onPlugins: () -> Unit,
+    /** Recordatorio de la bienvenida: marca el botón del menú. */
+    highlightMenu: Boolean = false,
 ) {
     val context = LocalContext.current
     val enabled by KushareSwitch.enabled.collectAsState()
@@ -86,19 +93,12 @@ fun HomeScreen(
                 val viaBt = connected.any { it.transport?.startsWith("bluetooth") == true }
                 LinkStatus(
                     stringResource(R.string.home_connected),
-                    connected.joinToString("   ") { p ->
-                        val via =
-                            when {
-                                p.transport?.startsWith("bluetooth") == true && p.wifiReady -> "Bluetooth + Wi-Fi"
-                                p.transport?.startsWith("bluetooth") == true -> "Bluetooth"
-                                else -> "Wi-Fi"
-                            }
-                        "${p.deviceName} · $via"
-                    },
+                    "",
                     if (viaBt) Icons.Rounded.Bluetooth else Icons.Rounded.Wifi,
                     MaterialShapes.Cookie9Sided,
                     // Estado estable: sin animación (gasta batería con la app abierta).
                     false,
+                    peers = connected,
                 )
             }
             peers.isEmpty() -> LinkStatus(stringResource(R.string.home_unpaired), stringResource(R.string.home_unpaired_detail), Icons.Rounded.Devices, MaterialShapes.Pentagon, false)
@@ -112,11 +112,28 @@ fun HomeScreen(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
-            LargeFlexibleTopAppBar(
+            KushareTopAppBar(
                 title = { Text("kushare", style = MaterialTheme.typography.displaySmallEmphasized) },
                 subtitle = { Text(deviceName) },
                 navigationIcon = {
-                    IconButton(onClick = onMenu) { Icon(Icons.Rounded.Menu, contentDescription = stringResource(R.string.drawer_open)) }
+                    IconButton(
+                        onClick = onMenu,
+                        modifier =
+                            if (highlightMenu) {
+                                Modifier.border(2.dp, MaterialTheme.colorScheme.primary, androidx.compose.foundation.shape.CircleShape)
+                            } else {
+                                Modifier
+                            },
+                        colors =
+                            if (highlightMenu) {
+                                IconButtonDefaults.iconButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                    contentColor = MaterialTheme.colorScheme.primary,
+                                )
+                            } else {
+                                IconButtonDefaults.iconButtonColors()
+                            },
+                    ) { Icon(Icons.Rounded.Menu, contentDescription = stringResource(R.string.drawer_open)) }
                 },
                 scrollBehavior = scrollBehavior,
             )
@@ -152,7 +169,16 @@ fun HomeScreen(
                         Spacer(Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(status.title, style = MaterialTheme.typography.headlineLargeEmphasized)
-                            Text(status.detail, style = MaterialTheme.typography.bodyMedium)
+                            if (status.peers.isNotEmpty()) {
+                                PeerChips(
+                                    status.peers,
+                                    container = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                                    content = LocalContentColor.current,
+                                    modifier = Modifier.padding(top = 6.dp),
+                                )
+                            } else {
+                                Text(status.detail, style = MaterialTheme.typography.bodyMedium)
+                            }
                         }
                         Switch(checked = enabled, onCheckedChange = { KushareSwitch.setEnabled(context, it) })
                     }

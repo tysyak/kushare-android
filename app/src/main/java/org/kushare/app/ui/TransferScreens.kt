@@ -24,7 +24,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -57,7 +56,7 @@ private fun TransferScaffold(
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeFlexibleTopAppBar(
+            KushareTopAppBar(
                 title = { Text(title, style = MaterialTheme.typography.displaySmallEmphasized) },
                 subtitle = { Text(subtitle) },
                 navigationIcon = {
@@ -180,10 +179,13 @@ fun SendScreen(
                                     val (bytes, total) = prog ?: (0L to 0L)
                                     Column {
                                         Text(stringResource(R.string.send_progress, bytes / 1024, total / 1024), style = MaterialTheme.typography.bodyMedium)
-                                        LinearWavyProgressIndicator(
-                                            progress = { if (total > 0) bytes.toFloat() / total else 0f },
-                                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                                        )
+                                        val progress = { if (total > 0) bytes.toFloat() / total else 0f }
+                                        val bar = Modifier.fillMaxWidth().padding(top = 8.dp)
+                                        if (LocalDesign.current == Design.EXPRESSIVE) {
+                                            LinearWavyProgressIndicator(progress = progress, modifier = bar)
+                                        } else {
+                                            androidx.compose.material3.LinearProgressIndicator(progress = progress, modifier = bar)
+                                        }
                                     }
                                 }
                                 result != null -> Text(result, style = MaterialTheme.typography.bodyMediumEmphasized)
@@ -231,7 +233,7 @@ fun SendScreen(
                             val port = parts.getOrNull(1)?.toIntOrNull()
                             if (host.isNotBlank() && port != null) onManualSend(host, port)
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = kButtonShapes(),
                     ) { Text(stringResource(R.string.send_to_address)) }
                 }
             }
