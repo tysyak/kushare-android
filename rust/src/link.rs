@@ -365,20 +365,40 @@ impl LinkService {
         device_name: String,
         callback: Box<dyn LinkCallback>,
     ) -> Result<Arc<Self>, MobileError> {
+        Self::new_with_kind(config_dir, cache_dir, device_name, "android".into(), callback)
+    }
+
+    /// Como [`LinkService::new`], pero diciendo qué es este dispositivo
+    /// (`kind`: "android", "ios"…). El PC decide por él qué ofrece: a un
+    /// "android" le pide SMS, fotos, llamadas…; a un "ios", no (iOS no deja
+    /// leerlos), y tampoco le manda acciones ni respuestas a notificaciones.
+    #[uniffi::constructor]
+    pub fn new_with_kind(
+        config_dir: String,
+        cache_dir: String,
+        device_name: String,
+        kind: String,
+        callback: Box<dyn LinkCallback>,
+    ) -> Result<Arc<Self>, MobileError> {
         let _guard = RUNTIME.enter();
+        let capabilities = if kind == "android" {
+            vec![
+                "notifications".into(),
+                "notification-dismiss".into(),
+                "notification-actions".into(),
+                "notification-reply".into(),
+            ]
+        } else {
+            vec!["notifications".into(), "notification-dismiss".into()]
+        };
         let (manager, mut events) = LinkManager::open(
             &PathBuf::from(config_dir),
             &PathBuf::from(cache_dir),
             LocalDevice {
                 name: device_name,
-                kind: "android".into(),
-                bt_address: None, // Android no deja leer la MAC propia
-                capabilities: vec![
-                    "notifications".into(),
-                    "notification-dismiss".into(),
-                    "notification-actions".into(),
-                    "notification-reply".into(),
-                ],
+                kind,
+                bt_address: None, // ni Android ni iOS dejan leer la MAC propia
+                capabilities,
             },
             LinkConfig::mobile(),
         )?;

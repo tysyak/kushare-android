@@ -1252,6 +1252,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_kushare_mobile_checksum_constructor_linkservice_new(
     ): Int
+    external fun uniffi_kushare_mobile_checksum_constructor_linkservice_new_with_kind(
+    ): Int
     external fun uniffi_kushare_mobile_checksum_method_receivecallback_on_incoming_request(
     ): Int
     external fun uniffi_kushare_mobile_checksum_method_receivecallback_on_completed(
@@ -1404,6 +1406,8 @@ internal object UniffiLib {
     external fun uniffi_kushare_mobile_fn_free_linkservice(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_kushare_mobile_fn_constructor_linkservice_new(`configDir`: RustBuffer.ByValue,`cacheDir`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,`callback`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
+    external fun uniffi_kushare_mobile_fn_constructor_linkservice_new_with_kind(`configDir`: RustBuffer.ByValue,`cacheDir`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,`kind`: RustBuffer.ByValue,`callback`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_kushare_mobile_fn_method_linkservice_accept_bt(`ptr`: Long,`io`: Long,`address`: RustBuffer.ByValue,
     ): Long
@@ -1886,6 +1890,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_kushare_mobile_checksum_constructor_linkservice_new() and 0xFFFF) != 55608) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_kushare_mobile_checksum_constructor_linkservice_new_with_kind() and 0xFFFF) != 3489) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_kushare_mobile_checksum_method_receivecallback_on_incoming_request() and 0xFFFF) != 60001) {
@@ -4278,11 +4285,32 @@ open class LinkService: Disposable, AutoCloseable, LinkServiceInterface
 
 
     
-    
+    companion object {
+        
     /**
-     * @suppress
+     * Como [`LinkService::new`], pero diciendo qué es este dispositivo
+     * (`kind`: "android", "ios"…). El PC decide por él qué ofrece: a un
+     * "android" le pide SMS, fotos, llamadas…; a un "ios", no (iOS no deja
+     * leerlos), y tampoco le manda acciones ni respuestas a notificaciones.
      */
-    companion object
+    @Throws(MobileException::class) fun `newWithKind`(`configDir`: kotlin.String, `cacheDir`: kotlin.String, `deviceName`: kotlin.String, `kind`: kotlin.String, `callback`: LinkCallback): LinkService {
+            return FfiConverterTypeLinkService.lift(
+    uniffiRustCallWithError(MobileException) { _status ->
+    UniffiLib.uniffi_kushare_mobile_fn_constructor_linkservice_new_with_kind(
+    
+        
+        FfiConverterString.lower(`configDir`),
+        FfiConverterString.lower(`cacheDir`),
+        FfiConverterString.lower(`deviceName`),
+        FfiConverterString.lower(`kind`),
+        FfiConverterTypeLinkCallback.lower(`callback`),_status)
+}
+    )
+    }
+    
+
+        
+    }
     
 }
 
